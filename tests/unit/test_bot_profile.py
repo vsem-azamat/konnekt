@@ -478,16 +478,55 @@ class TestStartupRidesOutANetworkBlip:
         assert await bot_module.konnekt_username(bot) == "konnekt_cz_bot"
         assert bot.me.await_count == 2
 
-    async def test_anything_but_the_network_is_not_retried(self, monkeypatch) -> None:
+    async def test_a_revoked_token_is_not_retried(self, monkeypatch) -> None:
+        """Telegram will say the same again; only passing faults are waited out."""
+        from unittest.mock import AsyncMock
+
+        from aiogram.exceptions import TelegramUnauthorizedError
+        from aiogram.methods import GetMe
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        bot = AsyncMock()
+        bot.me.side_effect = TelegramUnauthorizedError(method=GetMe(), message="Unauthorized")
+
+        with pytest.raises(TelegramUnauthorizedError):
+            await bot_module.konnekt_username(bot)
+
+        assert bot.me.await_count == 1
+
+    async def test_telegram_restarting_is_waited_out(self, monkeypatch) -> None:
+        from unittest.mock import AsyncMock
+
+        from aiogram.exceptions import RestartingTelegram
+        from aiogram.methods import GetMe
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        bot = AsyncMock()
+        bot.me.side_effect = [RestartingTelegram(method=GetMe(), message="Restarting"), AsyncMock(username="k")]
+
+        assert await bot_module.konnekt_username(bot) == "k"
+
+    async def test_a_call_that_hangs_is_cut_short_and_tried_again(self, monkeypatch) -> None:
+        import asyncio
         from unittest.mock import AsyncMock
 
         from app.presentation.telegram import bot as bot_module
 
         monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        monkeypatch.setattr(bot_module, "STARTUP_ATTEMPT_TIMEOUT_SECONDS", 0.01)
+        calls = 0
+
+        async def me() -> AsyncMock:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                await asyncio.sleep(10)
+            return AsyncMock(username="k")
+
         bot = AsyncMock()
-        bot.me.side_effect = RuntimeError("Unauthorized")
+        bot.me = me
 
-        with pytest.raises(RuntimeError):
-            await bot_module.konnekt_username(bot)
-
-        assert bot.me.await_count == 1
+        assert await bot_module.konnekt_username(bot) == "k"
+        assert calls == 2

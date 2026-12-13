@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
-from aiogram.exceptions import TelegramNetworkError
+from aiogram.exceptions import TelegramNetworkError, TelegramServerError
 from aiogram.utils.callback_answer import CallbackAnswerMiddleware
 
 from app.core.alerts import AlertHandler
@@ -60,21 +60,25 @@ _ALREADY_REPORTED = AlreadyReported()
 
 # A connection reset on the first call once failed a deploy (#549, 2026-12-13):
 # the process exited and the deploy's wait called the bot unhealthy, though the
-# restart polled within seconds. 2+4+6+8 s fits the healthcheck's start period.
+# restart polled within seconds. At most 5×10 s of attempts and 2+4+6+8 s of
+# waiting per call, inside the time the healthcheck and the deploy allow.
 STARTUP_ATTEMPTS = 5
+STARTUP_ATTEMPT_TIMEOUT_SECONDS = 10.0
 STARTUP_RETRY_DELAY_SECONDS = 2.0
 
 
 async def _at_startup[T](call: Callable[[], Awaitable[T]], *, name: str) -> T:
-    """Make a call the bot cannot start without, riding out a passing network fault.
+    """Make a call the bot cannot start without, riding out a passing fault.
 
-    Only the network: anything Telegram answered (a revoked token, a refusal)
-    will answer the same way again, and ends the process at once.
+    Retried: the network, a timeout, and Telegram's own 5xx (it restarts too).
+    Anything else Telegram answered (a revoked token, a refusal) will answer the
+    same way again, and ends the process at once.
     """
     for attempt in range(1, STARTUP_ATTEMPTS + 1):
         try:
-            return await call()
-        except TelegramNetworkError as e:
+            async with asyncio.timeout(STARTUP_ATTEMPT_TIMEOUT_SECONDS):
+                return await call()
+        except (TelegramNetworkError, TelegramServerError, TimeoutError) as e:
             if attempt == STARTUP_ATTEMPTS:
                 raise
             logger.warning("startup_call_retry", call=name, attempt=attempt, error=str(e), error_type=type(e).__name__)
@@ -83,7 +87,7 @@ async def _at_startup[T](call: Callable[[], Awaitable[T]], *, name: str) -> T:
 
 
 async def konnekt_username(bot: Bot) -> str | None:
-    """The main bot's @name, which the retired bots send people to."""
+    """The main bot's @name, asked once with retries; aiogram's poller reuses the cached answer."""
     return (await _at_startup(bot.me, name="get_me")).username
 
 
@@ -212,10 +216,13 @@ async def _serve() -> None:
 
     tasks: list[Coroutine[Any, Any, None]] = []
 
+    # Always, not only for the retired bots: the poller's first act is the same
+    # getMe, unretried, and Bot.me() caches what this one got.
+    main_username = await konnekt_username(main_bot)
+
     from app.presentation.telegram.moved import build_moved_bots
 
     if moved := build_moved_bots(session_maker):
-        main_username = await konnekt_username(main_bot)
         for moved_bot, moved_dp in moved:
             # The bot id is the token's public half: enough to tell them apart in the logs.
             name = f"moved:{moved_bot.id}"
