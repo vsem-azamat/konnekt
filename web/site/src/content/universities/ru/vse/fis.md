@@ -7,7 +7,7 @@ coverAlt: "Корпуса VŠE на Жижкове: справа круглое 
 coverFocus: 0.5
 coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_5.jpg" }
 photos:
-  - { src: "../../../../assets/places/vse/fis-aula.jpg", author: "Vysoka skola ekonomicka v praze", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:The_Vencovsk%C3%A9ho_Auditorium.jpg", cropped: true }
+  - { src: "../../../../assets/places/vse/fis-aula.jpg", author: "Vysoka skola ekonomicka v praze", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:The_Vencovsk%C3%A9ho_Auditorium.jpg", cropped: false }
   - { src: "../../../../assets/places/vse/fis-dvorana.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_dvorana.jpg", cropped: true }
 title: "FIS VŠE: информатика, данные, учёба, поступление"
 description: "FIS VŠE в Праге: информатика, статистика и анализ данных, шесть программ на чешском и две на английском, кампус на Жижкове, общежития и поступление."
