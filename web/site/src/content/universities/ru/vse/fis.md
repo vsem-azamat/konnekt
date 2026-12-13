@@ -14,6 +14,7 @@ description: "FIS VŠE в Праге: информатика, статистик
 website: https://fis.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/", title: "Vysoká škola ekonomická v Praze (VŠE)", checked_at: 2026-12-13 }
@@ -36,7 +37,6 @@ sources:
   - { url: "https://fis.vse.cz/english/about/bachelors-degree-programs/economic-data-science/", title: "Economic Data Science (FIS VŠE)", checked_at: 2026-12-13 }
   - { url: "https://suz.vse.cz/zajemci-o-ubytovani/zadosti-o-ubytovani/podani-zadosti-o-ubytovani/", title: "Instrukce k podání žádosti o ubytování v AR 2026/2027 (Koleje VŠE)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 FIS VŠE (Fakulta informatiky a statistiky, FIS) — факультет информатики и статистики Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^hist] Это не московская Высшая школа экономики (ВШЭ): у пражского вуза своё название и своя история. В нынешнем виде факультет возник в 1991 году при реорганизации VŠE как один из пяти новых факультетов.[^prof] Он объединяет кафедры и программы, где информационные системы, статистические, эконометрические и другие математические методы применяют во всех областях хозяйственной жизни; в состав входит и философия.[^prof]

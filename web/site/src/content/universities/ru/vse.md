@@ -2,10 +2,10 @@
 name: "VŠE — Экономический университет в Праге"
 short: "VŠE"
 lead: "Шесть факультетов, кампус на Жижкове, международные аккредитации и общежития для студентов из других городов."
-cover: ../../../assets/places/vse/vse-stara-budova.jpg
-coverAlt: "Вход в Старое здание VŠE на Жижкове: кирпичный фасад, козырёк на колоннах и эмблема VŠE над дверью"
+cover: ../../../assets/places/vse/vse-cover.jpg
+coverAlt: "Старое здание VŠE на площади Черчилля: светлый фасад с тёмными пилонами и козырьком над входом, справа памятник Черчиллю, на переднем плане голые деревья"
 coverFocus: 0.5
-coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_star%C3%A1_budova_3.jpg", cropped: false }
+coverCredit: { author: "Ludek", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Vysoka_skola_ekonomicka_stara_budova.jpg", blurred: true }
 photos:
   - { src: "../../../assets/places/vse/vse-rajska-atrium.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_rajsk%C3%A1_budova_hala_1.jpg" }
   - { src: "../../../assets/places/vse/vse-jizni-mesto.jpg", author: "Pavel Hrdlička (Czech Wikipedia user Packa)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Ekonomick%C3%A1_street,_Praha.jpg", cropped: false }
@@ -15,6 +15,7 @@ description: "VŠE — Экономический университет в Пр
 website: https://www.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/", title: "O VŠE: Vysoká škola ekonomická v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }
@@ -35,7 +36,6 @@ sources:
   - { url: "https://fph.vse.cz/uchazeci/bakalarske-studium/prijimaci-zkousky/", title: "Přijímací řízení do bakalářského studia (FPH VŠE)", checked_at: 2026-12-13 }
   - { url: "https://fm.vse.cz/bakalarske-studium/chci-byt-bc/", title: "Chci být bakalář (FM VŠE)", checked_at: 2026-12-13 }
   - { url: "https://suz.vse.cz/", title: "Koleje VŠE v Praze (Správa účelových zařízení VŠE)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 Экономический университет в Праге (Vysoká škola ekonomická v Praze, VŠE) — государственный вуз, основанный в 1953 году. По данным самой школы, это крупнейший государственный экономический вуз Чехии: шесть факультетов и больше 13 тысяч студентов.[^prof] Пять факультетов работают в центре Праги, шестой, факультет менеджмента, находится в Йиндржихув-Градеце.[^prof] Школа называет себя единственным государственным вузом страны, который занимается только экономикой и менеджментом.[^why]

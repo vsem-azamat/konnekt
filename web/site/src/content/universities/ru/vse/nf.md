@@ -13,6 +13,7 @@ description: "NF VŠE в Праге: экономика широким проф�
 website: https://nf.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/bakalarske-programy/", title: "Bakalářské programy (NF VŠE)", checked_at: 2026-12-13 }
   - { url: "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/prijimaci-rizeni-podrobne-informace-pro-uchazece/", title: "Přijímací řízení, podrobné informace pro uchazeče (NF VŠE)", checked_at: 2026-12-13 }
@@ -30,7 +31,6 @@ sources:
   - { url: "https://nf.vse.cz/homepage/o-fakulte/katedry-a-pracoviste/historicky-klub-nf-vse/", title: "Historický klub NF VŠE", checked_at: 2026-12-13 }
   - { url: "https://nf.vse.cz/homepage/studenti/vedlejsi-specializace/", title: "Vedlejší specializace (NF VŠE)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 NF VŠE (Národohospodářská fakulta, «Народнохозяйственный факультет») — один из шести факультетов Экономического университета в Праге (VŠE). Название «Fakulta národohospodářská» появилось в 1968 году, когда так переименовали Факультет политической экономии, а в нынешнем виде факультет возник в 1991 году при перестройке структуры школы.[^hist] Здесь учат экономике широким профилем: теории, праву, математическим и статистическим методам и гуманитарным дисциплинам, а не только бизнесу.[^prog][^prof]

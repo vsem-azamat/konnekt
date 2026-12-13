@@ -14,6 +14,7 @@ description: "FM VŠE в Йиндржихув-Градеце: бакалаври
 website: https://fm.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://vse.cz/english/?p=6802", title: "History of Prague University of Economics and Business (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://fm.vse.cz/english/international-relations/the-faculty-of-management/", title: "The Faculty of Management (FM VŠE)", checked_at: 2026-12-13 }
@@ -36,7 +37,6 @@ sources:
   - { url: "https://fm.vse.cz/wp-content/uploads/page/11080/podminky_bc_27_28.pdf", title: "Podmínky přijímacího řízení do bakalářského studia 2027/2028 (FM VŠE, PDF)", checked_at: 2026-12-13 }
   - { url: "https://fm.vse.cz/bakalarske-studium/nejcastejsi-otazky/", title: "Nejčastější otázky (FM VŠE)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 FM — Факультет менеджмента (Fakulta managementu) Экономического университета в Праге (VŠE) в Йиндржихув-Градеце, южночешском городе примерно в 150 километрах от столицы.[^camp] До 1998 года он входил в Южночешский университет в Чешских Будейовицах, а затем стал шестым факультетом VŠE.[^hist] Сегодня это единственный факультет VŠE вне Праги и, как пишет сам факультет, самый молодой из них.[^fmen] На странице «О факультете» он представляется как «самый маленький и самый молодой», а своим домом называет живописный исторический город среди южночешских пейзажей.[^about]

@@ -15,6 +15,7 @@ description: "FPH VŠE в Праге: менеджмент и бизнес-ад�
 website: https://fph.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/", title: "Vysoká škola ekonomická v Praze (VŠE)", checked_at: 2026-12-13 }
@@ -40,7 +41,6 @@ sources:
   - { url: "https://kaj.vse.cz/prijimaci-zkouska-z-ceskeho-jazyka/", title: "Vstupní test z českého jazyka (Katedra anglického jazyka VŠE)", checked_at: 2026-12-13 }
   - { url: "https://suz.vse.cz/zajemci-o-ubytovani/zadosti-o-ubytovani/podani-zadosti-o-ubytovani/", title: "Instrukce k podání žádosti o ubytování v AR 2026/2027 (Koleje VŠE)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 FPH VŠE (Fakulta podnikohospodářská, FPH) — факультет менеджмента и бизнес-администрирования Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^hist] Это не московская Высшая школа экономики (ВШЭ): у пражского вуза своё название и своя история. В нынешнем виде факультет существует с 1991 года, когда VŠE перестроила свою структуру и получила пять факультетов, среди них FPH.[^hist] Сам факультет пишет, что он единственный в Чехии с аккредитацией Triple Crown, то есть сразу с тремя международными аккредитациями, AACSB, EQUIS и AMBA, и что это ставит его в число одного процента лучших бизнес-школ мира.[^prof]

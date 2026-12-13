@@ -14,6 +14,7 @@ description: "ЧВУТ в Праге: инженерная школа с 1707 г
 website: https://www.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/historie", title: "Historie ČVUT (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/proc-studovat-na-cvut", title: "Proč studovat na ČVUT (ČVUT)", checked_at: 2026-12-13 }
@@ -29,7 +30,6 @@ sources:
   - { url: "https://www.cvut.cz/informace-pro-studenty-z-rus-a-blr", title: "Informace pro studenty z Ruska a Běloruska (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.muvs.cvut.cz/cs/studium/celozivotni-vzdelavani/kurzy-ceskeho-jazyka-pro-cizince", title: "Kurzy českého jazyka pro cizince (MÚVS ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/sprava-ucelovych-zarizeni", title: "Správa účelových zařízení (ČVUT)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 ЧВУТ (České vysoké učení technické v Praze) — технический университет Праги, который ведёт свою историю с 1707 года. Тогда император Йозеф I одобрил просьбу военного инженера Кристиана Йозефа Вилленберга учить в Праге «инженерному искусству»; первые занятия начались в январе 1718 года.[^hist] Сам университет пишет о себе как об одном из крупнейших и старейших технических вузов мира, где сегодня учатся больше 17 800 студентов.[^why]
