@@ -15,6 +15,7 @@ description: "Электротехнический факультет ЧВУТ �
 website: https://fel.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/fakulta-elektrotechnicka", title: "Fakulta elektrotechnická (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://fel.cvut.cz/cs/fakulta", title: "Fakulta elektrotechnická (FEL ČVUT)", checked_at: 2026-12-13 }
@@ -35,7 +36,6 @@ sources:
   - { url: "https://www.cvut.cz/sites/default/files/content/a00980d0-597c-4305-9436-1b1ccfd6043f/cs/20261119-kriticke-studijni-programy.pdf", title: "Seznam kritických studijních programů ČVUT, 19. 11. 2026 (PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/informace-pro-studenty-z-rus-a-blr", title: "Informace pro studenty z Ruska a Běloruska (ČVUT)", checked_at: 2026-12-13 }
 chats: [https://t.me/cvut_fel, https://t.me/FEL_OI, https://t.me/felexams]
-draft: true
 ---
 
 FEL ЧВУТ — Электротехнический факультет Чешского технического университета в Праге, один из его восьми факультетов.[^cvut] Сам факультет называет себя центром образования и науки в электротехнике и информатике и учит робототехнике, программной инженерии, кибернетике, автоматизации, электронике и медиатехнике.[^about] От машиностроительного факультета он отделился с 1950/51 учебного года, а за эти годы выдал, по его данным, около 30 000 дипломов.[^hist][^fac]

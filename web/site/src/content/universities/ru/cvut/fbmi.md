@@ -13,6 +13,7 @@ description: "ФБМИ ЧВУТ в Кладно: техника и медици�
 website: https://www.fbmi.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/fakulta-biomedicinskeho-inzenyrstvi", title: "Fakulta biomedicínského inženýrství (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/historie", title: "Historie ČVUT (ČVUT)", checked_at: 2026-12-13 }
@@ -33,7 +34,6 @@ sources:
   - { url: "https://www.cvut.cz/sites/default/files/content/a00980d0-597c-4305-9436-1b1ccfd6043f/cs/20261119-kriticke-studijni-programy.pdf", title: "Kritické studijní programy ČVUT, 19. 11. 2026 (PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/informace-pro-studenty-z-rus-a-blr", title: "Informace pro studenty z Ruska a Běloruska (ČVUT)", checked_at: 2026-12-13 }
 chats: [https://t.me/cvut_fbmi]
-draft: true
 ---
 
 ФБМИ ЧВУТ — факультет биомедицинской инженерии Чешского технического университета, второй по молодости из его факультетов: он вырос из Института биомедицинской инженерии и открылся в 2005 году.[^about] Здесь учат на стыке техники и медицины: от медицинской техники и нанотехнологий для здравоохранения до физиотерапии, скорой помощи и защиты населения. Сам факультет пишет, что построен на междисциплинарном подходе к этому стыку и что он единственный публичный вуз Среднечешского края.[^fac]

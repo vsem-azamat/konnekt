@@ -16,6 +16,7 @@ description: "FSv ЧВУТ в Праге: строительство, архит
 website: https://www.fsv.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/fakulta-stavebni", title: "Fakulta stavební (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fsv.cvut.cz/studijni-programy/", title: "Studijní programy (FSv ČVUT)", checked_at: 2026-12-13 }
@@ -35,7 +36,6 @@ sources:
   - { url: "https://www.fsv.cvut.cz/spoluprace/hledate-praci-v-oboru/", title: "Hledáte práci v oboru? (FSv ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fsv.cvut.cz/spoluprace/fsv-bridge/", title: "FSv Bridge (FSv ČVUT)", checked_at: 2026-12-13 }
 chats: [https://t.me/cvut_fsv]
-draft: true
 ---
 
 Строительный факультет ЧВУТ (Fakulta stavební, FSv) учит строительной инженерии, архитектуре и геодезии. Сам факультет называет себя самым большим из восьми факультетов Чешского технического университета и его историческим фундаментом.[^cvut] Свою историю он ведёт от Сословной инженерной школы в Праге, основанной по рескрипту императора Йозефа I от 18 января 1707 года; факультет пишет, что это была первая публичная инженерная школа в Центральной Европе, а занятия там начались в 1718 году.[^hist]

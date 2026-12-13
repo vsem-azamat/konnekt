@@ -14,6 +14,7 @@ description: "FJFI ЧВУТ в Праге: ядерные науки и физи
 website: https://www.fjfi.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/fakulta-jaderna-a-fyzikalne-inzenyrska", title: "Fakulta jaderná a fyzikálně inženýrská (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fjfi.cvut.cz/cz/fakulta/o-fakulte-0", title: "O fakultě (FJFI ČVUT)", checked_at: 2026-12-13 }
@@ -32,7 +33,6 @@ sources:
   - { url: "https://www.fjfi.cvut.cz/cz/uchazeci/bakalarske-studium/programy-bakalarskeho-studia", title: "Programy bakalářského studia (FJFI ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fjfi.cvut.cz/cz/fakulta/welcome-office", title: "Welcome office (FJFI ČVUT)", checked_at: 2026-12-13 }
 chats: [https://t.me/cvut_fjfi]
-draft: true
 ---
 
 FJFI, которую студенты зовут «Jaderka»,[^tut] основана в 1955 году в рамках чехословацкой ядерной программы, а в 1959 году вошла в ЧВУТ.[^about] Факультет изучает естественные науки и их инженерное применение: математику, физику, химию и информатику.[^about] Сам факультет называет себя самой значимой научно-исследовательской частью ЧВУТ,[^about] а уникальным в Чехии считает себя из-за «ядерных» кафедр: ядерной химии, дозиметрии и применения ионизирующего излучения, ядерных реакторов.[^fac]

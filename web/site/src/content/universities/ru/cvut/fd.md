@@ -14,6 +14,7 @@ description: "Транспортный факультет ЧВУТ в Праге
 website: https://www.fd.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/fakulta-dopravni", title: "Fakulta dopravní (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fd.cvut.cz/fakulta/historie-fakulty-dopravni", title: "Historie Fakulty dopravní (FD ČVUT)", checked_at: 2026-12-13 }
@@ -32,7 +33,6 @@ sources:
   - { url: "https://www.fd.cvut.cz/storage/prijimaci-rizeni/pr2027-2028/PR-2027-2028-B+N-standardni_termin.pdf", title: "Příkaz děkana 3/2026: přijímací řízení 2027/2028 (FD ČVUT, PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/sites/default/files/content/a00980d0-597c-4305-9436-1b1ccfd6043f/cs/20261119-kriticke-studijni-programy.pdf", title: "Kritické studijní programy ČVUT, 19. 11. 2026 (PDF)", checked_at: 2026-12-13 }
 chats: [https://t.me/cvut_fd]
-draft: true
 ---
 
 ФД ЧВУТ — транспортный факультет Чешского технического университета в Праге. Занятия на нём начались в 1993/94 учебном году, так что он один из самых молодых из восьми факультетов ЧВУТ.[^hist] Здесь собраны железные дороги, авиация, автомобильные дороги, логистика и телематика, и сам факультет пишет, что такое сочетание «в рамках ЧВУТ» только у него.[^home] Свою задачу он описывает так: готовить специалистов и вести исследования в области транспорта, телематики и телекоммуникаций с опорой на современные технологии и умные транспортные системы.[^fac]

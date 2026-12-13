@@ -14,6 +14,7 @@ description: "Факультет архитектуры ЧВУТ в Праге: 
 website: https://www.fa.cvut.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.fa.cvut.cz/cs/fakulta/o-fakulte", title: "O fakultě (FA ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fa.cvut.cz/cs/uchazeci/proc-jit-na-fa/poznejte-fakultu", title: "Poznejte fakultu (FA ČVUT)", checked_at: 2026-12-13 }
@@ -37,7 +38,6 @@ sources:
   - { url: "https://www.fa.cvut.cz/cs/aktualne/160360-prijimaci-rizeni-do-bakalarskych-studijnich-programu-pro-akademicky-rok-2027-28", title: "Přijímací řízení do bakalářských studijních programů pro akademický rok 2027/28 (FA ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/sites/default/files/content/74c76d2e-7f4d-4cb1-ac28-b0765c7f88f2/cs/20261014-statut-cvut-v-praze-xv-uplne-zneni-ucinnost-od-01102026.pdf", title: "Statut ČVUT XV, úplné znění s účinností od 1. 10. 2026, příloha č. 5 (PDF)", checked_at: 2026-12-13 }
 chats: [https://t.me/cvut_fa]
-draft: true
 ---
 
 Факультет архитектуры ЧВУТ учит архитектуре, ландшафтной архитектуре и промышленному дизайну. Преподают здесь, по словам факультета, практикующие архитекторы, урбанисты и дизайнеры.[^poz] Сам факультет называет себя самой старой, самой большой и самой значимой организацией в Чехии, дающей образование в этой области.[^about] В составе ЧВУТ он с 1976 года,[^hist] а архитектуру в Праге преподают почти триста лет: с середины XVIII века её учили в Сословной инженерной школе, основанной в 1707 году.[^about]
