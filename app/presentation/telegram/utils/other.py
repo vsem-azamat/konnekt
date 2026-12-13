@@ -64,6 +64,8 @@ async def answer_privately(message: types.Message, text: str, seconds: int = 60,
                 "ephemeral_answer_refused", chat_id=message.chat.id, error=str(err), error_type=type(err).__name__
             )
         else:
+            # Counted against the refusals above: Azamat chose to try this in production (13693).
+            logger.info("ephemeral_answer_sent", chat_id=message.chat.id)
             if (ephemeral_id := sent.ephemeral_message_id) is not None:
                 chat_id, user_id = message.chat.id, user.id
                 _schedule(
