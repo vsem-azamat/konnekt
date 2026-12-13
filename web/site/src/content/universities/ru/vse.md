@@ -22,6 +22,9 @@ sources:
   - { url: "https://www.vse.cz/studenti/prostory-a-sluzby/kampus/", title: "Kampus VŠE (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/pruvodce-budovami/", title: "Průvodce budovami (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/zajemci-o-studium/bakalarske-obory/nabidka-studia/", title: "Nabídka bakalářských oborů (VŠE)", checked_at: 2026-12-13 }
+  - { url: "https://ffu.vse.cz/uchazeci-bakalarske-studium/studijni-programy/", title: "Studijní programy bakalářského studia (FFÚ VŠE)", checked_at: 2026-12-13 }
+  - { url: "https://ffu.vse.cz/uchazeci-bakalarske-studium/bachelor-in-finance-and-accounting-bifa/", title: "About the BIFA Programme (FFÚ VŠE)", checked_at: 2026-12-13 }
+  - { url: "https://fis.vse.cz/bakalarske-studium/bakalarske-programy/", title: "Programy bakalářského studia (FIS VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/zajemci-o-studium/bakalarske-obory/prijimaci-rizeni-a-prihlaska-ke-studiu/", title: "Přijímací řízení a přihláška ke studiu, bakalářské studium (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/zajemci-o-studium/bakalarske-obory/posuzovani-zahranicniho-vzdelani-v-ramci-prijimaciho-rizeni/", title: "Posuzování zahraničního vzdělání v rámci přijímacího řízení (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/aktuality/vse-je-nejlepsi-business-skolou-ve-stredni-a-vychodni-evrope-podle-zebricku-eduniversal-2027/", title: "VŠE je nejlepší business školou ve střední a východní Evropě podle žebříčku Eduniversal 2027 (VŠE)", checked_at: 2026-12-13 }
@@ -71,12 +74,12 @@ VŠE открылась 1 сентября 1953 года с пятью факу�
 
 ## Факультеты и программы
 
-Каждый из шести факультетов ведёт свои бакалаврские программы; в предложении школы на сегодня такие.[^nab]
+Каждый из шести факультетов ведёт свои бакалаврские программы; список ниже составлен по предложению школы и страницам самих факультетов.[^nab]
 
-- Fakulta financí a účetnictví (FFÚ): финансы, банковское дело и страхование, учёт и финансовое управление предприятием, налоги и налоговая политика; все на чешском.
+- Fakulta financí a účetnictví (FFÚ): финансы, банковское дело и страхование, учёт и финансовое управление предприятием, налоги и налоговая политика на чешском; Bachelor in Finance and Accounting (BIFA) на английском.[^ffuprog][^bifa]
 - Fakulta mezinárodních vztahů (FMV): международная торговля, международные исследования и дипломатия, туризм и гостиничный менеджмент на чешском, а также комбинированная программа «Менеджер торговли»; International Business и International and Diplomatic Studies на английском.
 - Fakulta podnikohospodářská (FPH): экономика предприятия и менеджмент, Arts Management на чешском; Bachelor of Business Administration и Economics of Markets and Organizations на английском.
-- Fakulta informatiky a statistiky (FIS): прикладная информатика, Data Analytics, анализ экономических данных и математическое моделирование, информационная наука и веб-технологии, мультимедиа на чешском; Economic Data Science на английском.
+- Fakulta informatiky a statistiky (FIS): прикладная информатика, Data Analytics, анализ экономических данных и математическое моделирование, игровой дизайн и аналитика, информационная наука и веб-технологии, мультимедиа на чешском; Business Information Systems and Computer Science и Economic Data Science на английском.[^fisprog]
 - Národohospodářská fakulta (NF): экономика, народное хозяйство, государственное управление и региональное развитие на чешском; Economics на английском.
 - Fakulta managementu (FM): Management на чешском, очная и комбинированная формы.
 
@@ -116,7 +119,8 @@ VŠE пишет, что её выпускники хорошо устраива�
 | Студентов | больше 13 000[^prof] |
 | Факультетов | 6[^prof] |
 | Вузов-партнёров | больше 250[^prof] |
-| Бакалавриат на английском | Economics (NF), 6 000 евро в год для поступающих на 2027/28[^econ] |
+| Бакалавриат на английском | Economics (NF); BIFA (FFÚ); International Business и International and Diplomatic Studies (FMV); Bachelor of Business Administration и Economics of Markets and Organizations (FPH); Business Information Systems and Computer Science и Economic Data Science (FIS)[^nab][^bifa][^fisprog] |
+| Плата за английскую программу | Economics (NF): 6 000 евро в год для поступающих на 2027/28[^econ] |
 
 [^prof]: O VŠE, Vysoká škola ekonomická v Praze — [vse.cz](https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/)
 [^hist]: Historie Vysoké školy ekonomické v Praze — [vse.cz](https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/)
@@ -124,6 +128,9 @@ VŠE пишет, что её выпускники хорошо устраива�
 [^camp]: Kampus VŠE — [vse.cz](https://www.vse.cz/studenti/prostory-a-sluzby/kampus/)
 [^bld]: Průvodce budovami — [vse.cz](https://www.vse.cz/informace-o-vse/profil-skoly/pruvodce-budovami/)
 [^nab]: Nabídka bakalářských oborů — [vse.cz](https://www.vse.cz/zajemci-o-studium/bakalarske-obory/nabidka-studia/)
+[^ffuprog]: Studijní programy bakalářského studia, FFÚ VŠE — [ffu.vse.cz](https://ffu.vse.cz/uchazeci-bakalarske-studium/studijni-programy/)
+[^bifa]: About the BIFA Programme, FFÚ VŠE — [ffu.vse.cz](https://ffu.vse.cz/uchazeci-bakalarske-studium/bachelor-in-finance-and-accounting-bifa/)
+[^fisprog]: Programy bakalářského studia, FIS VŠE — [fis.vse.cz](https://fis.vse.cz/bakalarske-studium/bakalarske-programy/)
 [^admission]: Přijímací řízení a přihláška ke studiu — [vse.cz](https://www.vse.cz/zajemci-o-studium/bakalarske-obory/prijimaci-rizeni-a-prihlaska-ke-studiu/)
 [^zahr]: Posuzování zahraničního vzdělání v rámci přijímacího řízení — [vse.cz](https://www.vse.cz/zajemci-o-studium/bakalarske-obory/posuzovani-zahranicniho-vzdelani-v-ramci-prijimaciho-rizeni/)
 [^edu]: VŠE je nejlepší business školou ve střední a východní Evropě podle žebříčku Eduniversal 2027 — [vse.cz](https://www.vse.cz/aktuality/vse-je-nejlepsi-business-skolou-ve-stredni-a-vychodni-evrope-podle-zebricku-eduniversal-2027/)

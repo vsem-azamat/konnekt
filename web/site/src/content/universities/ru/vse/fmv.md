@@ -6,9 +6,6 @@ cover: ../../../../assets/places/vse/fmv-cover.jpg
 coverAlt: "Вход в Новое здание VŠE на Жижкове: красно-кирпичный корпус с рядами белых окон, над входом надпись «Vysoká škola ekonomická», перед ним площадка, справа ёлка"
 coverFocus: 0.5
 coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_3.jpg" }
-photos:
-  - { src: "../../../../assets/places/vse/fmv-hall.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_dvorana.jpg", cropped: true }
-  - { src: "../../../../assets/places/vse/fmv-courtyard.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_dv%C5%AFr.jpg", cropped: true }
 title: "FMV VŠE: международный бизнес, учёба, поступление"
 description: "FMV VŠE в Праге: международная торговля, дипломатия и туризм, 2–3 иностранных языка, программы на чешском и английском, общежития и поступление."
 website: https://fmv.vse.cz
@@ -34,13 +31,14 @@ sources:
   - { url: "https://www.vse.cz/english/study-at-vse/assessing-foreign-education-in-the-admissions-process/", title: "Assessing foreign education in the admissions process (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/", title: "O VŠE (VŠE)", checked_at: 2026-12-13 }
+  - { url: "https://www.vse.cz/zajemci-o-studium/bakalarske-obory/proc-studovat-na-vse/", title: "Proč studovat na VŠE (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/pruvodce-budovami/", title: "Průvodce budovami (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://suz.vse.cz/zajemci-o-ubytovani/zadosti-o-ubytovani/prvni-rocniky/", title: "Příručka podání žádosti pro prváka (Koleje VŠE)", checked_at: 2026-12-13 }
 draft: true
 ---
 
-FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет международных отношений Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^vse] Не стоит путать его с московской VŠE: это другой университет. Факультет называет себя одним из крупнейших в VŠE; его предшественницей была Fakulta obchodní (торговый факультет), а в нынешнем виде факультет существует с реорганизации 1991 года.[^prof][^hist] Он развивает исследования и учёбу в области международных экономических отношений, туризма и гостиничного менеджмента, международной политики и дипломатии, торгового и международного права.[^prof]
+FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет международных отношений Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^vse] Это не московская Высшая школа экономики (ВШЭ): у пражского вуза своё название и своя история. Факультет называет себя одним из крупнейших в VŠE; его предшественницей была Fakulta obchodní (торговый факультет), а в нынешнем виде факультет существует с реорганизации 1991 года.[^prof][^hist] Он развивает исследования и учёбу в области международных экономических отношений, туризма и гостиничного менеджмента, международной политики и дипломатии, торгового и международного права.[^prof]
 
 Факультет называет принципом всей работы интернационализацию: он хочет создавать международную среду, чтобы готовить студентов к работе в международных компаниях и организациях.[^prof] По его словам, важная ценность учёбы на FMV — высокий уровень знания двух-трёх иностранных языков, в том числе в профессиональном применении.[^prof] В своём видении факультет хочет входить в тройку лучших школ региона Центральной и Восточной Европы.[^prof]
 
@@ -74,13 +72,9 @@ FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет межд�
 
 Факультет работает в жижковском кампусе VŠE: адрес nám. W. Churchilla 4, деканат и большинство кафедр на втором этаже нового здания, кафедры английского и немецкого языков и учебный отдел на третьем.[^kont] Здания кампуса открыты по будням с 6:00 до 22:00, в субботу с 7:00 до 16:00. Кроме Жижкова, у университета есть кампус в Южном Городе (Jižní Město) и Факультет менеджмента в Йиндржихув-Градеце.[^bld]
 
-![Зал Нового здания VŠE под стеклянной крышей: ряды пальм и фикусов в белых кадках, плакаты на стойках, в глубине лестница](../../../../assets/places/vse/fmv-hall.jpg "Зал под стеклянной крышей в Новом здании VŠE.")
-
-![Двор Нового здания VŠE сверху: стеклянный павильон и застеклённая крыша двора, красно-кирпичный корпус, на зелёном покрытии столики под красными зонтами, вдали панорама города](../../../../assets/places/vse/fmv-courtyard.jpg "Двор Нового здания VŠE с высоты.")
-
 ## Люди и атмосфера
 
-Факультет пишет, что на VŠE больше пятидесяти студенческих организаций, больше, чем в любом другом пражском вузе. При FMV официально работают шесть: Junior Diplomat Initiative (дипломатия), SKOK (торговля и конкурентоспособность), MUN Prague (Модель ООН; по описанию клуба, каждый год проводит одну из крупнейших международных конференций в Европе), European Horizons (аналитический центр по вопросам ЕС), CUFR (клуб студентов туризма) и FRAC (клуб любителей французского языка и культуры).[^kluby]
+По данным VŠE, в университете больше 40 студенческих объединений.[^whyvse] При FMV официально работают шесть: Junior Diplomat Initiative (дипломатия), SKOK (торговля и конкурентоспособность), MUN Prague (Модель ООН; по описанию клуба, каждый год проводит одну из крупнейших международных конференций в Европе), European Horizons (аналитический центр по вопросам ЕС), CUFR (клуб студентов туризма) и FRAC (клуб любителей французского языка и культуры).[^kluby]
 
 Есть у факультета и «нулевой курс» (nultý ročník): те, у кого не получились экзамены или кто не успел принести аттестат, могут учиться вместе с обычными студентами; после зачисления в следующем году предметы засчитывают. Стоит это 1 000 Kč за кредит, а формального статуса студента при этом нет.[^nul]
 
@@ -92,7 +86,7 @@ FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет межд�
 
 ## Где жить
 
-Для иногородних студентов в общежитиях VŠE подготовлено почти 4 000 мест.[^vse] Заявку первокурсники подают в системе ISKAM со следующего дня после записи в студенты (zápis); для подтверждения интереса вносят резервный залог 8 000 Kč (условия по инструкции для набора 2026/27).[^suz]
+Для иногородних студентов в общежитиях VŠE подготовлено почти 4 000 мест.[^vse] Заявку первокурсники подают в системе ISKAM со следующего дня после записи в студенты (zápis); для подтверждения интереса вносят резервный залог; на 2026/27 год он составлял 8 000 Kč.[^suz]
 
 ## Поступление {.chats}
 
@@ -142,6 +136,7 @@ FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет межд�
 [^visa]: Visa & Health Insurance, VŠE International Degree Programmes — [admissions.vse.cz](https://admissions.vse.cz/admission-procedure/visa/)
 [^par58]: Zákon č. 111/1998 Sb., o vysokých školách, § 58 — [e-Sbírka](https://e-sbirka.gov.cz/sb/1998/111)
 [^vse]: O VŠE — [vse.cz](https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/)
+[^whyvse]: Proč studovat na VŠE — [vse.cz](https://www.vse.cz/zajemci-o-studium/bakalarske-obory/proc-studovat-na-vse/)
 [^hist]: Historie Vysoké školy ekonomické v Praze — [vse.cz](https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/)
 [^bld]: Průvodce budovami, VŠE — [vse.cz](https://www.vse.cz/informace-o-vse/profil-skoly/pruvodce-budovami/)
 [^suz]: Příručka podání žádosti pro prváka, Koleje VŠE — [suz.vse.cz](https://suz.vse.cz/zajemci-o-ubytovani/zadosti-o-ubytovani/prvni-rocniky/)
