@@ -9,7 +9,7 @@ coverCredit: { author: "Karelj", licence: "Public domain", source: "https://comm
 photos:
   - { src: "../../../../assets/places/cuni/mff-malostranske.jpg", author: "Adam Zivner", licence: "CC BY 2.5", licenceUrl: "https://creativecommons.org/licenses/by/2.5/", source: "https://commons.wikimedia.org/wiki/File:Jezuitsk%C3%BD_profesn%C3%AD_d%C5%AFm.jpg" }
   - { src: "../../../../assets/places/cuni/mff-troja.jpg", author: "Jan Záruba", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:MFF_UK,_Troja,_budova_V.jpg" }
-  - { src: "../../../../assets/places/cuni/mff-troja-hall.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha,_campus_v_Hole%C5%A1ovi%C4%8Dk%C3%A1ch,_budova_V,_schodi%C5%A1t%C4%9B_(1).jpg" }
+  - { src: "../../../../assets/places/cuni/mff-troja-hall.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha,_campus_v_Hole%C5%A1ovi%C4%8Dk%C3%A1ch,_budova_V,_schodi%C5%A1t%C4%9B_(1).jpg", cropped: false }
 title: "МФФ УК (MFF UK): факультет, кампусы, учёба, поступление, чаты"
 description: "МФФ УК в Праге: математика, физика и информатика в Карловом университете, кампусы Карлов, Карлин и Троя, поступление на чешском и английском, общежития."
 website: https://www.mff.cuni.cz
@@ -32,6 +32,7 @@ sources:
   - { url: "https://www.mff.cuni.cz/cs/uchazeci/ubytovani-studentu-na-kolejich-uk", title: "Ubytování studentů na kolejích UK (MFF UK)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UK-6311.html?news=16146&locale=cz", title: "Stanovisko UK k nástupu nově přijatých Rusů a Bělorusů ke studiu, 8. 8. 2022 (UK)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
+  - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
 chats: ["https://t.me/matfyz"]
 draft: true
 ---
@@ -65,9 +66,10 @@ draft: true
 ## Три кампуса: Карлов, Карлин, Троя
 
 Подразделения факультета расположены в нескольких местах Праги. На карте факультета отмечены Карлов (здания Ke Karlovu 3 и 5 и спортивный комплекс на Альбертове), Карлин, Троя, Мала Страна и спортивный центр УК в Гостиваржи.[^budovy]
+
 Математики работают в Карлине, в доме на Sokolovská 49/83: здесь Математическая школа, кафедры алгебры, математического анализа, вычислительной математики, теории вероятностей и математической статистики, а также Математический институт УК. Ближайшая станция метро линии B называется Křižíkova, до станции Florenc около 10 минут пешком.[^karlin]
 
-![Белое пятиэтажное здание с тёмными окнами на Малостранской площади: справа тянется ряд машин, слева виден купол церкви](../../../../assets/places/cuni/mff-malostranske.jpg "Здание МФФ на Malostranské náměstí 25 в Малой Стране.")
+![Белое пятиэтажное здание с рядами тёмных окон и черепичной крышей с трубами на Малостранской площади; слева за ним виден купол церкви святого Николая](../../../../assets/places/cuni/mff-malostranske.jpg "Здание МФФ на Malostranské náměstí 25 в Малой Стране.")
 
 В Трое на севере Праги находится большинство кафедр Физической школы; там же корпуса с кафедрами, аудитории, лаборатории тяжёлых технологий, криогенный павильон и мастерские.[^troja] Там же находится студенческое общежитие 17. listopadu на Pátkova 3, которое ведёт служба Koleje a menzy UK.[^troja]
 
@@ -101,7 +103,7 @@ draft: true
 
 Иностранный школьный аттестат подтверждают нострификацией (nostrifikace), европейским или международным бакалавриатом, автоматически признаваемым аттестатом (например, из Словакии, Польши, Венгрии, Словении) или самим факультетом: тогда проверка бесплатна.[^bc] Заверенные копии документов принимают по почте на бумаге; сам факультет документы не заверяет.[^bc][^faq]
 
-О гражданах России и Беларуси есть заявление Карлова университета от 8 августа 2022 года: университет не одобряет коллективной ответственности и подходит к абитуриентам по единым правилам, но из-за остановки приёма заявлений на визы в консульствах новые абитуриенты из этих стран не могли начать учёбу в 2022/23 году.[^rus] Данных о положении на 2027/28 год в источниках этой страницы нет.
+О гражданах России и Беларуси есть заявление Карлова университета от 8 августа 2022 года: университет не одобряет коллективной ответственности и подходит к абитуриентам по единым правилам, но из-за остановки приёма заявлений на визы в консульствах новые абитуриенты из этих стран не могли начать учёбу в 2022/23 году.[^rus] Сейчас, как пишет на странице о визах Факультет социальных наук УК, Чехия не выдаёт новые студенческие визы и разрешения гражданам России, включая двойных граждан, а для граждан Беларуси визовые услуги ограничены.[^visa]
 
 ## Факты {.end}
 
@@ -131,3 +133,4 @@ draft: true
 [^dorm]: Ubytování studentů na kolejích UK, MFF UK — [mff.cuni.cz](https://www.mff.cuni.cz/cs/uchazeci/ubytovani-studentu-na-kolejich-uk)
 [^rus]: Stanovisko UK k nástupu nově přijatých Rusů a Bělorusů ke studiu — [cuni.cz](https://cuni.cz/UK-6311.html?news=16146&locale=cz)
 [^par58]: Zákon č. 111/1998 Sb., o vysokých školách, § 58 — [e-Sbírka](https://e-sbirka.gov.cz/sb/1998/111)
+[^visa]: All about visa, FSV UK — [study.fsv.cuni.cz](https://study.fsv.cuni.cz/how-to-apply/all-about-visa)

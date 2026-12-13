@@ -8,7 +8,7 @@ coverFocus: 0.5
 coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:FF_UK_%C4%8Delo_4.jpg" }
 photos:
   - { src: "../../../../assets/places/cuni/ff-square.jpg", author: "ŠJů", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:N%C3%A1m%C4%9Bst%C3%AD_Jana_Palacha,_Filosofick%C3%A1_fakulta.jpg" }
-  - { src: "../../../../assets/places/cuni/ff-stairs.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:FF_UK_int_schody_4.jpg" }
+  - { src: "../../../../assets/places/cuni/ff-stairs.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:FF_UK_int_schody_4.jpg", cropped: false }
 title: "ФФ УК (FF UK): факультет, программы, поступление, чаты"
 description: "Философский факультет Карлова университета в Праге: история с 1348 года, почти 200 программ, здания в центре, общежития, язык, оплата и поступление."
 website: https://www.ff.cuni.cz
@@ -20,7 +20,7 @@ sources:
   - { url: "https://www.ff.cuni.cz/2026/12/akulta-prevzala-od-zhotovitele-stavbu-arealu-opletalova/", title: "Fakulta převzala od zhotovitele stavbu areálu Opletalova (FF UK)", checked_at: 2026-12-13 }
   - { url: "https://knihovna.ff.cuni.cz/", title: "Knihovna FF UK", checked_at: 2026-12-13 }
   - { url: "https://www.ff.cuni.cz/fakulta/struktura-historie/katedry-a-ustavy/", title: "Katedry, ústavy a další pracoviště (FF UK)", checked_at: 2026-12-13 }
-  - { url: "https://www.ff.cuni.cz/", title: "Filozofická fakulta Univerzity Karlovy: aktuality (FF UK)", checked_at: 2026-12-13 }
+  - { url: "https://www.ff.cuni.cz/2026/12/ff-uk-otevira-ctyri-programy-s-mikrocertifikatem-zameruji-se-na-spravu-dat-prekladatelstvi-digital-humanities-i-public-history/", title: "FF UK otevírá čtyři programy s mikrocertifikátem (FF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.ff.cuni.cz/studium/podpora-a-benefity-pro-studujici/", title: "Podpora a benefity pro studující (FF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.ff.cuni.cz/prijimaci-rizeni/pred-prijimackami/", title: "Co studovat a jak se přihlásit (FF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.ff.cuni.cz/prijimaci-rizeni/po-prijimackach/", title: "Harmonogram přijímacího řízení (FF UK)", checked_at: 2026-12-13 }
@@ -31,6 +31,7 @@ sources:
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UK-6311.html?news=16146&locale=cz", title: "Stanovisko UK k nástupu nově přijatých Rusů a Bělorusů ke studiu (UK, 8. 8. 2022)", checked_at: 2026-12-13 }
   - { url: "https://kam.cuni.cz/kam-26.html", title: "O nás (Koleje a menzy UK)", checked_at: 2026-12-13 }
+  - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
 chats: ["https://t.me/+mdNcnQHQKg84YTRk"]
 draft: true
 ---
@@ -42,10 +43,10 @@ draft: true
 ## Коротко {.brief}
 
 - Бакалавриат в основном на чешском: в перечне приёма на 2027/28 год 51 строка очного бакалавриата на чешском (программы и их специализации считаются отдельно) и одна на английском, Psychology.[^sis]
-- Обучение на чешском бесплатно, на иностранных языках платное.[^sis][^law] Бакалавриат на английском стоит 250 000 Kč в год по странице факультета для абитуриентов, где не указан учебный год.[^app]
+- Обучение на чешском бесплатно, на иностранных языках платное.[^sis][^law] Бакалавриат на английском стоит 250 000 Kč в год.[^app]
 - Для чешской программы нужен документ о чешском на уровне B2; его предъявляют после вступительного экзамена, если требования программы не говорят иного.[^sis]
 - Подача заявок на чешский бакалавриат 2027/28 — с 1 ноября 2026 до 28 февраля 2027 года, на английский — до 31 января 2027.[^pred][^harm]
-- Чат студентов Карлова университета в Telegram — ниже на этой странице.
+- Чат студентов ФФ в Telegram — ниже на этой странице.
 
 ## От свободных искусств до современной гуманитаристики
 
@@ -103,7 +104,7 @@ draft: true
 
 Иностранный школьный аттестат подтверждают одним из четырёх способов: нострификация (её выдают краевые управления, магистрат Праги или министерство образования; факультету за неё платить не нужно), Европейский бакалавриат или IB, аттестат Словакии, Польши, Венгрии или Словении (они признаются автоматически), а в остальных случаях — оценка самого факультета.[^nostr] Оценка платная: на 2027/28 год сбор составляет 1 050 Kč, а при отрицательном результате требуется обычная нострификация. Документы оценивают только у тех, кто сдал вступительный экзамен.[^nostr]
 
-О гражданах России и Беларуси: в заявлении от 8 августа 2022 года Карлов университет писал, что не одобряет коллективной ответственности и оценивает абитуриентов индивидуально, но из-за постановления правительства от 22 июня 2022 года приём заявлений на визы граждан этих стран в посольствах остановлен, поэтому новые принятые не смогли начать учёбу в 2022/23 году.[^ru] Правил на 2027/28 год в источниках факультета нет.
+О гражданах России и Беларуси: в заявлении от 8 августа 2022 года Карлов университет писал, что не одобряет коллективной ответственности и оценивает абитуриентов индивидуально, но из-за постановления правительства от 22 июня 2022 года приём заявлений на визы граждан этих стран в посольствах остановлен, поэтому новые принятые не смогли начать учёбу в 2022/23 году.[^ru] Сейчас, как пишет на странице о визах Факультет социальных наук УК, Чехия не выдаёт новые студенческие визы и разрешения гражданам России, включая двойных граждан, а для граждан Беларуси визовые услуги ограничены.[^visa]
 
 ## Факты {.end}
 
@@ -117,14 +118,14 @@ draft: true
 | Программы бакалавриата 2027/28 | 51 строка очной формы на чешском (с учётом специализаций), 1 очная на английском (Psychology), 3 заочные на чешском[^sis] |
 | Подача заявок, чешский бакалавриат | 1. 11. 2026 – 28. 2. 2027[^harm] |
 | Подача заявок, бакалавриат на иностранном языке | 1. 10. 2026 – 31. 1. 2027[^harm] |
-| Плата за английский бакалавриат | 250 000 Kč в год, по странице факультета без указания учебного года[^app] |
+| Плата за английский бакалавриат | 250 000 Kč в год[^app] |
 
 [^hist]: Historie fakulty, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/fakulta/struktura-historie/historie-fakulty/)
 [^kon]: Kontakty a budovy fakulty, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/kontakt/)
 [^oplet]: Fakulta převzala od zhotovitele stavbu areálu Opletalova, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/2026/12/akulta-prevzala-od-zhotovitele-stavbu-arealu-opletalova/)
 [^knih]: Knihovna FF UK — [knihovna.ff.cuni.cz](https://knihovna.ff.cuni.cz/)
 [^kat]: Katedry, ústavy a další pracoviště, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/fakulta/struktura-historie/katedry-a-ustavy/)
-[^home]: Filozofická fakulta Univerzity Karlovy, aktuality — [ff.cuni.cz](https://www.ff.cuni.cz/)
+[^home]: FF UK otevírá čtyři programy s mikrocertifikátem — [ff.cuni.cz](https://www.ff.cuni.cz/2026/12/ff-uk-otevira-ctyri-programy-s-mikrocertifikatem-zameruji-se-na-spravu-dat-prekladatelstvi-digital-humanities-i-public-history/)
 [^podp]: Podpora a benefity pro studující, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/studium/podpora-a-benefity-pro-studujici/)
 [^pred]: Co studovat a jak se přihlásit, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/prijimaci-rizeni/pred-prijimackami/)
 [^post]: Harmonogram přijímacího řízení, FF UK — [ff.cuni.cz](https://www.ff.cuni.cz/prijimaci-rizeni/po-prijimackach/)
@@ -135,3 +136,4 @@ draft: true
 [^law]: Zákon č. 111/1998 Sb., o vysokých školách, § 58 — [e-Sbírka](https://e-sbirka.gov.cz/sb/1998/111)
 [^ru]: Stanovisko UK k nástupu nově přijatých Rusů a Bělorusů ke studiu, 8. 8. 2022 — [cuni.cz](https://cuni.cz/UK-6311.html?news=16146&locale=cz)
 [^kam]: O nás, Koleje a menzy UK — [kam.cuni.cz](https://kam.cuni.cz/kam-26.html)
+[^visa]: All about visa, FSV UK — [study.fsv.cuni.cz](https://study.fsv.cuni.cz/how-to-apply/all-about-visa)

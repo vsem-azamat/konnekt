@@ -7,8 +7,8 @@ coverAlt: "Здание Přírodovědecké fakulty на улице Viničná, 7:
 coverFocus: 0.45
 coverCredit: { author: "Zákupák", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADrodov%C4%9Bdn%C3%A1_fakulta_UK3.jpg" }
 photos:
-  - { src: "../../../../assets/places/cuni/prf-albertov.jpg", author: "Karelj", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Albertov_D%C4%9Bkan%C3%A1t_1.jpg" }
-  - { src: "../../../../assets/places/cuni/prf-geopark.jpg", author: "Richenza", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Botanick%C3%A1_zahrada_Univerzity_Karlovy_(08).jpg" }
+  - { src: "../../../../assets/places/cuni/prf-albertov.jpg", author: "Karelj", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Albertov_D%C4%9Bkan%C3%A1t_1.jpg", cropped: false }
+  - { src: "../../../../assets/places/cuni/prf-geopark.jpg", author: "Richenza", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Botanick%C3%A1_zahrada_Univerzity_Karlovy_(08).jpg", cropped: false }
   - { src: "../../../../assets/places/cuni/prf-chemie.jpg", author: "Karelj", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Albertov_Chemie_1.jpg" }
 title: "PřF УК (PřF UK): факультет, Альбертов, учёба, поступление, чаты"
 description: "Естественнонаучный факультет Карлова университета в Праге: биология, химия, география, геология, кампус Альбертов, программа Science на английском и поступление."
@@ -85,7 +85,7 @@ PřF УК — естественнонаучный факультет Карло
 
 ## Поступление {.chats}
 
-Заявка подаётся в университетской системе SIS до 28 февраля 2027 года, взнос 1 000 Kč за каждую заявку; для программы Science — 100 EUR.[^cz][^en] Экзамен на чешской программе: письменный тест или устное собеседование по профильным предметам, и всё на чешском. Очный экзамен проходит 7–11 июня 2027 года, запасной срок — 22–23 июня.[^cz][^termin] Освобождение от экзамена возможно по ряду критериев, например по результатам Scio, олимпиад или международных экзаменов вроде AP.[^cz] Экзамен проходит на чешском; сертификат о знании чешского в условиях приёма не упомянут. От абитуриентов ожидают знания английского, достаточного для изучения некоторых предметов на нём.[^cz]
+Заявка подаётся в университетской системе SIS до 28 февраля 2027 года, взнос 1 000 Kč за каждую заявку; для программы Science — 100 EUR.[^cz][^en] Экзамен на чешской программе: письменный тест или устное собеседование по профильным предметам, и всё на чешском. Очный экзамен проходит 7–11 июня 2027 года, запасной срок — 22–23 июня.[^cz][^termin] Освобождение от экзамена возможно по ряду критериев, например по результатам Scio, олимпиад или международных экзаменов вроде AP.[^cz] От абитуриентов ожидают знания английского, достаточного для изучения некоторых предметов на нём.[^cz]
 
 На Science экзамен одноэтапный: онлайн-собеседование по биологии, химии и физике на английском, 19–30 апреля 2027 года. К заявке прикладывают резюме, мотивационное письмо и оценки за два последних года школы.[^science][^en][^termin]
 

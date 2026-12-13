@@ -7,9 +7,9 @@ coverAlt: "Здание Каролинума на углу улиц Железн
 coverFocus: 0.4
 coverCredit: { author: "Tilman2007", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Ovocn%C3%BD_trh,_Karolinum_Praha,_Star%C3%A9_M%C4%9Bsto_20170904_001.jpg" }
 photos:
-  - { src: "../../../assets/places/cuni/cuni-aula-magna.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Karolinum_aula_maxima_2.jpg" }
+  - { src: "../../../assets/places/cuni/cuni-aula-magna.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Karolinum_aula_maxima_2.jpg", cropped: false }
   - { src: "../../../assets/places/cuni/cuni-oriel.jpg", author: "antigerme", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha,_Karolinum,_ark%C3%BD%C5%99_-_panoramio.jpg" }
-  - { src: "../../../assets/places/cuni/cuni-botanical-garden.jpg", author: "Richenza", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Botanick%C3%A1_zahrada_Univerzity_Karlovy_(02).jpg" }
+  - { src: "../../../assets/places/cuni/cuni-botanical-garden.jpg", author: "Richenza", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Botanick%C3%A1_zahrada_Univerzity_Karlovy_(02).jpg", cropped: false }
 title: "Карлов университет (UK): факультеты, учёба, поступление, чаты"
 description: "Карлов университет в Праге: с 1348 года, 17 факультетов, программы на чешском бесплатно и на английском платно, общежития, приём и признание аттестата."
 website: https://cuni.cz
@@ -21,7 +21,7 @@ sources:
   - { url: "https://cuni.cz/UKEN-108.html", title: "Faculties & Structure (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-194.html", title: "Carolinum (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-1642.html", title: "Botanical Garden (Charles University)", checked_at: 2026-12-13 }
-  - { url: "https://cuni.cz/UKEN-1.html", title: "Charles University, novinky (cuni.cz)", checked_at: 2026-12-13 }
+  - { url: "https://cuni.cz/UKEN-379.html?news=30508", title: "CU opens new campus in Hradec Králové, bringing together medicine and pharmacy (cuni.cz)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-1031.html", title: "Study Programmes (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-329.html", title: "Admission Procedure (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-1632.html", title: "Application Deadlines (Charles University)", checked_at: 2026-12-13 }
@@ -44,7 +44,7 @@ Univerzita Karlova (UK) основана в 1348 году королём Кар�
 
 - 17 факультетов, у каждого свои сроки, условия и экзамены; единой приёмной комиссии нет.[^adm]
 - Программы на чешском бесплатны, на иностранном языке платные: по данным университета (страница обновлена в феврале 2026 года), от 40 до 30 620 евро в год, в зависимости от программы.[^fee]
-- Знание чешского для иностранцев каждый факультет проверяет по-своему: сертификат (B1, B2, C1) или собственный тест на экзамене.[^exam]
+- Знание чешского для иностранцев каждый факультет проверяет по-своему: сертификат (B1, B2, C1), собственный тест на экзамене или сам вступительный экзамен, целиком проведённый на чешском.[^exam]
 - Сроки подачи заявок задаёт каждый факультет; индивидуальных продлений нет.[^dead]
 - Чаты студентов Карлова университета в Telegram — ниже на этой странице.
 
@@ -90,7 +90,7 @@ Univerzita Karlova (UK) основана в 1348 году королём Кар�
 
 Для бакалавриата и «длинной» магистратуры нужно законченное среднее образование.[^min] Конкретные сроки на 2027/28 год университет общим списком не публикует: их задаёт каждый факультет, указывая в каталоге программ и на своём сайте. Индивидуальных продлений нет.[^dead]
 
-Экзамены обычно идут с мая до июня–июля. Для английских программ они проходят на английском, чаще всего в Чехии. На чешских программах экзамен на чешском; иностранцы выполняют те же условия, что и чехи, а некоторым нужно подтвердить чешский сертификатом (B1, B2, C1) или пройти тест внутри экзамена. Требования у каждого факультета свои.[^exam]
+Экзамены обычно идут с мая до июня–июля. Для английских программ они проходят на английском, чаще всего в Чехии. На чешских программах экзамен на чешском; иностранцы выполняют те же условия, что и чехи, а некоторым нужно подтвердить чешский сертификатом (B1, B2, C1) или пройти тест внутри экзамена; на части факультетов достаточно самого вступительного экзамена, целиком проведённого на чешском. Требования у каждого факультета свои.[^exam]
 
 Иностранный аттестат или диплом для приёма проверяет сам факультет; такое признание действует только для приёма в UK. Общее признание иностранного среднего образования делает краевое управление (krajský úřad) по месту жительства, высшего — ректорат UK.[^dipl] Для подготовки к экзаменам и визе университет предлагает подготовительные программы Института языковой и подготовительной учёбы (UJOP), обычно на год.[^found]
 
@@ -117,7 +117,7 @@ Univerzita Karlova (UK) основана в 1348 году королём Кар�
 [^fac]: Faculties & Structure — [cuni.cz](https://cuni.cz/UKEN-108.html)
 [^karol]: Carolinum — [cuni.cz](https://cuni.cz/UKEN-194.html)
 [^garden]: Botanical Garden — [cuni.cz](https://cuni.cz/UKEN-1642.html)
-[^news]: Charles University, novinky — [cuni.cz](https://cuni.cz/UKEN-1.html)
+[^news]: CU opens new campus in Hradec Králové, bringing together medicine and pharmacy — [cuni.cz](https://cuni.cz/UKEN-379.html?news=30508)
 [^prog]: Study Programmes — [cuni.cz](https://cuni.cz/UKEN-1031.html)
 [^adm]: Admission Procedure — [cuni.cz](https://cuni.cz/UKEN-329.html)
 [^dead]: Application Deadlines — [cuni.cz](https://cuni.cz/UKEN-1632.html)

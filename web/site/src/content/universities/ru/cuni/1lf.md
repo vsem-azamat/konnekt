@@ -3,12 +3,12 @@ name: "1. LF UK — Первый медицинский факультет Ка�
 short: "1. LF"
 lead: "Медицина в Праге с 1348 года, клиники в больницах города, симуляторы и учёба на чешском или на английском."
 cover: ../../../../assets/places/cuni/1lf-cover.jpg
-coverAlt: "Здание Анатомического института 1. LF на улице U Nemocnice: бежевый фасад с арочными окнами и входом с колоннами, перед ним деревья и припаркованные машины"
+coverAlt: "Здание Анатомического института 1. LF на улице U Nemocnice: бежевый фасад с арочными окнами и входом с колоннами, перед ним деревья"
 coverFocus: 0.5
 coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Praha_Anatom._%C3%BAstav_5.jpg" }
 photos:
   - { src: "../../../../assets/places/cuni/1lf-kateriska.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Ke_Karlovu_d%C4%9Bkan%C3%A1t_1._LF.jpg" }
-  - { src: "../../../../assets/places/cuni/1lf-lecture.jpg", author: "Vladimír Šigut, Univerzita Karlova", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Prostory_a_zazemi_1._lekarske_fakulty_UK_(1._LF_UK)_v_Praze_(ilustracni_fotografie)_(UK0124).jpg" }
+  - { src: "../../../../assets/places/cuni/1lf-lecture.jpg", author: "Vladimír Šigut, Univerzita Karlova", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Prostory_a_zazemi_1._lekarske_fakulty_UK_(1._LF_UK)_v_Praze_(ilustracni_fotografie)_(UK0124).jpg", cropped: false }
   - { src: "../../../../assets/places/cuni/1lf-anatomy.jpg", author: "Vladimír Šigut, Univerzita Karlova", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Prostory_a_zazemi_1._lekarske_fakulty_UK_(1._LF_UK)_v_Praze_(ilustracni_fotografie)_(UK0144).jpg" }
 title: "1. LF УК (1. LF UK): факультет, клиники, учёба, поступление"
 description: "1. медицинский факультет Карлова университета в Праге: история с 1348 года, общая медицина и стоматология, чешская и английская программы, вступительные и общежития."
@@ -41,6 +41,8 @@ sources:
   - { url: "https://en.lf1.cuni.cz/new-before-applying", title: "Before applying (1. LF UK)", checked_at: 2026-12-13 }
   - { url: "https://en.lf1.cuni.cz/new-preparing-for-arrival", title: "Preparing for arrival (1. LF UK)", checked_at: 2026-12-13 }
   - { url: "https://kam.cuni.cz/KAM-596.html", title: "Důležité informace o ubytování (Koleje a menzy UK)", checked_at: 2026-12-13 }
+  - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
+  - { url: "https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101", title: "Nostrifikace zahraničního vysvědčení (Portál veřejné správy)", checked_at: 2026-12-13 }
 draft: true
 ---
 
@@ -110,7 +112,7 @@ draft: true
 
 Чешские программы в государственных вузах Чехии, как пишет факультет, обычно бесплатны независимо от гражданства, но экзамен и учёба идут по-чешски.[^en] Английские программы платные: на 2027/28 год 24 250 EUR в год и для общей медицины, и для стоматологии. Плата за первый год вносится до зачисления в сентябре.[^en][^bef] Скидок и стипендий новичкам факультет не даёт; со второго курса возможна небольшая стипендия за успеваемость, сейчас около 800 EUR.[^bef]
 
-Знание чешского для английской программы не требуется, курсы чешского включены в учебный план первых трёх лет.[^bef] Ограничений по гражданству для английских программ, по словам факультета, нет, а отдельных условий для граждан России и Беларуси на страницах о приёме не указано.[^bef]
+Знание чешского для английской программы не требуется, курсы чешского включены в учебный план первых трёх лет.[^bef] Требования и плата для английских программ, по словам факультета, одинаковы независимо от гражданства.[^bef] Сейчас, как пишет на странице о визах Факультет социальных наук УК, Чехия не выдаёт новые студенческие визы и разрешения гражданам России, включая двойных граждан, а для граждан Беларуси визовые услуги ограничены.[^visa]
 
 ## Поступление {.chats}
 
@@ -122,7 +124,7 @@ draft: true
 
 **Английская программа (набор на 2027/28 год).** Заявки принимают с 1 ноября 2026 до 30 апреля 2027 года, взнос 285 EUR, экзамен в Праге 25 мая 2027 года (дополнительный срок — 4 июня).[^en] Экзамен двухэтапный: очный тест по биологии, химии и общей науке (включая физику и логику), затем онлайн-интервью MMI из пяти станций по 20 баллов. Итог определяют баллы MMI, а тест решает, допускают ли к интервью. Английский проверяют на интервью, сертификат IELTS или TOEFL не нужен.[^adm][^bef]
 
-**Иностранный аттестат.** Для школьных документов из-за рубежа есть четыре пути: общая нострификация (её факультет рекомендует; государственный сбор 3 000 Kč); автоматическое признание аттестатов Словакии, Польши, Венгрии и Словении; диплом IB или Европейский бакалавриат; оценка документов самим факультетом (1 050 Kč, действует на одном факультете и один год, заявку подают до 30 июня 2027 года).[^nostr][^pdf] Документы не на чешском, словацком или английском языке нужно перевести судебным переводчиком.[^nostr] Для английской программы доказательство среднего образования нужно предъявить до 31 августа 2027 года.[^bef]
+**Иностранный аттестат.** Для школьных документов из-за рубежа есть четыре пути: общая нострификация (её факультет рекомендует; государственный сбор 3 000 Kč; с 1 марта 2025 года его платят краевому управлению или магистрату Праги)[^nostrfee]; автоматическое признание аттестатов Словакии, Польши, Венгрии и Словении; диплом IB или Европейский бакалавриат; оценка документов самим факультетом (1 050 Kč, действует на одном факультете и один год, заявку подают до 30 июня 2027 года).[^nostr][^pdf] Документы не на чешском, словацком или английском языке нужно перевести судебным переводчиком.[^nostr] Для английской программы доказательство среднего образования нужно предъявить до 31 августа 2027 года.[^bef]
 
 ## Факты {.end}
 
@@ -162,3 +164,5 @@ draft: true
 [^bef]: Before applying — [en.lf1.cuni.cz](https://en.lf1.cuni.cz/new-before-applying)
 [^arr]: Preparing for arrival — [en.lf1.cuni.cz](https://en.lf1.cuni.cz/new-preparing-for-arrival)
 [^kam]: Důležité informace o ubytování — [kam.cuni.cz](https://kam.cuni.cz/KAM-596.html)
+[^visa]: All about visa, FSV UK — [study.fsv.cuni.cz](https://study.fsv.cuni.cz/how-to-apply/all-about-visa)
+[^nostrfee]: Nostrifikace zahraničního vysvědčení — [portal.gov.cz](https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101)
