@@ -33,6 +33,7 @@ export interface Texts {
   photo: string;
   /** After a photo's licence when part of it was cut away: CC BY asks that a change be said. */
   cropped: string;
+  blurred: string;
 }
 
 export const TEXTS: Record<Lang, Texts> = {
@@ -73,6 +74,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Статьи Konnekt',
     photo: 'Фото',
     cropped: 'кадрировано',
+    blurred: 'размыты номера машин',
   },
   uk: {
     articles: 'Статті',
@@ -111,6 +113,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Статті Konnekt',
     photo: 'Фото',
     cropped: 'кадровано',
+    blurred: 'розмито номери авто',
   },
   cs: {
     articles: 'Články',
@@ -149,6 +152,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Články Konnekt',
     photo: 'Foto',
     cropped: 'oříznuto',
+    blurred: 'rozmazané SPZ',
   },
   en: {
     articles: 'Articles',
@@ -188,6 +192,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Konnekt articles',
     photo: 'Photo',
     cropped: 'cropped',
+    blurred: 'licence plates blurred',
   },
 };
 

@@ -6,7 +6,7 @@ lead: "Факультет с учебными реакторами и токам
 cover: ../../../../assets/places/cvut/fjfi-brehova.jpg
 coverAlt: "Главное здание FJFI на Břehová 7 в Праге: угловой корпус с красной черепичной кровлей, арочная галерея и статуя на крыше"
 coverFocus: 0.45
-coverCredit: { author: "V0lkanic", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:FJFI_%C4%8CVUT.jpg" }
+coverCredit: { author: "V0lkanic", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:FJFI_%C4%8CVUT.jpg", blurred: true }
 photos:
   - { src: "../../../../assets/places/cvut/fjfi-vr1-core.jpg", author: "Hribek89", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Aktivn%C3%AD_z%C3%B3na_reaktoru_VR-1.JPG", cropped: false }
   - { src: "../../../../assets/places/cvut/fjfi-trojanova.jpg", author: "JiriMatejicek", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha_Nove_Mesto_Trojanova_13_FJFI.jpg" }

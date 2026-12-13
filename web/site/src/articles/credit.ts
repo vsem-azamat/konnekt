@@ -16,6 +16,8 @@ export interface Credit {
   source: string;
   /** Whether part of the photo was cut away, which CC BY asks a credit to say. */
   cropped: boolean;
+  /** Whether licence plates were blurred out, a change it says too. */
+  blurred?: boolean | undefined;
 }
 
 /** A piece of the line: plain text, or a link. */
@@ -32,15 +34,22 @@ export function creditSite(source: string): string {
     : host.replace(/^www\./, '');
 }
 
-/** «Фото: Utar, CC BY-SA 3.0, кадрировано, Wikimedia Commons», the licence and the site linked. */
+/**
+ * «Фото: Utar, CC BY-SA 3.0, кадрировано, размыты номера машин,
+ * Wikimedia Commons», the licence and the site linked.
+ */
 export function creditLine(lang: Lang, credit: Credit): CreditPart[] {
   const t = TEXTS[lang];
+  // What was changed, each said in turn: CC BY asks a credit to say so.
+  const changes = [credit.cropped && t.cropped, credit.blurred && t.blurred].filter(
+    Boolean,
+  );
   return [
     { text: `${t.photo}: ${credit.author}, ` },
     credit.licenceUrl
       ? { text: credit.licence, href: credit.licenceUrl }
       : { text: credit.licence },
-    { text: credit.cropped ? `, ${t.cropped}, ` : ', ' },
+    { text: `, ${changes.map((change) => `${change}, `).join('')}` },
     { text: creditSite(credit.source), href: credit.source },
   ];
 }

@@ -5,7 +5,7 @@ lead: "Строительство, архитектура и геодезия: �
 cover: ../../../../assets/places/cvut/fsv-tower.jpg
 coverAlt: "Корпус A Строительного факультета ЧВУТ в Дейвице: высокая синяя башня с остеклённым фасадом, перед ней площадка, по которой идут люди"
 coverFocus: 0.3
-coverCredit: { author: "Gampe", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CVUT_FSv_budova_A_novy_plast_3.JPG" }
+coverCredit: { author: "Gampe", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CVUT_FSv_budova_A_novy_plast_3.JPG", blurred: true }
 photos:
   - { src: "../../../../assets/places/cvut/fsv-campus.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:CivilEng_Falulty,_Prague_Dejvice.jpg" }
   - { src: "../../../../assets/places/cvut/fsv-lecture-hall.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:%C4%8CVUT_v_Praze,_Fakulta_stavebn%C3%AD,_rekonstruovan%C3%A1_velk%C3%A1_posluch%C3%A1rna_(2).jpg" }
