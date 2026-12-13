@@ -21,6 +21,7 @@ import { placePath, universityAddress, universityPath } from './directory.ts';
 import type { UniversityProps } from './directoryPages.ts';
 import { DIRECTORY_TEXTS } from './directoryTexts.ts';
 import Faculties from './Faculties.astro';
+import PhotoHero from './PhotoHero.astro';
 import { toneOf } from './page.ts';
 import { CATALOG_TEXTS, count, noun } from './texts.ts';
 
@@ -55,6 +56,7 @@ const thin = chats !== null && !text && !indexable;
 // Whether any of it is ours: its own text, or a faculty's.
 const ownText = text !== null || faculties.some((f) => f.page);
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+const later = thin ? t.free : t.freeFaculty;
 
 // What search engines read of the page: the university itself, its
 // faculties with pages of their own, its chats as a list, and the way here.
@@ -140,26 +142,36 @@ const schema = {
       <li aria-current="page">{short}</li>
     </ol>
 
-    <div class={`card cat-hero with-side wash${toneOf(u.code) % 4}`}>
-      <div class="cat-hero">
-        <h1 class:list={{ long: (text?.data.name.length ?? 0) > 24 }}>{text?.data.name ?? t.universityH1(short)}</h1>
-        <p class="facts">{!text && u.name}{u.city && <Fragment>{!text && <Fragment>&nbsp;· </Fragment>}<span>{u.city}{website && <Fragment>&nbsp;·</Fragment>}</span></Fragment>}{website && <Fragment> <span><a href={website} rel="nofollow">{website.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></span></Fragment>}</p>
-        {
-          chats && chats.length > 0 && (
-            <div class="nums">
-              <div><b>{num(lang, chats.length)}</b><span>{noun(lang, chats.length, t.chats)} {t.inCatalog}</span></div>
-              {main?.member_count != null && <div><b>{num(lang, main.member_count)}</b><span>{noun(lang, main.member_count, t.members)} {t.inMain}</span></div>}
-            </div>
-          )
-        }
-      </div>
-      <div class="actions">
-        <a class="btn" href={open}><span>{t.open}</span><svg viewBox="0 0 24 24" set:html={arrow} /></a>
-        <div class="later">{thin ? t.free : t.freeFaculty}</div>
-      </div>
-    </div>
+    {
+      text?.data.cover ? (
+        <PhotoHero lang={lang} text={text} open={open} openLabel={t.open} later={later}>
+          {u.city && <Fragment><span>{u.city}{website && <Fragment>&nbsp;·</Fragment>}</span></Fragment>}{website && <Fragment> <span><a href={website} rel="nofollow">{website.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></span></Fragment>}
+        </PhotoHero>
+      ) : (
+        <div class={`card cat-hero with-side wash${toneOf(u.code) % 4}`}>
+          <div class="cat-hero">
+            <h1 class:list={{ long: (text?.data.name.length ?? 0) > 24 }}>{text?.data.name ?? t.universityH1(short)}</h1>
+            {text?.data.lead && <p class="lead">{text.data.lead}</p>}
+            <p class="facts">{!text && u.name}{u.city && <Fragment>{!text && <Fragment>&nbsp;· </Fragment>}<span>{u.city}{website && <Fragment>&nbsp;·</Fragment>}</span></Fragment>}{website && <Fragment> <span><a href={website} rel="nofollow">{website.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></span></Fragment>}</p>
+            {
+              chats && chats.length > 0 && (
+                <div class="nums">
+                  <div><b>{num(lang, chats.length)}</b><span>{noun(lang, chats.length, t.chats)} {t.inCatalog}</span></div>
+                  {main?.member_count != null && <div><b>{num(lang, main.member_count)}</b><span>{noun(lang, main.member_count, t.members)} {t.inMain}</span></div>}
+                </div>
+              )
+            }
+          </div>
+          <div class="actions">
+            <a class="btn" href={open}><span>{t.open}</span><svg viewBox="0 0 24 24" set:html={arrow} /></a>
+            <div class="later">{later}</div>
+          </div>
+        </div>
+      )
+    }
 
-    {text && <DirectoryText lang={lang} text={text} heading={d.aboutUniversity} />}
+    {/* Under a photo with the name on it, the text needs no heading of its own. */}
+    {text && <DirectoryText lang={lang} text={text} heading={d.aboutUniversity} bare={text.data.cover !== undefined} />}
 
     {/* Where there is a text, the faculties follow it; otherwise the chats come first (uiux 13417). */}
     {

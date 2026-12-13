@@ -636,6 +636,14 @@ a.row:target {
   border-radius: 16px;
 }
 
+/* A directory text's tables keep to the text's column and scroll in it, the
+   facts table too: wider than the text, each table would end at its own
+   edge (uiux 17389). */
+/* .cat ahead, or the build may load site.css's .article .table after it. */
+.cat .dir-text .table {
+  max-width: min(100%, 42rem);
+}
+
 /* The facts table needs no header row: «| | |» gives an empty one. */
 .dir-text thead:has(th:empty:first-child + th:empty:last-child) {
   display: none;
@@ -777,11 +785,6 @@ a.row:target {
   }
   .story .side {
     margin-bottom: 0;
-  }
-  /* Beside the chats a table keeps to the text's column and scrolls in it;
-     below them (the end part) it may still grow wider. */
-  .story :is(.part-top, .part-rest) .table {
-    max-width: 100%;
   }
   /* In the column the chats come one under another. */
   .story .side .rows {

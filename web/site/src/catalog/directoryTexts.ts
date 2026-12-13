@@ -26,7 +26,7 @@ export interface DirectoryTexts {
 
 export const DIRECTORY_TEXTS: Record<Lang, DirectoryTexts> = {
   ru: {
-    aboutUniversity: 'Коротко о вузе',
+    aboutUniversity: 'О вузе',
     aboutFaculty: 'О факультете',
     sources: 'Источники',
     checked: 'проверено',
@@ -40,7 +40,7 @@ export const DIRECTORY_TEXTS: Record<Lang, DirectoryTexts> = {
     inArticle: 'Вузы в статье',
   },
   uk: {
-    aboutUniversity: 'Коротко про виш',
+    aboutUniversity: 'Про виш',
     aboutFaculty: 'Про факультет',
     sources: 'Джерела',
     checked: 'перевірено',
@@ -54,7 +54,7 @@ export const DIRECTORY_TEXTS: Record<Lang, DirectoryTexts> = {
     inArticle: 'Виші у статті',
   },
   cs: {
-    aboutUniversity: 'Stručně o škole',
+    aboutUniversity: 'O škole',
     aboutFaculty: 'O fakultě',
     sources: 'Zdroje',
     checked: 'ověřeno',

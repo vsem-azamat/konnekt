@@ -55,6 +55,9 @@ const list = new URL(localePath(lang, '/universities/'), site).href;
 const open = `/api/v1/open?start=site_uni-${u.code}`;
 const { website } = text.data;
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+// The line under the button promises chats only where the column shows some:
+// the faculty's own or its university's shared one.
+const later = chats.length > 0 || universityChat ? t.freeFaculty : t.free;
 const handle = (link: string) =>
   link.replace(/^https:\/\/(?:www\.)?/, '').replace(/\/$/, '');
 
@@ -109,7 +112,7 @@ const schema = {
 
     {
       text.data.cover ? (
-        <PhotoHero lang={lang} text={text} open={open} openLabel={t.open} later={t.freeFaculty}>
+        <PhotoHero lang={lang} text={text} open={open} openLabel={t.open} later={later}>
           <a href={universityHref}>{u.name}</a>&nbsp;· <span><a href={website} rel="nofollow">{handle(website)}</a></span>
         </PhotoHero>
       ) : (
@@ -121,7 +124,7 @@ const schema = {
           </div>
           <div class="actions">
             <a class="btn" href={open}><span>{t.open}</span><svg viewBox="0 0 24 24" set:html={arrow} /></a>
-            <div class="later">{t.freeFaculty}</div>
+            <div class="later">{later}</div>
           </div>
         </div>
       )

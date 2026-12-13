@@ -230,6 +230,18 @@ function sameLink(link: string): string {
 export type FacultyChat = { chat: PublicChat } | { link: string };
 
 /**
+ * A university's one chat when it is its own room (VŠE): no main chat on the
+ * university's page beside nothing, but every faculty's students meet there.
+ * A lone faculty's chat is not the university's.
+ */
+function onlyRoom(chats: readonly PublicChat[]): PublicChat | null {
+  const [one] = chats;
+  return chats.length === 1 && one !== undefined && one.kind === 'group' && isOwnRoom(one)
+    ? one
+    : null;
+}
+
+/**
  * A faculty's chats, by the links its text names: the catalogue's chats carry
  * their university and not their faculty. In the text's order; a link the
  * catalogue does not list stays a link. Each chat once: a link named twice,
@@ -249,7 +261,7 @@ export function facultyChats(
   const unique = new Map<string, string>();
   for (const link of links)
     if (!unique.has(sameLink(link))) unique.set(sameLink(link), link);
-  const main = chats ? mainChat(chats) : null;
+  const main = chats ? (mainChat(chats) ?? onlyRoom(chats)) : null;
   const mainKey = main ? sameLink(main.link) : null;
   const ownRoom = main !== null && isOwnRoom(main);
   const named = mainKey !== null && unique.has(mainKey);
