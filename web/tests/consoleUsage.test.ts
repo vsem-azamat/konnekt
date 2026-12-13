@@ -50,6 +50,7 @@ test('a start parameter says what kind of link it was', () => {
   });
   assert.deepEqual(sourceKind('site_hero'), { kind: 'site', place: 'hero' });
   assert.deepEqual(sourceKind('uni-cvut'), { kind: 'university', code: 'cvut' });
+  assert.deepEqual(sourceKind('site_uni-cvut'), { kind: 'siteUniversity', code: 'cvut' });
   assert.deepEqual(sourceKind('welcome'), { kind: 'link', key: 'welcome' });
 });
 

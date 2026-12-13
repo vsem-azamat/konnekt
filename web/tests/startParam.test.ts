@@ -22,6 +22,15 @@ test("a university's link opens its chats by its code", () => {
   });
 });
 
+test("a university's page on the site opens the same chats, its own source", () => {
+  assert.deepEqual(startRoute('site_uni-cvut'), {
+    path: '/chats/cvut',
+    state: { from: 'link' },
+  });
+  assert.equal(startRoute('site_uni-'), null);
+  assert.equal(startRoute('site_uni-../console'), null);
+});
+
 test('a university link with anything but a plain code opens nothing', () => {
   assert.equal(startRoute('uni-'), null);
   assert.equal(startRoute('uni-../console'), null);

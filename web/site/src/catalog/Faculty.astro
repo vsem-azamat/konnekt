@@ -52,7 +52,7 @@ const page = new URL(localePath(lang, path), site).href;
 const universityPage = new URL(universityHref, site).href;
 const home = new URL(localePath(lang, '/'), site).href;
 const list = new URL(localePath(lang, '/universities/'), site).href;
-const open = `/api/v1/open?start=uni-${u.code}`;
+const open = `/api/v1/open?start=site_uni-${u.code}`;
 const { website } = text.data;
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const handle = (link: string) =>

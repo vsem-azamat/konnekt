@@ -28,6 +28,13 @@ const SCREENS: Record<string, string> = {
 const UNIVERSITY = 'uni-';
 
 /**
+ * The same chats from the university's page on konnekt.cz: `site_uni-cvut`.
+ * A start of its own because the bot's chat links send `uni-` too, and the
+ * console tells a launch from the site by it.
+ */
+const SITE_UNIVERSITY = 'site_uni-';
+
+/**
  * A helper's profile, by their id: `helper-123`, from «Написать в Konnekt» on
  * their page on konnekt.cz. The catalog's /open passes it on only for a helper
  * the site shows.
@@ -35,9 +42,8 @@ const UNIVERSITY = 'uni-';
 const HELPER = /^helper-([1-9][0-9]{0,17})$/;
 
 export function startRoute(param: string | undefined): StartRoute | null {
-  const university = param?.startsWith(UNIVERSITY)
-    ? param.slice(UNIVERSITY.length)
-    : undefined;
+  const prefix = [SITE_UNIVERSITY, UNIVERSITY].find((p) => param?.startsWith(p));
+  const university = prefix ? param?.slice(prefix.length) : undefined;
   if (university && INSTITUTION_CODE.test(university))
     return { path: `/chats/${university}`, state: { from: 'link' } };
   const helper = param ? HELPER.exec(param)?.[1] : undefined;

@@ -155,6 +155,10 @@ export function useUsageLabels() {
           const name = school(kind.code);
           return t`Чаты вуза ${name}`;
         }
+        case 'siteUniversity': {
+          const name = school(kind.code);
+          return t`Сайт: страница вуза ${name}`;
+        }
         case 'link':
           return links[kind.key] ?? kind.key;
       }
