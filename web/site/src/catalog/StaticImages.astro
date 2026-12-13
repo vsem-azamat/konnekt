@@ -1,0 +1,8 @@
+---
+/** What it wraps, with its photos as their files (staticImages.ts). */
+import { staticImages } from './staticImages.ts';
+
+const html = staticImages(await Astro.slots.render('default'));
+---
+
+<Fragment set:html={html} />

@@ -15,6 +15,7 @@ import type { Lang } from '../paths.ts';
 import { longDate, TEXTS } from '../texts.ts';
 import { DIRECTORY_TEXTS } from './directoryTexts.ts';
 import type { PlaceText } from './places.ts';
+import StaticImages from './StaticImages.astro';
 import TextWithSide from './TextWithSide.astro';
 
 interface Props {
@@ -49,9 +50,11 @@ const checked = sources.reduce<Date | null>(
         <Fragment slot="side"><slot name="side" /></Fragment>
       </TextWithSide>
     ) : (
-      <div class="article">
-        <Content />
-      </div>
+      <StaticImages>
+        <div class="article">
+          <Content />
+        </div>
+      </StaticImages>
     )
   }
   {

@@ -410,3 +410,8 @@ jobs:
             removed=$([ -z "$stale" ] || printf '%s\n' "$stale" | xargs docker image rm 2>&1 | grep -c '^Untagged:' || true)
             echo "Removed ${removed:-0} old images of this project."
             # --- /prune ---
+
+      # The pages answering is not enough: every directory photo was once
+      # broken on the live site while each page answered 200 (uiux 17539).
+      - name: Every image on the directory pages loads
+        run: node web/scripts/check-images.mjs "${{ vars.PUBLIC_SITE_URL }}"
