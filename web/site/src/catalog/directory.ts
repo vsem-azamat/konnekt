@@ -240,6 +240,16 @@ export type FacultyChat = { chat: PublicChat } | { link: string };
  * none, its main chat is its largest common one, which may be this very
  * faculty's: named by the text, it stays the faculty's and has no row of its own.
  */
+/**
+ * A university's one chat when it is its own room (VŠE): no main chat on the
+ * university's page beside nothing, but every faculty's students meet there.
+ * A lone faculty's chat is not the university's.
+ */
+function onlyRoom(chats: readonly PublicChat[]): PublicChat | null {
+  const [one] = chats;
+  return chats.length === 1 && one.kind === 'group' && isOwnRoom(one) ? one : null;
+}
+
 export function facultyChats(
   links: readonly string[],
   chats: readonly PublicChat[] | null,
@@ -249,7 +259,7 @@ export function facultyChats(
   const unique = new Map<string, string>();
   for (const link of links)
     if (!unique.has(sameLink(link))) unique.set(sameLink(link), link);
-  const main = chats ? mainChat(chats) : null;
+  const main = chats ? (mainChat(chats) ?? onlyRoom(chats)) : null;
   const mainKey = main ? sameLink(main.link) : null;
   const ownRoom = main !== null && isOwnRoom(main);
   const named = mainKey !== null && unique.has(mainKey);

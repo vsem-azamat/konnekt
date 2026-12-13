@@ -233,3 +233,19 @@ test('where the university has no room of its own, a faculty keeps its chat that
     universityChat: fit,
   });
 });
+
+test('a university with one chat, its own room, still shows it on its faculties’ pages', () => {
+  const room = {
+    ...chat('VŠE', 'https://t.me/vse_chat'),
+    group: 'VŠE',
+    institution: 'vse',
+  };
+  assert.deepEqual(facultyChats([], [room]), { chats: [], universityChat: room });
+  // A lone chat that is not the university's own room is no faculty's shared chat.
+  const fit = chat('ČVUT FIT', 'https://t.me/cvut_fit');
+  assert.deepEqual(facultyChats([], [fit]), { chats: [], universityChat: null });
+  assert.deepEqual(facultyChats(['https://t.me/cvut_fit'], [fit]), {
+    chats: [{ chat: fit }],
+    universityChat: null,
+  });
+});
