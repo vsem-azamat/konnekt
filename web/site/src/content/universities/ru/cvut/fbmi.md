@@ -7,7 +7,7 @@ coverAlt: "Здание Kokos на площади Sítná в Кладно: вы�
 coverFocus: 0.5
 coverCredit: { author: "Miaow Miaow", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Krocehlavy_Kladno_KL_CZ_KOKOS_013.jpg" }
 photos:
-  - { src: "../../../../assets/places/cvut/fbmi-kokos-square.jpg", author: "Miaow Miaow", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Krocehlavy_Kladno_KL_CZ_KOKOS_011.jpg", cropped: false }
+  - { src: "../../../../assets/places/cvut/fbmi-kokos-square.jpg", author: "Miaow Miaow", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Krocehlavy_Kladno_KL_CZ_KOKOS_011.jpg" }
 title: "ФБМИ ЧВУТ (FBMI ČVUT): факультет в Кладно, учёба, поступление, чаты"
 description: "ФБМИ ЧВУТ в Кладно: техника и медицина на одном факультете, 30 лабораторий, практика в больницах, девять программ бакалавриата и поступление."
 website: https://www.fbmi.cvut.cz

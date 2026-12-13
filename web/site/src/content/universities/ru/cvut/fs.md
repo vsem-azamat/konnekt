@@ -7,8 +7,8 @@ coverAlt: "Корпус Машиностроительного факульте�
 coverFocus: 0.4
 coverCredit: { author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:MechanEng_Falulty,_Prague_Dejvice.jpg" }
 photos:
-  - { src: "../../../../assets/places/cvut/fs-entrance.jpg", author: "JiriMatejicek", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha_Dejvice_Technicka_FS_plastika_1.jpg", cropped: false }
-  - { src: "../../../../assets/places/cvut/fs-karlovo.jpg", author: "Enfo", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:039_Universitat_T%C3%A8cnica_Txeca_de_Praga_(%C4%8CVUT),_a_Karlovo_N%C3%A1m%C4%9Bst%C3%AD.jpg", cropped: false }
+  - { src: "../../../../assets/places/cvut/fs-entrance.jpg", author: "JiriMatejicek", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha_Dejvice_Technicka_FS_plastika_1.jpg" }
+  - { src: "../../../../assets/places/cvut/fs-karlovo.jpg", author: "Enfo", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:039_Universitat_T%C3%A8cnica_Txeca_de_Praga_(%C4%8CVUT),_a_Karlovo_N%C3%A1m%C4%9Bst%C3%AD.jpg" }
 title: "Машиностроительный факультет ЧВУТ (FS ČVUT): учёба, поступление"
 description: "FS ЧВУТ в Праге: факультет с 1864 года, лаборатории авиации и космоса, студенческие команды, практика в промышленности, общежития и поступление."
 website: https://www.fs.cvut.cz

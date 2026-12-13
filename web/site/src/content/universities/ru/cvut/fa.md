@@ -7,8 +7,8 @@ coverAlt: "Новое здание ЧВУТ в Дейвице: два корпу
 coverFocus: 0.5
 coverCredit: { author: "Krokodyl", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CVUT_Fakulta_architektury_Dejvice_6528.JPG" }
 photos:
-  - { src: "../../../../assets/places/cvut/fa-entrance.jpg", author: "Muselsom", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Faculty_of_architecture_CVUT,_Linux_Days_meeting_point.jpg", cropped: false }
-  - { src: "../../../../assets/places/cvut/fa-lecture-halls.jpg", author: "Czech Wikipedia user Utar", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CTU_-_New_Building_Dejvice,_Prague,_lecture_halls.jpg", cropped: false }
+  - { src: "../../../../assets/places/cvut/fa-entrance.jpg", author: "Muselsom", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Faculty_of_architecture_CVUT,_Linux_Days_meeting_point.jpg" }
+  - { src: "../../../../assets/places/cvut/fa-lecture-halls.jpg", author: "Czech Wikipedia user Utar", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CTU_-_New_Building_Dejvice,_Prague,_lecture_halls.jpg" }
 title: "Факультет архитектуры ЧВУТ (FA ČVUT): ателье, здание, поступление"
 description: "Факультет архитектуры ЧВУТ в Праге: архитектура, ландшафт и дизайн, вертикальные ателье, здание в Дейвице, стажировки, обмены и поступление 2027/28."
 website: https://www.fa.cvut.cz

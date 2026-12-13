@@ -9,7 +9,7 @@ coverFocus: 0.45
 coverCredit: { author: "V0lkanic", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:FJFI_%C4%8CVUT.jpg" }
 photos:
   - { src: "../../../../assets/places/cvut/fjfi-vr1-core.jpg", author: "Hribek89", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Aktivn%C3%AD_z%C3%B3na_reaktoru_VR-1.JPG", cropped: false }
-  - { src: "../../../../assets/places/cvut/fjfi-trojanova.jpg", author: "JiriMatejicek", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha_Nove_Mesto_Trojanova_13_FJFI.jpg", cropped: false }
+  - { src: "../../../../assets/places/cvut/fjfi-trojanova.jpg", author: "JiriMatejicek", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Praha_Nove_Mesto_Trojanova_13_FJFI.jpg" }
 description: "FJFI ЧВУТ в Праге: ядерные науки и физическая инженерия, учебный реактор и токамак, научные группы, стажировки, программы и поступление."
 website: https://www.fjfi.cvut.cz
 updated: 2026-12-13

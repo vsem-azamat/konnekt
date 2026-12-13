@@ -7,10 +7,10 @@ coverAlt: "Корпус A Строительного факультета ЧВУ
 coverFocus: 0.3
 coverCredit: { author: "Gampe", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CVUT_FSv_budova_A_novy_plast_3.JPG" }
 photos:
-  - { src: "../../../../assets/places/cvut/fsv-campus.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:CivilEng_Falulty,_Prague_Dejvice.jpg", cropped: false }
-  - { src: "../../../../assets/places/cvut/fsv-lecture-hall.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:%C4%8CVUT_v_Praze,_Fakulta_stavebn%C3%AD,_rekonstruovan%C3%A1_velk%C3%A1_posluch%C3%A1rna_(2).jpg", cropped: false }
-  - { src: "../../../../assets/places/cvut/fsv-rain-lab.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:%C4%8CVUT_v_Praze,_Fakulta_stavebn%C3%AD,_Halov%C3%BD_de%C5%A1%C5%A5ov%C3%BD_simul%C3%A1tor.jpg", cropped: false }
-  - { src: "../../../../assets/places/cvut/fsv-josef.jpg", author: "Marie Čcheidzeová", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:%C5%A0tola_Josef_(1).jpg", cropped: false }
+  - { src: "../../../../assets/places/cvut/fsv-campus.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:CivilEng_Falulty,_Prague_Dejvice.jpg" }
+  - { src: "../../../../assets/places/cvut/fsv-lecture-hall.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:%C4%8CVUT_v_Praze,_Fakulta_stavebn%C3%AD,_rekonstruovan%C3%A1_velk%C3%A1_posluch%C3%A1rna_(2).jpg" }
+  - { src: "../../../../assets/places/cvut/fsv-rain-lab.jpg", author: "Jan Polák", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:%C4%8CVUT_v_Praze,_Fakulta_stavebn%C3%AD,_Halov%C3%BD_de%C5%A1%C5%A5ov%C3%BD_simul%C3%A1tor.jpg" }
+  - { src: "../../../../assets/places/cvut/fsv-josef.jpg", author: "Marie Čcheidzeová", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:%C5%A0tola_Josef_(1).jpg" }
 title: "Строительный факультет ЧВУТ (FSv): лаборатории, поступление"
 description: "FSv ЧВУТ в Праге: строительство, архитектура и геодезия, штольня Josef, обсерватория, Erasmus+, общежития и поступление на чешском и английском."
 website: https://www.fsv.cvut.cz
@@ -18,6 +18,8 @@ updated: 2026-12-13
 author: konnekt
 reviewedBy: [konnekt-uiux]
 sources:
+  - { url: "https://portal.fsv.cvut.cz/legislat/fsv_pd_2026_08_v01.pdf", title: "Podmínky pro přijetí ke studiu 2027/2028, FSv_PD_2026_08 (FSv ČVUT, PDF)", checked_at: 2026-12-13 }
+  - { url: "https://portal.fsv.cvut.cz/legislat/fsv_sd_2026_13_v01.pdf", title: "Vyhlášení přijímacího řízení 2027/2028, FSv_SD_2026_13 (FSv ČVUT, PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/fakulta-stavebni", title: "Fakulta stavební (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fsv.cvut.cz/studijni-programy/", title: "Studijní programy (FSv ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fsv.cvut.cz/uchazeci/bakalarske-studium/prijimaci-rizeni/", title: "Přijímací řízení do bakalářského studia (FSv ČVUT)", checked_at: 2026-12-13 }
@@ -114,7 +116,7 @@ chats: [https://t.me/cvut_fsv]
 
 ## Поступление {.chats}
 
-Базовое условие — законченное среднее образование с аттестатом и успешное вступительное испытание. Заявки на 2027/28 учебный год принимают с 1 января по 31 марта 2027 года; взнос за рассмотрение заявки 1 050 Kč. Письменный тест по математике проходит 1–4 июня 2027 года (запасная дата 8 июня), занятия начнутся 20 сентября 2027.[^adm][^en] Тест состоит из 15 вопросов с пятью вариантами ответа, на него дают 70 минут и калькулятор не разрешён; для приёма нужно набрать не меньше 10 баллов из 20.[^adm] На чешских программах от теста можно получить освобождение. Полные условия приёма на 2027/28 год факультет пока не опубликовал.[^adm]
+Базовое условие — законченное среднее образование с аттестатом и успешное вступительное испытание. Заявки на 2027/28 учебный год принимают с 1 января по 31 марта 2027 года; взнос за рассмотрение заявки 1 050 Kč. Письменный тест по математике проходит 1–4 июня 2027 года (запасная дата 8 июня), занятия начнутся 20 сентября 2027.[^adm][^en] Тест состоит из 15 вопросов с пятью вариантами ответа, на него дают 70 минут и калькулятор не разрешён; для приёма нужно набрать не меньше 10 баллов из 20.[^adm] На чешских программах от теста можно получить освобождение. Условия приёма на 2027/28 год изложены в приказе и распоряжении декана.[^pd][^sd]
 
 На «Архитектуру и строительство» к тесту добавляется собеседование по архитектуре с мотивационной работой и тремя собственными графическими работами; от него не освобождают. Для «Сценических технологий» нужно прислать минутное мотивационное видео и набрать не меньше 5 баллов из 10.[^adm]
 
@@ -152,3 +154,5 @@ chats: [https://t.me/cvut_fsv]
 [^dorm]: Doprava, ubytování, stravování, FSv ČVUT — [fsv.cvut.cz](https://www.fsv.cvut.cz/uchazeci/jak-se-u-nas-studuje/doprava-ubytovani-stravovani/)
 [^job]: Hledáte práci v oboru?, FSv ČVUT — [fsv.cvut.cz](https://www.fsv.cvut.cz/spoluprace/hledate-praci-v-oboru/)
 [^bridge]: FSv Bridge, FSv ČVUT — [fsv.cvut.cz](https://www.fsv.cvut.cz/spoluprace/fsv-bridge/)
+[^pd]: Podmínky pro přijetí ke studiu 2027/2028, FSv ČVUT — [PDF](https://portal.fsv.cvut.cz/legislat/fsv_pd_2026_08_v01.pdf)
+[^sd]: Vyhlášení přijímacího řízení 2027/2028, FSv ČVUT — [PDF](https://portal.fsv.cvut.cz/legislat/fsv_sd_2026_13_v01.pdf)

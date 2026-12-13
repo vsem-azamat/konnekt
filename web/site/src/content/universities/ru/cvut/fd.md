@@ -7,7 +7,7 @@ coverAlt: "Здание ФД на Konviktská 20 в Старом Месте: б�
 coverFocus: 0.6
 coverCredit: { author: "ŠJů", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Konviktsk%C3%A1_20_(Bartolom%C4%9Bjsk%C3%A1_9),_vlevo_kostel_svat%C3%A9ho_Bartolom%C4%9Bje.jpg" }
 photos:
-  - { src: "../../../../assets/places/cvut/fd-konviktska-yard.jpg", author: "ŠJů", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Konviktsk%C3%A1_20_(Bartolom%C4%9Bjsk%C3%A1_9).jpg", cropped: false }
+  - { src: "../../../../assets/places/cvut/fd-konviktska-yard.jpg", author: "ŠJů", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Konviktsk%C3%A1_20_(Bartolom%C4%9Bjsk%C3%A1_9).jpg" }
   - { src: "../../../../assets/places/cvut/fd-decin.jpg", author: "Art Jarka", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:D%C4%9B%C4%8D%C3%ADn,_%C4%8CVUT_(09).jpg", cropped: false }
 title: "ФД ЧВУТ (FD ČVUT): факультет, лаборатории, учёба, поступление"
 description: "Транспортный факультет ЧВУТ в Праге и Дечине: транспорт, пилоты и самолёты, проектная учёба, лаборатории, двойные дипломы и поступление."
