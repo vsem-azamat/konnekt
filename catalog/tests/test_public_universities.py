@@ -6,12 +6,15 @@ It is reference data, the same rows every app user reads already: nothing here
 belongs to a person.
 """
 
+import importlib.util
+from pathlib import Path
+
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import update
+from sqlalchemy import select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from students_cz.db.models import Institution
+from students_cz.db.models import Institution, InstitutionI18n
 from students_cz.db.models.enums import InstitutionKind
 
 pytestmark = pytest.mark.asyncio
@@ -140,3 +143,84 @@ async def test_only_a_university_is_one(
     response = await client.get("/api/v1/universities")
 
     assert "vse" not in {row["code"] for row in response.json()}
+
+
+@pytest.mark.parametrize(
+    ("lang", "name"),
+    [
+        ("ru", "Экономический университет в Праге"),
+        ("uk", "Економічний університет у Празі"),
+        ("cs", "Vysoká škola ekonomická v Praze"),
+        ("en", "Prague University of Economics and Business"),
+    ],
+)
+async def test_vse_is_never_named_as_moscows_higher_school_of_economics(
+    client: AsyncClient, lang: str, name: str
+) -> None:
+    """«Высшая школа экономики» is the Moscow university to a Russian reader."""
+    response = await client.get("/api/v1/universities", params={"lang": lang})
+
+    vse = next(row for row in response.json() if row["code"] == "vse")
+    assert vse["name"] == name
+
+
+def _rename_migration():
+    path = next(
+        Path(__file__)
+        .parents[1]
+        .glob("src/students_cz/db/migrations/versions/*_vse_not_named_as_hse.py")
+    )
+    spec = importlib.util.spec_from_file_location("vse_rename", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+async def _vse_name(session: AsyncSession, lang: str) -> str | None:
+    return await session.scalar(
+        select(InstitutionI18n.name)
+        .join(Institution)
+        .where(Institution.code == "vse", InstitutionI18n.lang == lang)
+    )
+
+
+async def test_the_migration_renames_what_a_running_database_has(
+    session: AsyncSession,
+) -> None:
+    """Prod is not reseeded: the migration is what reaches it, from the old names."""
+    migration = _rename_migration()
+    # The running database as it was: the seed's names before this change.
+    for lang, old, _ in migration.RENAMES:
+        await session.execute(
+            text(
+                "UPDATE institution_i18n SET name = :old"
+                " WHERE lang = CAST(:lang AS ui_lang)"
+                " AND institution_id = (SELECT id FROM institutions WHERE code = 'vse')"
+            ),
+            {"old": old, "lang": lang},
+        )
+
+    for lang, old, new in migration.RENAMES:
+        await session.execute(migration._RENAME.bindparams(lang=lang, was=old, to=new))
+
+    for lang, _, new in migration.RENAMES:
+        assert await _vse_name(session, lang) == new
+
+
+async def test_the_migration_leaves_a_name_set_by_hand(session: AsyncSession) -> None:
+    migration = _rename_migration()
+    await session.execute(
+        update(InstitutionI18n)
+        .where(
+            InstitutionI18n.lang == "ru",
+            InstitutionI18n.institution_id
+            == select(Institution.id).where(Institution.code == "vse").scalar_subquery(),
+        )
+        .values(name="Набрано руками")
+    )
+
+    lang, old, new = next(r for r in migration.RENAMES if r[0] == "ru")
+    await session.execute(migration._RENAME.bindparams(lang=lang, was=old, to=new))
+
+    assert await _vse_name(session, "ru") == "Набрано руками"
