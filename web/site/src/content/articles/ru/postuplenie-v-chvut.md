@@ -8,6 +8,10 @@ translationKey: postuplenie-v-chvut
 universities: [cvut, cvut/fsv, cvut/fs, cvut/fel, cvut/fjfi, cvut/fa, cvut/fd, cvut/fbmi, cvut/fit]
 published: 2026-11-09
 updated: 2026-12-13
+cover: ../../../assets/covers/postuplenie-v-chvut.jpg
+coverAlt: "Кампус ЧВУТ в Дейвице: высотный корпус факультетов и кирпичное здание справа, слева стеклянная Национальная техническая библиотека; по дорожке между деревьями идут студенты"
+coverFocus: 0.5
+coverCredit: { author: "Urbanekivo", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", source: "https://commons.wikimedia.org/wiki/File:CTU_Dejvice_campus.jpg" }
 author: konnekt
 sources:
   - { url: "https://www.cvut.cz/prijimaci-rizeni", title: "Přijímací řízení (ČVUT)", checked_at: 2026-12-13 }
