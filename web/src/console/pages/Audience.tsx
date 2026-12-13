@@ -394,6 +394,8 @@ function useSegmentLabel(): (by: By, row: Segment) => string {
     }
     if (by === 'languages') return row.key || t`не указан`;
     if (by === 'sources') {
+      const fromSite = row.key.startsWith('site_uni-') ? row.key.slice(9) : null;
+      if (fromSite) return t`страница вуза ${fromSite} на сайте`;
       const university = row.key.startsWith('uni-') ? row.key.slice(4) : null;
       if (university) return t`ссылка на чаты вуза ${university}`;
       return sources[row.key] ?? row.key;

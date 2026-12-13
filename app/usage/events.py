@@ -36,7 +36,7 @@ def launch_word(start_param: str | None) -> str | None:
     """What brought a launch, as a word of ours: never an id.
 
     `helper-123` is «a helper's card on the site» (`site_helper`), whoever's it
-    was; `uni-cvut` and `site_hero` are kept as they are. Anything else
+    was; `uni-cvut`, `site_uni-cvut` and `site_hero` are kept as they are. Anything else
     carrying a long number is not kept at all.
     """
     if not start_param:

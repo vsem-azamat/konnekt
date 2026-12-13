@@ -105,9 +105,27 @@ async def test_open_can_start_on_a_universitys_chats(app_with) -> None:
     assert response.headers["location"] == "https://t.me/student_cz_bot?startapp=uni-cvut"
 
 
+async def test_open_keeps_the_sites_university_start_as_its_own(app_with) -> None:
+    """The site's button opens the same chats under `site_uni-`.
+
+    So a launch from it is told from the bot's own link to the chats.
+    """
+    app = await app_with(StubBot("student_cz_bot"))
+
+    async with await _client(app) as http:
+        response = await http.get("/api/v1/open", params={"start": "site_uni-cvut"})
+
+    assert (
+        response.headers["location"]
+        == "https://t.me/student_cz_bot?startapp=site_uni-cvut"
+    )
+
+
 @pytest.mark.parametrize(
     "start",
     [
+        "site_uni-nowhere",
+        "site_uni-\x00",
         "uni-nowhere",  # no such university
         "uni-cvut_fit",  # a faculty: the app's section screen is a university's
         "home",  # a screen the site has no business naming

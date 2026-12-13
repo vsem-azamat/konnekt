@@ -228,6 +228,18 @@ async def test_a_launch_from_a_helpers_page_on_the_site_counts_as_from_the_site(
     assert got["to_app"] == {"launches": 1, "by_source": [{"source": "site_helper", "launches": 1}]}
 
 
+async def test_a_universitys_page_on_the_site_counts_and_the_bots_own_university_link_does_not(
+    db_session_maker,
+) -> None:
+    """`site_uni-cvut` is the site's button; `uni-cvut` is also what the bot's chat links open, so not the site's."""
+    async with db_session_maker() as db:
+        db.add(_ev(1, "a", "session_start", 60 * 24, source="site_uni-cvut"))
+        db.add(_ev(2, "b", "session_start", 60 * 24, source="uni-cvut"))
+        await db.commit()
+        got = await sources.report(db, days=7, today=NOW.date())
+    assert got["to_app"] == {"launches": 1, "by_source": [{"source": "site_uni-cvut", "launches": 1}]}
+
+
 async def test_a_failing_service_leaves_the_other_and_says_why(db_session_maker, monkeypatch) -> None:
     from pydantic import SecretStr
 

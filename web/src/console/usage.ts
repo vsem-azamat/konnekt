@@ -128,19 +128,24 @@ export function heatGrid(heat: UsageHour[]): HeatCell[][] {
 /**
  * What a start parameter is, for the label: a site button (`site_hero`), an
  * article on the site (`site_article_<slug>`), a university's chat link
- * (`uni-cvut`), or one of the bot's own links as it is.
+ * (`uni-cvut`, which the bot's links send too), a university's page on the
+ * site (`site_uni-cvut`), or one of the bot's own links as it is.
  */
 export type SourceKind =
   | { kind: 'none' }
   | { kind: 'article'; slug: string }
   | { kind: 'site'; place: string }
   | { kind: 'university'; code: string }
+  | { kind: 'siteUniversity'; code: string }
   | { kind: 'link'; key: string };
 
 export function sourceKind(source: string | null): SourceKind {
   if (!source) return { kind: 'none' };
   if (source.startsWith('site_article_')) {
     return { kind: 'article', slug: source.slice('site_article_'.length) };
+  }
+  if (source.startsWith('site_uni-')) {
+    return { kind: 'siteUniversity', code: source.slice('site_uni-'.length) };
   }
   if (source.startsWith('site_')) return { kind: 'site', place: source.slice(5) };
   if (source.startsWith('uni-')) return { kind: 'university', code: source.slice(4) };

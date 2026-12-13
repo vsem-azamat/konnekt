@@ -2492,6 +2492,10 @@ msgstr "Предложи услугу — студенты напишут сам
 msgid "например: Страховка для студентов"
 msgstr "например: Страховка для студентов"
 
+#: src/console/UsageLabels.tsx
+msgid "Сайт: страница вуза {name}"
+msgstr "Сайт: страница вуза {name}"
+
 #: src/console/pages/Summary.tsx
 msgid "пришли к нам через старых ботов"
 msgstr "пришли к нам через старых ботов"
@@ -2613,6 +2617,10 @@ msgstr "Ссылка"
 #: src/console/pages/Chats.tsx
 msgid "Скрыты"
 msgstr "Скрыты"
+
+#: src/console/pages/Audience.tsx
+msgid "страница вуза {fromSite} на сайте"
+msgstr "страница вуза {fromSite} на сайте"
 
 #: src/console/AudienceCharts.tsx
 msgid "к прошлому периоду"

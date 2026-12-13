@@ -2493,6 +2493,10 @@ msgstr "Nabídni službu — studenti se ti ozvou sami"
 msgid "например: Страховка для студентов"
 msgstr "např. Pojištění pro studenty"
 
+#: src/console/UsageLabels.tsx
+msgid "Сайт: страница вуза {name}"
+msgstr "Web: stránka školy {name}"
+
 #: src/console/pages/Summary.tsx
 msgid "пришли к нам через старых ботов"
 msgstr "přišli k nám přes staré boty"
@@ -2614,6 +2618,10 @@ msgstr "Odkaz"
 #: src/console/pages/Chats.tsx
 msgid "Скрыты"
 msgstr "Skryté"
+
+#: src/console/pages/Audience.tsx
+msgid "страница вуза {fromSite} на сайте"
+msgstr "stránka školy {fromSite} na webu"
 
 #: src/console/AudienceCharts.tsx
 msgid "к прошлому периоду"

@@ -31,6 +31,9 @@ router = APIRouter()
 # «Открыть в Konnekt» on a university's page: the app's own start parameter for
 # a university's chats (web/src/lib/startParam.ts), `uni-` and the code.
 UNIVERSITY_START = "uni-"
+# The same button as the site sends it: the same screen, under a start of its own,
+# because the bot's chat links open `uni-` too and a launch must say which it was.
+SITE_UNIVERSITY_START = "site_uni-"
 # The code the app accepts after it (INSTITUTION_CODE in web/src/lib/chats.ts).
 # Checked before the database is asked: a NUL byte reaches asyncpg as a 500.
 _APP_CODE = re.compile(r"[a-z0-9][a-z0-9_-]{0,31}")
@@ -69,9 +72,11 @@ async def _known_start(session: AsyncSession, start: str | None) -> str | None:
         if not _HELPER_ID.fullmatch(helper_id):
             return None
         return start if await site.is_on_site(session, int(helper_id)) else None
-    if not start.startswith(UNIVERSITY_START):
+    starts = (SITE_UNIVERSITY_START, UNIVERSITY_START)
+    prefix = next((p for p in starts if start.startswith(p)), None)
+    if prefix is None:
         return None
-    code = start.removeprefix(UNIVERSITY_START)
+    code = start.removeprefix(prefix)
     if not _APP_CODE.fullmatch(code):
         return None
     found = await session.scalar(
@@ -93,8 +98,9 @@ async def open_in_telegram(
     """Send a browser to the bot, or with `app` straight into its Mini App.
 
     `start` opens the Mini App on one screen, a university's chats
-    (`uni-cvut`) or a helper the site shows (`helper-123`); one the catalog
-    does not know opens the app itself. `from`
+    (`uni-cvut`, or `site_uni-cvut` from the site's own page) or a helper the
+    site shows (`helper-123`); one the catalog does not know opens the app
+    itself. `from`
     says which of the site's buttons it was (`site_header`), for the app to
     record as the source when it opens on no screen.
 
