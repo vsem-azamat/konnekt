@@ -65,7 +65,7 @@
 	# another site's. The page is appended per handle below, the site's own
 	# only, from `orig_uri` (try_files rewrites `/articles/` to its file).
 	map {http.request.header.Referer} {referer_origin} {
-		~^(https?://[^/?#]+) "${1}"
+		~^(https?://)(?:[^/?#@]*@)?([^/?#]+) "${1}${2}"
 		default ""
 	}
 	log_append client_ip {http.request.header.CF-Connecting-IP}

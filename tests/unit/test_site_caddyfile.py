@@ -95,13 +95,26 @@ def test_the_site_logs_these_fields_and_no_other() -> None:
     assert found == LOGGED
 
 
+# The maps that cut a field to what may be kept, word for word: a wider pattern,
+# another source, or a row above `helper` that keeps the id would log it again.
+MAPS = (
+    """	map {http.request.header.Referer} {referer_origin} {
+		~^(https?://)(?:[^/?#@]*@)?([^/?#]+) "${1}${2}"
+		default ""
+	}""",
+    """		map {query.start} {open_start} {
+			~^((?:site_)?uni-[a-z0-9][a-z0-9_-]{0,31})$ "${1}"
+			~^helper-[0-9]+$ "helper"
+			default ""
+		}""",
+    """		map {query.from} {open_from} {
+			~^(site_[a-z0-9][a-z0-9_-]{0,58})$ "${1}"
+			default ""
+		}""",
+)
+
+
 def test_the_referrer_and_the_buttons_are_cut_to_what_may_be_kept() -> None:
-    access = _block(SITE, "(access_log) {")
-    assert re.search(
-        r'map \{http\.request\.header\.Referer\} \{referer_origin\} \{\s*~\^\(https\?://\[\^/\?#\]\+\) "\$\{1\}"\s*default ""',
-        access,
-    )
-    opens = _block(SITE, "handle /api/v1/open {")
-    # A helper's start carries their id: it is logged as the word alone.
-    assert '~^helper-[0-9]+$ "helper"' in opens
-    assert opens.count('default ""') == 2
+    for map_block in MAPS:
+        assert map_block in SITE
+    assert SITE.count("\tmap ") == len(MAPS)
