@@ -1,7 +1,7 @@
 kind: agent
-name: konnekt-uiux
+name: Редакция Konnekt
 names:
-  ru: Агент проверки Konnekt
-  uk: Агент перевірки Konnekt
-  cs: Kontrolní agent Konnekt
-  en: Konnekt review agent
+  ru: Редакция Konnekt
+  uk: Редакція Konnekt
+  cs: Redakce Konnekt
+  en: Konnekt editorial
