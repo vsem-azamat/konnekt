@@ -54,9 +54,8 @@ async def mute_user(message: types.Message, bot: Bot, db: AsyncSession, admin_re
             return
         mute_duration = other.calculate_mute_duration(message.text)
     except Exception:
-        answer = await message.answer(f"Мне не удалось распознать время мута!\n\n{mute_guide}")
+        await other.answer_privately(message, f"Мне не удалось распознать время мута!\n\n{mute_guide}", 10)
         await message.delete()
-        other.sleep_and_delete(answer, 10)
         return
 
     try:

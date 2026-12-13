@@ -13,6 +13,5 @@ router = Router()
 async def json_message(message: types.Message) -> None:
     json_text = json.dumps(message.model_dump(exclude_none=True), indent=4)
     text = f"<pre>{escape_html(json_text)}</pre>"
-    answer = await message.answer(text)
+    await other.answer_privately(message, text, 30)
     await message.delete()
-    other.sleep_and_delete(answer, 30)

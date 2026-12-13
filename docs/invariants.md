@@ -47,6 +47,15 @@ that do use one stay off the server, why the session file is not a deployment
 artefact, and why anything reintroducing one has to justify itself against
 these two paragraphs first.
 
+**Ephemeral for one person, public for the room.** A hint, refusal or error
+meant for whoever typed a command goes out ephemeral (`answer_privately`), so
+only they see it. What the room is meant to see stays public: the welcome after
+the captcha carries the chat's advertising and is worth nothing if one person
+sees it (Azamat, 2026-12-13); the spam warning is addressed to moderators; a ban
+announcement is the deterrent. Telegram does not promise an ephemeral message
+reaches someone who is offline, so nothing whose delivery matters may rely on
+being ephemeral alone.
+
 **Never point a development instance at production tokens, the userbot session,
 or the production database.** Two pollers on one token make Telegram split
 updates between them non-deterministically, and the development bot then

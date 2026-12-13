@@ -32,10 +32,15 @@ def _message(user_id: int, chat_id: int | None = HOME) -> MagicMock:
     msg = MagicMock(spec=types.Message)
     msg.from_user = MagicMock(spec=types.User)
     msg.from_user.id = user_id
+    msg.from_user.is_bot = False
     msg.chat = MagicMock(spec=types.Chat)
     msg.chat.id = chat_id
+    msg.chat.type = "supergroup"
     msg.answer = AsyncMock(return_value=MagicMock(spec=types.Message))
     msg.answer.return_value.delete = AsyncMock()
+    msg.answer.return_value.ephemeral_message_id = 7
+    msg.bot = MagicMock()
+    msg.bot.delete_ephemeral_message = AsyncMock()
     msg.delete = AsyncMock()
     msg.sender_chat = None
     return msg
@@ -209,17 +214,20 @@ class TestAdminMiddleware:
 
 class TestTheRefusal:
     async def test_it_speaks_russian_and_clears_up_after_itself(self) -> None:
-        """Both messages go: a refusal left on screen is noise plus an invitation."""
+        """Shown to the person refused alone, and both messages go: a refusal on screen is noise plus an invitation."""
         msg = _message(STRANGER)
 
-        with patch("app.presentation.telegram.middlewares.admin.sleep_and_delete") as later:
+        with patch("app.presentation.telegram.middlewares.admin.answer_privately") as told:
             await you_are_not_admin(msg)
 
-        said = msg.answer.await_args.args[0]
+        told.assert_awaited_once()
+        assert told.await_args is not None
+        (to, said, seconds) = told.await_args.args
+        assert to is msg
+        assert seconds == 5
         assert said.isascii() is False
         assert "Admin" not in said
         msg.delete.assert_awaited_once()
-        later.assert_called_once_with(msg.answer.return_value, 5)
 
 
 class TestRefusalsDoNotStall:

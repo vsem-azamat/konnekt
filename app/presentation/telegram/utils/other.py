@@ -2,18 +2,24 @@ import asyncio
 import contextlib
 import datetime
 import re
+from collections.abc import Awaitable, Callable
+from typing import Any
 from zoneinfo import ZoneInfo
 
 from aiogram import types
+from aiogram.exceptions import TelegramBadRequest
 
 from app.core.config import settings
+from app.core.logging import get_logger
+
+logger = get_logger("telegram.other")
 
 
-async def _delete_later(message: types.Message, seconds: int) -> None:
-    """Delete a message after a delay (background task)."""
+async def _delete_later(seconds: int, delete: Callable[[], Awaitable[Any]]) -> None:
+    """Delete something after a delay (background task)."""
     await asyncio.sleep(seconds)
     with contextlib.suppress(Exception):
-        await message.delete()
+        await delete()
 
 
 # The event loop keeps only weak references to tasks; one nobody holds can be
@@ -23,9 +29,51 @@ _pending_deletions: set[asyncio.Task[None]] = set()
 
 def sleep_and_delete(message: types.Message, seconds: int = 60) -> None:
     """Schedule a message for deletion after a delay (non-blocking)."""
-    task = asyncio.create_task(_delete_later(message, seconds))
+    _schedule(seconds, message.delete)
+
+
+def _schedule(seconds: int, delete: Callable[[], Awaitable[Any]]) -> None:
+    task = asyncio.create_task(_delete_later(seconds, delete))
     _pending_deletions.add(task)
     task.add_done_callback(_pending_deletions.discard)
+
+
+async def answer_privately(message: types.Message, text: str, seconds: int = 60, **kwargs: Any) -> None:
+    """Answer the person who wrote `message`, and only them; gone after `seconds`.
+
+    An ephemeral message, so the rest of the chat never sees a refusal or a
+    hint meant for one member (Azamat, 13693). Said in the chat instead, and
+    deleted the same way, in a private chat (nobody else to hide it from), when
+    there is no person to show it to — an anonymous admin or a channel writes
+    as a chat — or when Telegram will not send it.
+    A refusal other than a bad request is not retried: a bot that cannot write
+    here cannot write in public either.
+    """
+    user = message.from_user
+    bot = message.bot
+    in_group = message.chat.type in ("group", "supergroup")
+    if in_group and user is not None and not user.is_bot and message.sender_chat is None and bot is not None:
+        try:
+            sent = await message.answer(
+                text,
+                ephemeral_message_parameters=types.EphemeralMessageParameters(receiver_user_id=user.id),
+                **kwargs,
+            )
+        except TelegramBadRequest as err:
+            logger.info(
+                "ephemeral_answer_refused", chat_id=message.chat.id, error=str(err), error_type=type(err).__name__
+            )
+        else:
+            if (ephemeral_id := sent.ephemeral_message_id) is not None:
+                chat_id, user_id = message.chat.id, user.id
+                _schedule(
+                    seconds,
+                    lambda: bot.delete_ephemeral_message(
+                        chat_id=chat_id, receiver_user_id=user_id, ephemeral_message_id=ephemeral_id
+                    ),
+                )
+            return
+    sleep_and_delete(await message.answer(text, **kwargs), seconds)
 
 
 def get_user_mention(user: types.User) -> str:
