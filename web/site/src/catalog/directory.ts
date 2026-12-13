@@ -230,17 +230,6 @@ function sameLink(link: string): string {
 export type FacultyChat = { chat: PublicChat } | { link: string };
 
 /**
- * A faculty's chats, by the links its text names: the catalogue's chats carry
- * their university and not their faculty. In the text's order; a link the
- * catalogue does not list stays a link. Each chat once: a link named twice,
- * however written, is one row.
- *
- * The university's main chat comes as its own row with a note, and so not
- * among them, when it is the university's own room. Where the university has
- * none, its main chat is its largest common one, which may be this very
- * faculty's: named by the text, it stays the faculty's and has no row of its own.
- */
-/**
  * A university's one chat when it is its own room (VŠE): no main chat on the
  * university's page beside nothing, but every faculty's students meet there.
  * A lone faculty's chat is not the university's.
@@ -252,6 +241,17 @@ function onlyRoom(chats: readonly PublicChat[]): PublicChat | null {
     : null;
 }
 
+/**
+ * A faculty's chats, by the links its text names: the catalogue's chats carry
+ * their university and not their faculty. In the text's order; a link the
+ * catalogue does not list stays a link. Each chat once: a link named twice,
+ * however written, is one row.
+ *
+ * The university's main chat comes as its own row with a note, and so not
+ * among them, when it is the university's own room. Where the university has
+ * none, its main chat is its largest common one, which may be this very
+ * faculty's: named by the text, it stays the faculty's and has no row of its own.
+ */
 export function facultyChats(
   links: readonly string[],
   chats: readonly PublicChat[] | null,

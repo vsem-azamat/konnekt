@@ -639,7 +639,8 @@ a.row:target {
 /* A directory text's tables keep to the text's column and scroll in it, the
    facts table too: wider than the text, each table would end at its own
    edge (uiux 17389). */
-.dir-text .table {
+/* .cat ahead, or the build may load site.css's .article .table after it. */
+.cat .dir-text .table {
   max-width: min(100%, 42rem);
 }
 
