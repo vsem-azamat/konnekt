@@ -15,6 +15,7 @@ description: "Естественнонаучный факультет Карло
 website: https://www.natur.cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.natur.cuni.cz/fakulta/o-fakulte", title: "O fakultě (PřF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.natur.cuni.cz/fakulta/o-fakulte/historie-fakulty", title: "Historie fakulty (PřF UK)", checked_at: 2026-12-13 }
@@ -30,7 +31,6 @@ sources:
   - { url: "https://www.natur.cuni.cz/uchazeci/bakalarske-studium/ubytovani-studentu-na-kolejich-uk", title: "Ubytování studentů na kolejích UK (PřF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.kam.cuni.cz/", title: "Koleje a menzy UK", checked_at: 2026-12-13 }
 chats: ["https://t.me/prirodovedecka"]
-draft: true
 ---
 
 PřF УК — естественнонаучный факультет Карлова университета в Праге. Биология, химия, география, геология и охрана окружающей среды собраны здесь «под одной крышей»; факультет называет это одной из своих главных ценностей.[^about] Самостоятельным факультетом он стал в 1920 году, а корни естественных наук в университете, по словам факультета, уходят в XIV век.[^about][^uk] Сам университет основан в 1348 году.[^uk]

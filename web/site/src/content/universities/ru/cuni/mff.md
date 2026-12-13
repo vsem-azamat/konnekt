@@ -15,6 +15,7 @@ description: "МФФ УК в Праге: математика, физика и �
 website: https://www.mff.cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.mff.cuni.cz/cs/fakulta/historie/historie-matematiky-a-fyziky-na-univerzite-karlove", title: "Historie matematiky a fyziky na Univerzitě Karlově (MFF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.mff.cuni.cz/en/admissions", title: "Admissions (MFF UK)", checked_at: 2026-12-13 }
@@ -34,7 +35,6 @@ sources:
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
   - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
 chats: ["https://t.me/matfyz"]
-draft: true
 ---
 
 МФФ УК — Математико-физический факультет Карлова университета в Праге, того самого университета, который основал в 1348 году король Карл IV; факультет пишет, что он вошёл в историю как первый университет Центральной Европы.[^hist] Сегодняшний факультет появился в 1952 году, когда математику и физику выделили из естественнонаучного факультета, но преподавать их в Праге начали ещё в Средние века.[^hist] В Праге работал Тихо Браге, а Иоганн Кеплер прожил здесь 12 лет и сформулировал первые два закона движения планет.[^hist]

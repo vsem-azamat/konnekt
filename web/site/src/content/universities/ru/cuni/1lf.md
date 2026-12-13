@@ -15,6 +15,7 @@ description: "1. медицинский факультет Карлова уни
 website: https://www.lf1.cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.lf1.cuni.cz/o-fakulte", title: "O fakultě (1. LF UK)", checked_at: 2026-12-13 }
   - { url: "https://en.lf1.cuni.cz/first-faculty-of-charles-university-is-the-oldest-in-central-europe", title: "First Faculty of Charles University is the oldest in Central Europe (1. LF UK)", checked_at: 2026-12-13 }
@@ -43,7 +44,6 @@ sources:
   - { url: "https://kam.cuni.cz/KAM-596.html", title: "Důležité informace o ubytování (Koleje a menzy UK)", checked_at: 2026-12-13 }
   - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
   - { url: "https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101", title: "Nostrifikace zahraničního vysvědčení (Portál veřejné správy)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 1\. LF UK — первый медицинский факультет Карлова университета в Праге. Сам факультет пишет, что входит в университет с момента его основания Карлом IV в 1348 году и потому остаётся старейшим медицинским факультетом Центральной Европы.[^oldest] Первые документы об экзаменах по медицине в Праге относятся к 1353 году.[^about]

@@ -15,6 +15,7 @@ description: "Юридический факультет Карлова унив�
 website: https://www.prf.cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.prf.cuni.cz/fakulta", title: "Fakulta (PF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.prf.cuni.cz/fakulta/historie-v-datech", title: "Historie v datech (PF UK)", checked_at: 2026-12-13 }
@@ -35,7 +36,6 @@ sources:
   - { url: "https://www.prf.cuni.cz/kurzy/diploma-english-law-and-legal-skills", title: "Diploma in English Law and Legal Skills (PF UK)", checked_at: 2026-12-13 }
   - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
   - { url: "https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101", title: "Nostrifikace zahraničního vysvědčení (Portál veřejné správy)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 ПФ УК — Юридический факультет Карлова университета в Праге. Он входит в число четырёх факультетов, из которых университет состоял при основании в 1347/48 году, а факультет пишет, что за шесть с лишним веков его история отразила развитие права и юридического образования в Центральной Европе.[^fak][^hist] Сегодня факультет называет себя одной из крупнейших юридических школ Европы: по его словам, в магистратуре и докторантуре учатся больше четырёх тысяч студентов.[^fak]

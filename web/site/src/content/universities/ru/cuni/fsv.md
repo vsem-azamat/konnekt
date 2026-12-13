@@ -15,6 +15,7 @@ description: "ФСВ УК в Праге: экономика, политолог�
 website: https://fsv.cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://fsv.cuni.cz/fakulta/historie-fsv-uk", title: "Historie FSV UK (FSV UK)", checked_at: 2026-12-13 }
   - { url: "https://fsv.cuni.cz/en/about/fsv-uk-glance", title: "FSV UK at a Glance (FSV UK)", checked_at: 2026-12-13 }
@@ -46,7 +47,6 @@ sources:
   - { url: "https://www.zakonyprolidi.cz/cs/1998-111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UK-6311.html?locale=cz&news=16146", title: "Stanovisko UK k nástupu nově přijatých Rusů a Bělorusů ke studiu, 8. 8. 2022 (UK)", checked_at: 2026-12-13 }
   - { url: "https://kam.cuni.cz/KAM-26.html", title: "O nás, Koleje a menzy UK", checked_at: 2026-12-13 }
-draft: true
 ---
 
 ФСВ УК (Fakulta sociálních věd) — Факультет социальных наук Карлова университета, один из самых молодых его факультетов: он основан весной 1990 года.[^hist] Здесь учат экономике, политологии, международным отношениям, социологии, коммуникационным и медиа-исследованиям, журналистике и страноведению.[^glance][^inst] Факультет называет себя региональным центром преподавания и исследований в этих областях.[^glance]

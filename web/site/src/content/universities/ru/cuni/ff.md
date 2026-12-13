@@ -14,6 +14,7 @@ description: "Философский факультет Карлова унив�
 website: https://www.ff.cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.ff.cuni.cz/fakulta/struktura-historie/historie-fakulty/", title: "Historie fakulty (FF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.ff.cuni.cz/kontakt/", title: "Kontakty a budovy fakulty (FF UK)", checked_at: 2026-12-13 }
@@ -33,7 +34,6 @@ sources:
   - { url: "https://kam.cuni.cz/kam-26.html", title: "O nás (Koleje a menzy UK)", checked_at: 2026-12-13 }
   - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
 chats: ["https://t.me/+mdNcnQHQKg84YTRk"]
-draft: true
 ---
 
 ФФ УК — Философский факультет Карлова университета в Праге. Факультет ведёт свою историю от факультета свободных искусств, созданного вместе с университетом по грамоте Карла IV от 7 апреля 1348 года.[^hist] Сам факультет пишет, что его престиж держится на «беспримерном» числе программ, почти двухстах, на глубине и требовательности учёбы и на отборе: на учёбу каждый год подают заявки тысячи желающих.[^hist]
