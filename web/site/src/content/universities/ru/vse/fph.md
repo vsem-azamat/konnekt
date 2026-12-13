@@ -1,5 +1,5 @@
 ---
-name: "FPH ВШЭ в Праге — Факультет бизнес-администрирования"
+name: "FPH VŠE — Факультет бизнес-администрирования"
 short: "FPH"
 lead: "Менеджмент и бизнес-администрирование: тройная аккредитация Triple Crown, четыре программы бакалавриата и кампус на Жижкове."
 cover: ../../../../assets/places/vse/fph-cover.jpg
@@ -10,7 +10,7 @@ photos:
   - { src: "../../../../assets/places/vse/fph-jizni-mesto.jpg", author: "laspe", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E,_Prague-Horni_Kunratice_-_panoramio.jpg", cropped: true }
   - { src: "../../../../assets/places/vse/fph-stara-budova.jpg", author: "Baker4", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:VSE_Prague_-_Old_building.jpg", cropped: false }
   - { src: "../../../../assets/places/vse/fph-atrium.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_rajsk%C3%A1_budova_hala_7.jpg", cropped: true }
-title: "FPH ВШЭ в Праге: менеджмент, кампус, учёба, поступление"
+title: "FPH VŠE: менеджмент, кампус, учёба, поступление"
 description: "FPH VŠE в Праге: менеджмент и бизнес-администрирование, аккредитации AACSB, EQUIS и AMBA, кампус на Жижкове, общежития и поступление на чешском и английском."
 website: https://fph.vse.cz
 updated: 2026-12-13
@@ -43,7 +43,7 @@ sources:
 draft: true
 ---
 
-FPH ВШЭ в Праге (Fakulta podnikohospodářská, FPH) — факультет менеджмента и бизнес-администрирования Высшей школы экономики в Праге (VŠE), государственного вуза, основанного в 1953 году.[^hist] Не стоит путать её с московской ВШЭ: это другой университет. В нынешнем виде факультет существует с 1991 года, когда VŠE перестроила свою структуру и получила пять факультетов, среди них FPH.[^hist] Сам факультет пишет, что он единственный в Чехии с аккредитацией Triple Crown, то есть сразу с тремя международными аккредитациями, AACSB, EQUIS и AMBA, и что это ставит его в число одного процента лучших бизнес-школ мира.[^prof]
+FPH VŠE (Fakulta podnikohospodářská, FPH) — факультет менеджмента и бизнес-администрирования Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^hist] Не стоит путать её с московской VŠE: это другой университет. В нынешнем виде факультет существует с 1991 года, когда VŠE перестроила свою структуру и получила пять факультетов, среди них FPH.[^hist] Сам факультет пишет, что он единственный в Чехии с аккредитацией Triple Crown, то есть сразу с тремя международными аккредитациями, AACSB, EQUIS и AMBA, и что это ставит его в число одного процента лучших бизнес-школ мира.[^prof]
 
 По данным профиля факультета (сентябрь 2026 года), на FPH учатся около 3 500 студентов на бакалавриате, в магистратуре и докторантуре.[^prof] Своим видением факультет называет стремление быть ведущим эталонным вузом Европы по менеджменту.[^mis] Бакалавриат длится три года; программы идут на чешском или на английском и только очно.[^prog]
 

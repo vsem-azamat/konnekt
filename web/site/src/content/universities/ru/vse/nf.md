@@ -1,5 +1,5 @@
 ---
-name: "NF ВШЭ в Праге — Факультет народного хозяйства"
+name: "NF VŠE — Факультет народного хозяйства"
 short: "NF"
 lead: "Экономика широким профилем: три программы на чешском, Economics на английском, лаборатория экспериментальной экономики и стажировки за границей."
 cover: ../../../../assets/places/vse/nf-nova-budova.jpg
@@ -9,7 +9,7 @@ coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://c
 photos:
   - { src: "../../../../assets/places/vse/nf-hala.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_dvorana.jpg" }
   - { src: "../../../../assets/places/vse/nf-strechy.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_dv%C5%AFr.jpg" }
-title: "NF ВШЭ в Праге (NF VŠE): экономика, программы, поступление"
+title: "NF VŠE: экономика, программы, поступление"
 description: "NF VŠE в Праге: экономика широким профилем, бакалавриат на чешском и Economics на английском, стажировки за границей, лаборатория и поступление по SCIO."
 website: https://nf.vse.cz
 updated: 2026-12-13
@@ -28,13 +28,13 @@ sources:
   - { url: "https://nf.vse.cz/homepage/studenti/internacionalizace/moznosti-studia-v-zahranici/", title: "Možnosti studia v zahraničí (NF VŠE)", checked_at: 2026-12-13 }
   - { url: "https://nf.vse.cz/homepage/studenti/internacionalizace/praxe-a-staze/", title: "Praxe a stáže (NF VŠE)", checked_at: 2026-12-13 }
   - { url: "https://nf.vse.cz/homepage/o-fakulte/katedry-a-pracoviste/odborna-pracoviste/laborator-experimentalni-ekonomie/", title: "Laboratoř experimentální ekonomie (NF VŠE)", checked_at: 2026-12-13 }
-  - { url: "https://nf.vse.cz/homepage/o-fakulte/katedry-a-pracoviste/historicky-klub-nf-vse/", title: "Historický klub NF VŠE (NF VŠE)", checked_at: 2026-12-13 }
+  - { url: "https://nf.vse.cz/homepage/o-fakulte/katedry-a-pracoviste/historicky-klub-nf-vse/", title: "Historický klub NF VŠE", checked_at: 2026-12-13 }
   - { url: "https://nf.vse.cz/homepage/studenti/vedlejsi-specializace/", title: "Vedlejší specializace (NF VŠE)", checked_at: 2026-12-13 }
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
 draft: true
 ---
 
-NF ВШЭ в Праге (Národohospodářská fakulta, «Факультет народного хозяйства») — один из шести факультетов Пражской высшей школы экономики. Название «Fakulta národohospodářská» появилось в 1968 году, когда так переименовали Факультет политической экономии, а в нынешнем виде факультет возник в 1991 году при перестройке структуры школы.[^hist] Здесь учат экономике широким профилем: теории, праву, математическим и статистическим методам и гуманитарным дисциплинам, а не только бизнесу.[^prog][^prof]
+NF VŠE (Národohospodářská fakulta, «Факультет народного хозяйства») — один из шести факультетов Экономического университета в Праге (VŠE). Название «Fakulta národohospodářská» появилось в 1968 году, когда так переименовали Факультет политической экономии, а в нынешнем виде факультет возник в 1991 году при перестройке структуры школы.[^hist] Здесь учат экономике широким профилем: теории, праву, математическим и статистическим методам и гуманитарным дисциплинам, а не только бизнесу.[^prog][^prof]
 
 Факультет пишет, что такая универсальность помогает тем, кто ещё не выбрал, чем заниматься, постепенно найти «своё», и что каждый пятый студент в коридорах приехал из-за рубежа.[^prof] Бакалавриат на чешском ведёт три программы, а на английском с 2012/13 учебного года идёт программа Economics; по данным её сайта, на ней больше 160 студентов из 33 стран.[^prog][^econhome]
 
