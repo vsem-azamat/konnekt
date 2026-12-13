@@ -15,6 +15,7 @@ description: "Карлов университет в Праге: с 1348 год�
 website: https://cuni.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://cuni.cz/UKEN-106.html", title: "History (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-109.html", title: "Facts and Figures (Charles University)", checked_at: 2026-12-13 }
@@ -33,7 +34,6 @@ sources:
   - { url: "https://cuni.cz/UKEN-556.html", title: "Foundation Programmes (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-1620.html", title: "Accommodation (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://kam.cuni.cz/KAM-26.html", title: "O nás, Koleje a menzy UK", checked_at: 2026-12-13 }
-draft: true
 ---
 
 Univerzita Karlova (UK) основана в 1348 году королём Карлом IV. Сам университет пишет, что это был первый studium generale к северу от Альп и к востоку от Парижа, а образцом ему служили университеты Болоньи и Парижа.[^hist] Сегодня в нём 17 факультетов в трёх городах — Праге, Пльзене и Градец-Кралове. По данным университета за 2025 год, учатся 55 291 студент, из них 11 449 иностранцев из 143 стран.[^facts]

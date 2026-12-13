@@ -13,6 +13,7 @@ description: "FMV VŠE в Праге: международная торговл�
 website: https://fmv.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://fmv.vse.cz/charakteristika-fakulty/profil-fakulty/", title: "Profil fakulty (FMV VŠE)", checked_at: 2026-12-13 }
   - { url: "https://fmv.vse.cz/bakalarske-studium/nabizene-programy-bakalarskeho-studia/", title: "Programy bakalářského studia (FMV VŠE)", checked_at: 2026-12-13 }
@@ -37,7 +38,6 @@ sources:
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/pruvodce-budovami/", title: "Průvodce budovami (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://suz.vse.cz/zajemci-o-ubytovani/zadosti-o-ubytovani/prvni-rocniky/", title: "Příručka podání žádosti pro prváka (Koleje VŠE)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет международных отношений Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^vse] Это не московская Высшая школа экономики (ВШЭ): у пражского вуза своё название и своя история. Факультет называет себя одним из крупнейших в VŠE; его предшественницей была Fakulta obchodní (торговый факультет), а в нынешнем виде факультет существует с реорганизации 1991 года.[^prof][^hist] Он развивает исследования и учёбу в области международных экономических отношений, туризма и гостиничного менеджмента, международной политики и дипломатии, торгового и международного права.[^prof]

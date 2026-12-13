@@ -14,6 +14,7 @@ description: "FFÚ VŠE в Праге: финансы, бухгалтерски�
 website: https://ffu.vse.cz
 updated: 2026-12-13
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://ffu.vse.cz/informace-o-fakulte/charakteristika-fakulty/", title: "Charakteristika fakulty (FFÚ VŠE)", checked_at: 2026-12-13 }
   - { url: "https://ffu.vse.cz/", title: "Fakulta financí a účetnictví (FFÚ VŠE)", checked_at: 2026-12-13 }
@@ -38,7 +39,6 @@ sources:
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/pruvodce-budovami/", title: "Průvodce budovami (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://suz.vse.cz/zajemci-o-ubytovani/zadosti-o-ubytovani/prvni-rocniky/", title: "Příručka podání žádosti pro prváka (Koleje VŠE)", checked_at: 2026-12-13 }
-draft: true
 ---
 
 FFÚ VŠE (Fakulta financí a účetnictví, FFÚ) — факультет финансов и учёта Экономического университета в Праге (VŠE), государственного вуза, основанного в 1953 году.[^vse] Это не московская Высшая школа экономики (ВШЭ): у пражского вуза своё название и своя история. В нынешнем виде факультет существует с 1 июля 1991 года; основу составили две кафедры, которые в разных формах существуют в VŠE с её основания в 1953 году: финансов и кредита и бухгалтерского учёта; к ним добавилась кафедра педагогики.[^char]
