@@ -2,6 +2,8 @@
 
 Its log leaves out what the web UI's leaves out: browsers still send cookies
 of the old app origin to konnekt.cz, and a request's line could name a person.
+What it adds, for counting visits, it appends field by field: the visitor's
+address, referrer and browser, and the path of the site's own pages only.
 Its hashed files are cached for good and its pages never, as the app's are.
 """
 
@@ -52,7 +54,40 @@ def test_a_permanent_redirect_is_kept_a_while_not_for_good() -> None:
     # A 308 is kept the same way.
     permanent = r"(?:permanent|301|308)\n"
     for name, caddyfile, count in (("site", SITE, 3), ("webui", WEBUI, 4)):
-        handles = re.findall(rf"handle[^{{\n]*\{{[^{{}}]*\bredir [^\n]* {permanent}[^{{}}]*\}}", caddyfile)
+        # A placeholder (`{http.request.orig_uri.path}`) is not a block.
+        body = r"(?:[^{}]|\{[\w.$:-]+\})*"
+        handles = re.findall(rf"handle[^{{\n]*\{{{body}\bredir [^\n]* {permanent}{body}\}}", caddyfile)
         assert len(handles) == len(re.findall(rf"\bredir [^\n]* {permanent}", caddyfile)) == count, name
         for handle in handles:
             assert 'header Cache-Control "public, max-age=3600"' in handle, (name, handle)
+
+
+def test_a_visit_is_counted_from_the_sites_own_log() -> None:
+    """Who came, from where, to which page: the visitor's own address, not Cloudflare's.
+
+    The site sits behind Cloudflare and the edge proxy, so the client's address
+    is the header Cloudflare sets. The fields are appended one by one, so the
+    request's headers, cookies included, stay out as in the web UI's log.
+    """
+    access = _block(SITE, "(access_log) {")
+    assert "log_append client_ip {http.request.header.CF-Connecting-IP}" in access
+    assert "log_append referer {http.request.header.Referer}" in access
+    assert "log_append user_agent {http.request.header.User-Agent}" in access
+
+
+def test_a_path_is_logged_for_the_sites_own_pages_only() -> None:
+    """The path, never the query; and not on the way to the app, whose paths can name a person."""
+    for opening in (
+        "handle /api/v1/open {",
+        "handle @bare {",
+        "handle @catalog {",
+        "handle @guides {",
+        "handle @site {",
+    ):
+        assert "log_append path {http.request.orig_uri.path}" in _block(SITE, opening), opening
+    app = _block(SITE, "\thandle {")
+    assert "log_append path" not in app
+    # Which button sent somebody to the bot: our own words, which /open checks.
+    opens = _block(SITE, "handle /api/v1/open {")
+    assert "log_append start {query.start}" in opens
+    assert "log_append from {query.from}" in opens

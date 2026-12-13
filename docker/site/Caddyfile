@@ -56,6 +56,14 @@
 	}
 	# One id per request, here, so the line below and the backends' lines agree.
 	log_append request_id {http.request.uuid}
+	# Who came, for counting visits from our own log: appended one by one, so
+	# the headers above stay out. The client's address is the one Cloudflare
+	# saw: behind it and the edge proxy, the connection's is a proxy's. The
+	# page itself is appended per handle below, the site's own only, as it was
+	# asked for: `orig_uri`, because try_files rewrites `/articles/` to its file.
+	log_append client_ip {http.request.header.CF-Connecting-IP}
+	log_append referer {http.request.header.Referer}
+	log_append user_agent {http.request.header.User-Agent}
 	# Hashed files nobody reads a line about.
 	@quiet path /_astro/*
 	log_skip @quiet
@@ -86,6 +94,10 @@
 	# browser's cookies or service headers reaches it.
 	handle /api/v1/open {
 		log_append handler catalog
+		log_append path {http.request.orig_uri.path}
+		# Which button it was: our own words, which the catalog checks.
+		log_append start {query.start}
+		log_append from {query.from}
 		reverse_proxy catalog-api:8000 {
 			header_up X-Request-Id {http.request.uuid}
 			header_up -Cookie
@@ -102,6 +114,7 @@
 	# /chats, which is the app's.
 	@bare path_regexp bare ^((?:/(?:uk|cs|en))?/(?:universities|tutors)(?:/.*[^/])?|/(?:uk|cs|en)/chats)$
 	handle @bare {
+		log_append path {http.request.orig_uri.path}
 		header Cache-Control "public, max-age=3600"
 		redir {re.bare.1}/{?query} 308
 	}
@@ -115,6 +128,7 @@
 	@catalog path /universities/* /tutors/* /chats/ /sitemap-catalog.xml /uk/universities/* /uk/tutors/* /uk/chats/ /cs/universities/* /cs/tutors/* /cs/chats/ /en/universities/* /en/tutors/* /en/chats/
 	handle @catalog {
 		log_append handler render
+		log_append path {http.request.orig_uri.path}
 		reverse_proxy site-render:4321 {
 			header_up X-Request-Id {http.request.uuid}
 			header_up -Cookie
@@ -128,6 +142,7 @@
 	# redirect to the app below.
 	@guides path_regexp guides ^((?:/(?:uk|cs|en))?)/guides(?:/(.*))?$
 	handle @guides {
+		log_append path {http.request.orig_uri.path}
 		header Cache-Control "public, max-age=3600"
 		redir {re.guides.1}/articles/{re.guides.2}{?query} 301
 	}
@@ -138,6 +153,7 @@
 	# so /ukraine goes to the app like any other path.
 	@site path / /uk /uk/* /cs /cs/* /en /en/* /articles /articles/* /authors /authors/* /_astro/* /robots.txt /sitemap-*.xml /favicon.ico /favicon.svg /apple-touch-icon.png
 	handle @site {
+		log_append path {http.request.orig_uri.path}
 		root * /srv/site
 		# Hashed assets for good, but only those that exist: a missing one is a
 		# 404 nobody may keep. A page, which names them, is never cached.
@@ -153,7 +169,7 @@
 	}
 
 	# The app's paths (/chats, /join, /console…) and the API it calls are the
-	# app's host's now. Compose refuses to start the site without APP_URL; run
+	# app's host's now. No path in the log here: an app's path can name a person. Compose refuses to start the site without APP_URL; run
 	# by hand without it, the fallback is a name nobody resolves. Kept an hour,
 	# not for good as a bare 301 is: one this host once sent for its root
 	# (konnekt.cz/ → the app) sent browsers round in a loop when the app began
