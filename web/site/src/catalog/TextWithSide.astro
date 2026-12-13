@@ -1,4 +1,6 @@
 ---
+import { staticImages } from './staticImages.ts';
+
 /**
  * A directory text with what rides beside it (DirectoryText's `side`) put in
  * the HTML where a phone shows it: before the text's rest part, at its
@@ -9,7 +11,7 @@
  * The text is cut in two article boxes around it, so the article's styles
  * of headings, paragraphs and links stay off the chats.
  */
-const html = await Astro.slots.render('default');
+const html = staticImages(await Astro.slots.render('default'));
 const side = await Astro.slots.render('side');
 // blocks.ts writes the rest part always, exactly once.
 const at = html.indexOf('<div class="part part-rest">');

@@ -410,3 +410,11 @@ jobs:
             removed=$([ -z "$stale" ] || printf '%s\n' "$stale" | xargs docker image rm 2>&1 | grep -c '^Untagged:' || true)
             echo "Removed ${removed:-0} old images of this project."
             # --- /prune ---
+
+      # The pages answering is not enough: every directory photo was once
+      # broken on the live site while each page answered 200 (uiux 17539).
+      # Not on a rollback by hand: an older release may lack the script, or
+      # the very photos it checks.
+      - name: Every image on the directory pages loads
+        if: github.event_name != 'workflow_dispatch'
+        run: node web/scripts/check-images.mjs "${{ vars.PUBLIC_SITE_URL }}"

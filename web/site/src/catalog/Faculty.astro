@@ -23,6 +23,7 @@ import type { FacultyProps } from './directoryPages.ts';
 import { DIRECTORY_TEXTS } from './directoryTexts.ts';
 import PhotoHero from './PhotoHero.astro';
 import { toneOf } from './page.ts';
+import StaticImages from './StaticImages.astro';
 import { CATALOG_TEXTS, count } from './texts.ts';
 import { TUTOR_TEXTS } from './tutorTexts.ts';
 
@@ -176,7 +177,7 @@ const schema = {
             <h2 id="s-articles">{d.articlesAbout(`${facultyShort} ${short}`)}</h2>
           </header>
           <div class="dir-articles">
-            <ArticleCards lang={lang} articles={articles} />
+            <StaticImages><ArticleCards lang={lang} articles={articles} /></StaticImages>
           </div>
         </section>
       )

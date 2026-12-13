@@ -8,8 +8,6 @@
  * Not a <figure>: one would take the credit as its name and announce it
  * before the page's heading.
  */
-import { Image } from 'astro:assets';
-
 import PhotoCredit from '../components/PhotoCredit.astro';
 import type { Lang } from '../paths.ts';
 import { TEXTS } from '../texts.ts';
@@ -34,13 +32,15 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
   cover && (
     <div class="fhero">
       <div class="fhero-frame">
-        <Image
-          src={cover}
+        {/* The file itself: the page is rendered on request (staticImages.ts). */}
+        <img
+          src={cover.src}
+          width={cover.width}
+          height={cover.height}
           alt={coverAlt ?? ''}
-          widths={[720, 1200, 1800]}
-          sizes="(min-width: 1180px) 1136px, calc(100vw - 32px)"
           loading="eager"
           fetchpriority="high"
+          decoding="async"
           style={`object-position:${Math.round(coverFocus * 100)}% 50%`}
         />
         <div class="fhero-text">
