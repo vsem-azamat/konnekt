@@ -140,3 +140,22 @@ async def test_only_a_university_is_one(
     response = await client.get("/api/v1/universities")
 
     assert "vse" not in {row["code"] for row in response.json()}
+
+
+@pytest.mark.parametrize(
+    ("lang", "name"),
+    [
+        ("ru", "Экономический университет в Праге (VŠE)"),
+        ("uk", "Економічний університет у Празі (VŠE)"),
+        ("cs", "Vysoká škola ekonomická v Praze"),
+        ("en", "Prague University of Economics and Business"),
+    ],
+)
+async def test_vse_is_never_named_as_moscows_higher_school_of_economics(
+    client: AsyncClient, lang: str, name: str
+) -> None:
+    """«Высшая школа экономики» is the Moscow university to a Russian reader."""
+    response = await client.get("/api/v1/universities", params={"lang": lang})
+
+    vse = next(row for row in response.json() if row["code"] == "vse")
+    assert vse["name"] == name
