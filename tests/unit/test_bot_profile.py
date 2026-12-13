@@ -420,3 +420,113 @@ class TestStartupIsNotHeldHostage:
             await bot_module.on_startup(bot)
 
         published.assert_not_awaited()
+
+
+class TestStartupRidesOutANetworkBlip:
+    """A reset connection on the first call once failed a deploy (#549, 2026-12-13).
+
+    The process exited, Docker restarted it, and the second start polled within
+    seconds; the deploy's wait had already called the bot unhealthy.
+    """
+
+    @staticmethod
+    def _blip() -> Exception:
+        from aiogram.exceptions import TelegramNetworkError
+        from aiogram.methods import DeleteWebhook
+
+        return TelegramNetworkError(method=DeleteWebhook(), message="ClientConnectorError: Connection reset by peer")
+
+    async def test_a_reset_connection_is_tried_again(self, monkeypatch) -> None:
+        from unittest.mock import AsyncMock
+
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        monkeypatch.setattr(bot_module, "publish_profile", AsyncMock())
+        bot = AsyncMock()
+        bot.delete_webhook.side_effect = [self._blip(), True]
+
+        await bot_module.on_startup(bot)
+
+        assert bot.delete_webhook.await_count == 2
+
+    async def test_a_network_that_stays_down_still_stops_it(self, monkeypatch) -> None:
+        from unittest.mock import AsyncMock
+
+        from aiogram.exceptions import TelegramNetworkError
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        bot = AsyncMock()
+        bot.delete_webhook.side_effect = self._blip()
+
+        with pytest.raises(TelegramNetworkError):
+            await bot_module.on_startup(bot)
+
+        assert bot.delete_webhook.await_count == bot_module.STARTUP_ATTEMPTS
+
+    async def test_the_main_bots_name_is_asked_again_too(self, monkeypatch) -> None:
+        """The retired bots need it to point people at Konnekt; it was the call that failed."""
+        from unittest.mock import AsyncMock
+
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        bot = AsyncMock()
+        bot.me.side_effect = [self._blip(), AsyncMock(username="konnekt_cz_bot")]
+
+        assert await bot_module.konnekt_username(bot) == "konnekt_cz_bot"
+        assert bot.me.await_count == 2
+
+    async def test_a_revoked_token_is_not_retried(self, monkeypatch) -> None:
+        """Telegram will say the same again; only passing faults are waited out."""
+        from unittest.mock import AsyncMock
+
+        from aiogram.exceptions import TelegramUnauthorizedError
+        from aiogram.methods import GetMe
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        bot = AsyncMock()
+        bot.me.side_effect = TelegramUnauthorizedError(method=GetMe(), message="Unauthorized")
+
+        with pytest.raises(TelegramUnauthorizedError):
+            await bot_module.konnekt_username(bot)
+
+        assert bot.me.await_count == 1
+
+    async def test_telegram_restarting_is_waited_out(self, monkeypatch) -> None:
+        from unittest.mock import AsyncMock
+
+        from aiogram.exceptions import RestartingTelegram
+        from aiogram.methods import GetMe
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        bot = AsyncMock()
+        bot.me.side_effect = [RestartingTelegram(method=GetMe(), message="Restarting"), AsyncMock(username="k")]
+
+        assert await bot_module.konnekt_username(bot) == "k"
+
+    async def test_a_call_that_hangs_is_cut_short_and_tried_again(self, monkeypatch) -> None:
+        import asyncio
+        from unittest.mock import AsyncMock
+
+        from app.presentation.telegram import bot as bot_module
+
+        monkeypatch.setattr(bot_module, "STARTUP_RETRY_DELAY_SECONDS", 0)
+        monkeypatch.setattr(bot_module, "STARTUP_ATTEMPT_TIMEOUT_SECONDS", 0.01)
+        calls = 0
+
+        async def me() -> AsyncMock:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                await asyncio.sleep(10)
+            return AsyncMock(username="k")
+
+        bot = AsyncMock()
+        bot.me = me
+
+        assert await bot_module.konnekt_username(bot) == "k"
+        assert calls == 2
