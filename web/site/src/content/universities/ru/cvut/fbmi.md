@@ -2,6 +2,12 @@
 name: "FBMI ЧВУТ — Факультет биомедицинской инженерии"
 short: "FBMI"
 lead: "Техника и медицина на одном факультете: лаборатории с симуляторами пациента и город Кладно."
+cover: ../../../../assets/places/cvut/fbmi-kokos.jpg
+coverAlt: "Здание Kokos на площади Sítná в Кладно: высокий корпус, перед ним просторная вымощенная площадь"
+coverFocus: 0.5
+coverCredit: { author: "Miaow Miaow", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Krocehlavy_Kladno_KL_CZ_KOKOS_013.jpg" }
+photos:
+  - { src: "../../../../assets/places/cvut/fbmi-kokos-square.jpg", author: "Miaow Miaow", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Krocehlavy_Kladno_KL_CZ_KOKOS_011.jpg", cropped: false }
 title: "ФБМИ ЧВУТ (FBMI ČVUT): факультет в Кладно, учёба, поступление, чаты"
 description: "ФБМИ ЧВУТ в Кладно: техника и медицина на одном факультете, 30 лабораторий, практика в больницах, девять программ бакалавриата и поступление."
 website: https://www.fbmi.cvut.cz
@@ -51,6 +57,8 @@ draft: true
 ## Кладно: здания и город
 
 Факультет занимает три здания в Кладно: Kokos, «Казармы» и «Лаборатории». Kokos стоит на площади Sítná прямо у остановки автобусов на Прагу; там лекционный зал, библиотека и столовая.[^dod] Город отдал это здание факультету в 2005 году за символическую одну крону.[^about] Здание в бывших казармах на Sportovců в полутора километрах оттуда факультет получил в 2015 году после реконструкции; сюда перешла часть медицинских и охранных программ.[^about][^dod] Здания «Казармы» и «Лаборатории» открыты по будням с 7:00 до 20:00, в июле и августе с 8:00 до 16:00.[^bld]
+
+![Здание Kokos на площади Sítná в Кладно с невысоким павильоном у основания и площадью перед ним](../../../../assets/places/cvut/fbmi-kokos-square.jpg "Здание Kokos на площади Sítná, 3105.")
 
 Из Праги добираться просто: автобусом от станции метро «Nádraží Veleslavín» или «Zličín» примерно полчаса, скорым поездом от Masarykova nádraží около 40 минут.[^bld]
 

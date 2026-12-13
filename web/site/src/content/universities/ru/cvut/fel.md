@@ -2,6 +2,14 @@
 name: "FEL ЧВУТ — Электротехнический факультет"
 short: "FEL"
 lead: "Электроника и информатика под одной крышей: лаборатории, болид eForce и роботы-призёры DARPA."
+cover: ../../../../assets/places/cvut/fel-technicka.jpg
+coverAlt: "Улица Technická в Дейвице весной: цветущая сакура, справа корпус с вывеской «Fakulta elektrotechnická» и часы с планом кампуса"
+coverFocus: 0.65
+coverCredit: { author: "Perituss", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:Technicka_2016_1.jpg" }
+photos:
+  - { src: "../../../../assets/places/cvut/fel-budova.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:ElectroEng_Faculty,_Prague_Dejvice.jpg" }
+  - { src: "../../../../assets/places/cvut/fel-karlak.jpg", author: "Petr Kadlec", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CVUT_Karlovo_namesti.jpg" }
+  - { src: "../../../../assets/places/cvut/fel-eforce.jpg", author: "Mojmir Churavy", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:FEL_CVUT_Technicka_2_Praha_6_Interier_D.jpg" }
 title: "FEL ЧВУТ (FEL ČVUT): факультет, лаборатории, учёба, поступление"
 description: "Электротехнический факультет ЧВУТ в Праге: электроника и информатика, лаборатории, два кампуса, стажировки, поступление на 2027/28, плата и чешский B2."
 website: https://fel.cvut.cz
@@ -51,7 +59,7 @@ FEL ЧВУТ — Электротехнический факультет Чеш�
 | Elektrotechnika, energetika a management | соединение технического и экономического образования |
 | Elektronika a komunikace | электроника и коммуникационные технологии для умных ИКТ-решений |
 | Lékařská elektronika a bioinformatika | биология, медицина, информатика и электроника |
-| Kybernetika a robotika | — (описания на странице нет) |
+| Kybernetika a robotika | — |
 | Otevřená informatika | математика, алгоритмизация и программирование |
 | Otevřené elektronické systémy | «изучение электротехники по-настоящему вглубь» |
 | Softwarové inženýrství a technologie | практическая информатика с упором на твёрдые знания и soft skills |
@@ -65,7 +73,11 @@ FEL ЧВУТ — Электротехнический факультет Чеш�
 
 Главное здание, Technická 2 (в расписании T2), стоит в дейвицком кампусе ЧВУТ. Это половина монолита 1960-х, вторая половина принадлежит машиностроительному факультету. Здесь учебный отдел, деканат и 11 из 17 кафедр.[^life] На Jugoslávských partyzánů 3 (JP) сидят кафедры математики и экономики, менеджмента и гуманитарных наук.[^life]
 
+![Корпус факультета на Technická 2 в Дейвице: многоэтажное здание с синей мозаикой на фасаде, перед ним перекрёсток](../../../../assets/places/cvut/fel-budova.jpg "Главное здание FEL на Technická 2 в Дейвице.")
+
 Корпус на Karlovo náměstí 13 (KN), среди студентов «Карлак», факультет называет своим историческим зданием.[^fac] В нём четыре кафедры: кибернетики, управляющей техники, компьютеров, а также компьютерной графики и взаимодействия. Две главные аудитории носят имена, и в одной из них, Zengerova, по словам факультета, иногда бывают концерты.[^life] Из Дейвице туда быстрее всего ехать метро A и B или прямо на трамвае № 18.[^life]
+
+![Историческое здание ЧВУТ на Karlovo náměstí: трёхэтажный неоренессансный корпус с рустованным цоколем и арочными окнами, перед ним трамвайные пути](../../../../assets/places/cvut/fel-karlak.jpg "Здание ЧВУТ на Karlovo náměstí, «Карлак».")
 
 В Дейвице студентов ждут буфет на первом этаже T2, кафе-читальня FEL Café, компьютерный зал и две столовые поблизости. Для учёбы есть Национальная техническая библиотека, у которой, как пишет факультет, читальные залы открыты всю ночь и в выходные.[^life]
 
@@ -81,6 +93,8 @@ FEL ЧВУТ — Электротехнический факультет Чеш�
 - команда CTU-CRAS из учёных и студентов в 2020 году заняла третье место в DARPA Subterranean Challenge и победила среди участников без спонсоров;[^cvut]
 - eForce FEE Prague Formula выступает в Formula Student с 2010 года, строит электроболиды и, по словам факультета, ежегодно их обновляет; в 2020 году команда построила и первую в Чехии автономную формулу;[^cvut]
 - алгоритмы стилизации видео, которыми, как пишет факультет, пользовалась в своих фильмах Disney.[^why]
+
+![Холл главного здания FEL: белые колонны с мозаикой, турникеты и электроболид eForce с оранжевыми деталями у окна](../../../../assets/places/cvut/fel-eforce.jpg "Холл на Technická 2: электроболид команды eForce.")
 
 Факультет пишет, что по рейтингу QS электротехника и информатика FEL лучшие в Чехии. По одному из европейских сравнений в области компьютерного зрения в 2018–2021 годах FEL, по его словам, оказался среди четырёх сильнейших европейских научных групп.[^why] А среди научных институтов Чехии, как пишет он сам, FEL входит в первую пятёрку.[^about]
 

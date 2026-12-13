@@ -2,6 +2,13 @@
 name: "ЧВУТ — Чешский технический университет в Праге"
 short: "ČVUT"
 lead: "Три века инженерного образования, восемь факультетов и Страгов, самый большой студенческий кампус Европы по словам службы общежитий ЧВУТ."
+cover: ../../../assets/places/cvut/cvut-campus.jpg
+coverAlt: "Кампус ЧВУТ в Дейвице: корпуса факультетов 1960-х с синими крышами и газон перед ними в солнечный день"
+coverFocus: 0.6
+coverCredit: { author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:CzechTech_Univ_Campus,_Prague_Dejvice.jpg" }
+photos:
+  - { src: "../../../assets/places/cvut/cvut-rektorat.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:CzechTech_Univ_Hq,_Prague_Dejvice.jpg" }
+  - { src: "../../../assets/places/cvut/strahov.jpg", author: "ŠJů", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Koleje_Strahov.jpg" }
 title: "ЧВУТ (ČVUT): факультеты, учёба, общежития, поступление, чаты"
 description: "ЧВУТ в Праге: инженерная школа с 1707 года, восемь факультетов, программы на чешском и английском, обмен, общежития на Страгове и поступление для иностранцев."
 website: https://www.cvut.cz
@@ -15,7 +22,7 @@ sources:
   - { url: "https://e-sbirka.gov.cz/sb/1998/111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (e-Sbírka)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/sites/default/files/content/74c76d2e-7f4d-4cb1-ac28-b0765c7f88f2/cs/20261014-statut-cvut-v-praze-xv-uplne-zneni-ucinnost-od-01102026.pdf", title: "Statut ČVUT XV, úplné znění s účinností od 1. 10. 2026, příloha č. 5 (PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.fsv.cvut.cz/prospective-students/before-arrival/tuition-fees/?lang=en", title: "Tuition fees (FCE CTU)", checked_at: 2026-12-13 }
-  - { url: "https://www.fd.cvut.cz/storage/prijimaci-rizeni/pr2026-2027/2026-2027-B+N-standardni_termin.pdf", title: "Příkaz děkana č. 3/2025: přijímací řízení 2026/2027 (FD ČVUT, PDF)", checked_at: 2026-12-13 }
+  - { url: "https://www.fd.cvut.cz/storage/prijimaci-rizeni/pr2027-2028/PR-2027-2028-B+N-standardni_termin.pdf", title: "Příkaz děkana 3/2026: přijímací řízení 2027/2028 (FD ČVUT, PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/sites/default/files/content/a00980d0-597c-4305-9436-1b1ccfd6043f/cs/20261119-kriticke-studijni-programy.pdf", title: "Kritické studijní programy ČVUT, 19. 11. 2026 (PDF)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/prijimaci-rizeni", title: "Přijímací řízení (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/posouzeni-vzdelani-pro-prijimaci-rizeni-na-cvut", title: "Posouzení vzdělání pro přijímací řízení na ČVUT (ČVUT)", checked_at: 2026-12-13 }
@@ -39,6 +46,8 @@ draft: true
 
 ## Три века инженерии
 
+![Вход в ректорат ЧВУТ: каменный портал с надписью «Rektorát ČVUT», над ним балкон с цветами](../../../assets/places/cvut/cvut-rektorat.jpg "Ректорат ЧВУТ в Дейвице.")
+
 После Вилленберга инженерная школа выросла в Пражский политехнический институт: император Франц I подписал указ о нём в 1803 году, а учить в нём начали в 1806-м. Образцом служила парижская École polytechnique, где инженерное дело опирается на математику и точные науки.[^hist] В 1920 году ЧВУТ возник как объединение семи технических высших школ.[^hist]
 
 17 ноября 1939 года по решению рейхспротектора чешские вузы закрыли; ЧВУТ снова открылся в июне 1945-го. Самые старые из нынешних факультетов — строительный, машиностроительный, электротехнический и ядерно-физический. Потом появились архитектурный (1976), транспортный (1993), биомедицинский (2005) и, восьмым, факультет информационных технологий (2009).[^hist]
@@ -54,6 +63,8 @@ draft: true
 ЧВУТ входит в консорциум технических университетов EuroTeQ и заключил договоры больше чем с 300 вузами-партнёрами. Учиться за границей в рамках программы можно, не продлевая срок учёбы, и не один раз.[^why] В магистратуре есть 18 программ двойного диплома.[^why] Все выпускники бесплатно получают приложение к диплому на чешском и английском: у ЧВУТ есть знак Diploma Supplement Label.[^why]
 
 ## Студенческая жизнь и общежития
+
+![Общежития Страгов: красно-белые корпуса за большой площадкой, осень](../../../assets/places/cvut/strahov.jpg "Общежития на Страгове.")
 
 В ЧВУТ есть Студенческий союз (Studentská unie ČVUT): по его данным, в нём больше 11 000 членов и 26 клубов на факультетах и в общежитиях. Союз проводит больше сотни событий, среди них фестиваль Strahov OpenAir, студенческий бал и общеуниверситетский выезд для первокурсников.[^su]
 
@@ -94,7 +105,7 @@ draft: true
 [^par58]: Zákon č. 111/1998 Sb., o vysokých školách, § 58 — [e-Sbírka](https://e-sbirka.gov.cz/sb/1998/111)
 [^fees]: Statut ČVUT XV, příloha č. 5 — [PDF](https://www.cvut.cz/sites/default/files/content/74c76d2e-7f4d-4cb1-ac28-b0765c7f88f2/cs/20261014-statut-cvut-v-praze-xv-uplne-zneni-ucinnost-od-01102026.pdf)
 [^fsv-fee]: Tuition fees, FCE CTU — [fsv.cvut.cz](https://www.fsv.cvut.cz/prospective-students/before-arrival/tuition-fees/?lang=en)
-[^fd]: Příkaz děkana č. 3/2025, FD ČVUT — [PDF](https://www.fd.cvut.cz/storage/prijimaci-rizeni/pr2026-2027/2026-2027-B+N-standardni_termin.pdf)
+[^fd]: Příkaz děkana 3/2026, FD ČVUT — [PDF](https://www.fd.cvut.cz/storage/prijimaci-rizeni/pr2027-2028/PR-2027-2028-B+N-standardni_termin.pdf)
 [^crit]: Kritické studijní programy ČVUT, 19. 11. 2026 — [PDF](https://www.cvut.cz/sites/default/files/content/a00980d0-597c-4305-9436-1b1ccfd6043f/cs/20261119-kriticke-studijni-programy.pdf)
 [^admission]: Přijímací řízení — [cvut.cz](https://www.cvut.cz/prijimaci-rizeni)
 [^nos]: Posouzení vzdělání pro přijímací řízení na ČVUT — [cvut.cz](https://www.cvut.cz/posouzeni-vzdelani-pro-prijimaci-rizeni-na-cvut)
