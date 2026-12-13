@@ -247,7 +247,9 @@ export type FacultyChat = { chat: PublicChat } | { link: string };
  */
 function onlyRoom(chats: readonly PublicChat[]): PublicChat | null {
   const [one] = chats;
-  return chats.length === 1 && one.kind === 'group' && isOwnRoom(one) ? one : null;
+  return chats.length === 1 && one !== undefined && one.kind === 'group' && isOwnRoom(one)
+    ? one
+    : null;
 }
 
 export function facultyChats(
