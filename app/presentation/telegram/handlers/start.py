@@ -153,9 +153,8 @@ async def help_command(message: types.Message, admin_repo: AdminRepository) -> N
             "/admin, /unadmin — назначить, снять модератора этого чата\n"
         )
 
-    bot_message = await message.answer(text, disable_web_page_preview=True)
+    await other.answer_privately(message, text, disable_web_page_preview=True)
     await message.delete()
-    other.sleep_and_delete(bot_message)
 
 
 @router.message(Command("chats", prefix="/!"))
@@ -205,6 +204,5 @@ async def get_contacts(message: types.Message) -> None:
         lines.append(f"• ✉️ <b>Написать нам:</b> @{contact} (по любому вопросу)")
     lines.append("• 🧑🏿‍💻 <b>Dev:</b> @vsem_azamat")
     text = "\n".join(lines)
-    bot_message = await message.answer(text)
+    await other.answer_privately(message, text)
     await message.delete()
-    other.sleep_and_delete(bot_message)

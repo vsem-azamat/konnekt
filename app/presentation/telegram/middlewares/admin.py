@@ -23,7 +23,7 @@ from aiogram.types import TelegramObject
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.moderation.blacklist import is_stand_in
-from app.presentation.telegram.utils.other import sleep_and_delete
+from app.presentation.telegram.utils.other import answer_privately
 from app.presentation.telegram.utils.throttle import Throttle
 
 if TYPE_CHECKING:
@@ -58,7 +58,7 @@ async def you_are_not_admin(event: TelegramObject, text: str = NOT_ADMIN) -> Non
         sender = event.from_user.id if event.from_user else None
         if not _refusals.allow((sender, event.chat.id)):
             return
-        sleep_and_delete(await event.answer(text), 5)
+        await answer_privately(event, text, 5)
 
 
 def _actor(event: TelegramObject) -> types.User | None:

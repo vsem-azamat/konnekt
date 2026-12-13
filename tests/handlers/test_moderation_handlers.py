@@ -139,18 +139,18 @@ class TestModerationHandlers:
         # Mock utility functions to raise exception
         with (
             patch("app.presentation.telegram.handlers.moderation.mute.other.calculate_mute_duration") as mock_calc,
-            patch("app.presentation.telegram.handlers.moderation.mute.other.sleep_and_delete") as mock_sleep,
+            patch("app.presentation.telegram.handlers.moderation.mute.other.answer_privately") as mock_told,
         ):
             mock_calc.side_effect = ValueError("Invalid duration")
-            mock_sleep.return_value = None
 
             # Act
             await mute_user(command_message, mock_bot.mock, audit_db, no_moderators())
 
         # Assert - should handle error gracefully
-        command_message.answer.assert_called_once()
+        mock_told.assert_awaited_once()
+        assert mock_told.await_args is not None
+        assert mock_told.await_args.args[0] is command_message
         command_message.delete.assert_called_once()
-        mock_sleep.assert_called_once()
 
     async def test_mute_user_telegram_error(self, telegram_factory: TelegramObjectFactory, mock_bot: MockBot, audit_db):
         """Test mute command when Telegram API fails."""
@@ -324,13 +324,12 @@ class TestModerationHandlerEdgeCases:
         mock_bot.mock.ban_chat_member = AsyncMock(side_effect=Exception("Not enough rights"))
 
         # Mock utility functions
-        with patch("app.presentation.telegram.handlers.moderation.ban.other.sleep_and_delete") as mock_sleep:
-            mock_sleep.return_value = None
-
+        with patch("app.presentation.telegram.handlers.moderation.ban.other.answer_privately") as mock_told:
             # Act
             await ban_user(command_message, mock_bot.mock, audit_db, no_moderators())
 
         # Assert
-        command_message.answer.assert_called_once()
+        mock_told.assert_awaited_once()
+        assert mock_told.await_args is not None
+        assert mock_told.await_args.args[0] is command_message
         command_message.delete.assert_called_once()
-        mock_sleep.assert_called_once()

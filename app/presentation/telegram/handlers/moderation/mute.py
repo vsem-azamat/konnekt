@@ -54,9 +54,8 @@ async def mute_user(message: types.Message, bot: Bot, db: AsyncSession, admin_re
             return
         mute_duration = other.calculate_mute_duration(message.text)
     except Exception:
-        answer = await message.answer(f"Мне не удалось распознать время мута!\n\n{mute_guide}")
+        await other.answer_privately(message, f"Мне не удалось распознать время мута!\n\n{mute_guide}", 10)
         await message.delete()
-        other.sleep_and_delete(answer, 10)
         return
 
     try:
@@ -81,7 +80,7 @@ async def mute_user(message: types.Message, bot: Bot, db: AsyncSession, admin_re
         await reply.reply(text_mute)
         await message.delete()
     except Exception as err:
-        await message.answer("Произошла ошибка. Попробуйте позже.")
+        await other.answer_privately(message, "Произошла ошибка. Попробуйте позже.", 10)
         logger.error(
             "mute_failed",
             error=str(err),
@@ -115,7 +114,7 @@ async def unmute_user(message: types.Message, bot: Bot, db: AsyncSession) -> Non
         mention = other.get_user_mention(target)
         await message.answer(f"Пользователь {mention} размучен!")
     except Exception as err:
-        await message.answer("Произошла ошибка. Попробуйте позже.")
+        await other.answer_privately(message, "Произошла ошибка. Попробуйте позже.", 10)
         logger.error(
             "unmute_failed",
             error=str(err),

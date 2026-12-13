@@ -31,15 +31,13 @@ async def report_user(message: types.Message, bot: Bot) -> None:
     """
     reported = replied_message(message)
     if reported is None:
-        answer = await message.answer("Ответьте этой командой на сообщение, чтобы на него пожаловаться.")
+        await other.answer_privately(message, "Ответьте этой командой на сообщение, чтобы на него пожаловаться.", 10)
         await message.delete()
-        other.sleep_and_delete(answer, 10)
         return
 
     if not reported.from_user:
-        answer = await message.answer("Это не сообщение пользователя.")
+        await other.answer_privately(message, "Это не сообщение пользователя.", 10)
         await message.delete()
-        other.sleep_and_delete(answer, 10)
         return
 
     if not message.from_user:
@@ -49,7 +47,7 @@ async def report_user(message: types.Message, bot: Bot) -> None:
         # Each report is a message to a super admin, and the command is deleted,
         # so a flood would be seen by nobody but them.
         await message.delete()
-        other.sleep_and_delete(await message.answer("Жалоба уже отправлена. Следующую можно через минуту."), 10)
+        await other.answer_privately(message, "Жалоба уже отправлена. Следующую можно через минуту.", 10)
         return
 
     await report_services.report_to_moderators(
@@ -58,6 +56,5 @@ async def report_user(message: types.Message, bot: Bot) -> None:
         reported.from_user,
         reported,
     )
-    answer = await message.answer("Спасибо! Жалоба отправлена, мы разберёмся.")
+    await other.answer_privately(message, "Спасибо! Жалоба отправлена, мы разберёмся.", 10)
     await message.delete()
-    other.sleep_and_delete(answer, 10)
