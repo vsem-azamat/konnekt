@@ -5,9 +5,9 @@ lead: "Электроника и информатика под одной кры
 cover: ../../../../assets/places/cvut/fel-technicka.jpg
 coverAlt: "Улица Technická в Дейвице весной: цветущая сакура, справа корпус с вывеской «Fakulta elektrotechnická» и часы с планом кампуса"
 coverFocus: 0.65
-coverCredit: { author: "Perituss", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:Technicka_2016_1.jpg" }
+coverCredit: { author: "Perituss", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:Technicka_2016_1.jpg", blurred: true }
 photos:
-  - { src: "../../../../assets/places/cvut/fel-budova.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:ElectroEng_Faculty,_Prague_Dejvice.jpg" }
+  - { src: "../../../../assets/places/cvut/fel-budova.jpg", author: "Czech Wikipedia user Packa", licence: "CC BY-SA 2.5", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/", source: "https://commons.wikimedia.org/wiki/File:ElectroEng_Faculty,_Prague_Dejvice.jpg", blurred: true }
   - { src: "../../../../assets/places/cvut/fel-karlak.jpg", author: "Petr Kadlec", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:CVUT_Karlovo_namesti.jpg" }
   - { src: "../../../../assets/places/cvut/fel-eforce.jpg", author: "Mojmir Churavy", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:FEL_CVUT_Technicka_2_Praha_6_Interier_D.jpg" }
 title: "FEL ЧВУТ (FEL ČVUT): факультет, лаборатории, учёба, поступление"

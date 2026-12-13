@@ -221,6 +221,11 @@ test('a credit: the site by name, the licence and the source linked, a cut said'
     line.map((part) => part.text).join(''),
     'Photo: Utar, CC BY-SA 3.0, cropped, Wikimedia Commons',
   );
+  const blurred = creditLine('ru', { ...PHOTO, cropped: true, blurred: true });
+  assert.equal(
+    blurred.map((part) => part.text).join(''),
+    'Фото: Utar, CC BY-SA 3.0, кадрировано, размыты номера машин и лица, Wikimedia Commons',
+  );
   const bare = creditLine('ru', { ...PHOTO, licenceUrl: undefined });
   assert.equal(bare[1]?.href, undefined);
 });
