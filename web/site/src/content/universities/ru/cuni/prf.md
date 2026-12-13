@@ -17,6 +17,7 @@ updated: 2026-12-13
 author: konnekt
 reviewedBy: [konnekt-uiux]
 sources:
+  - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
   - { url: "https://www.natur.cuni.cz/fakulta/o-fakulte", title: "O fakultě (PřF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.natur.cuni.cz/fakulta/o-fakulte/historie-fakulty", title: "Historie fakulty (PřF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.natur.cuni.cz/fakulta/o-fakulte/rozvoj-fakulty", title: "Rozvoj fakulty (PřF UK)", checked_at: 2026-12-13 }
@@ -87,6 +88,8 @@ PřF УК — естественнонаучный факультет Карло
 
 Заявка подаётся в университетской системе SIS до 28 февраля 2027 года, взнос 1 000 Kč за каждую заявку; для программы Science — 100 EUR.[^cz][^en] Экзамен на чешской программе: письменный тест или устное собеседование по профильным предметам, и всё на чешском. Очный экзамен проходит 7–11 июня 2027 года, запасной срок — 22–23 июня.[^cz][^termin] Освобождение от экзамена возможно по ряду критериев, например по результатам Scio, олимпиад или международных экзаменов вроде AP.[^cz] От абитуриентов ожидают знания английского, достаточного для изучения некоторых предметов на нём.[^cz]
 
+Сейчас, как пишет на странице о визах Факультет социальных наук УК, Чехия не выдаёт новые студенческие визы и разрешения гражданам России, включая двойных граждан, а для граждан Беларуси визовые услуги ограничены.[^visa]
+
 На Science экзамен одноэтапный: онлайн-собеседование по биологии, химии и физике на английском, 19–30 апреля 2027 года. К заявке прикладывают резюме, мотивационное письмо и оценки за два последних года школы.[^science][^en][^termin]
 
 Иностранный аттестат подтверждают одним из способов: нострификация (в краевом управлении, магистрате Праги или министерстве образования), европейский бакалавриат, IB или оценка самим факультетом за 1 050 Kč; при отрицательной оценке требуют нострификацию.[^uzn] Документ нужно предъявить до 30 сентября 2027 года, а при незавершённом признании — до 22 октября.[^cz]
@@ -121,3 +124,4 @@ PřF УК — естественнонаучный факультет Карло
 [^uzn]: Uznávání zahraničního středoškolského vzdělání, PřF UK — [natur.cuni.cz](https://www.natur.cuni.cz/uchazeci/bakalarske-studium/uznavani-zahranicniho-stredoskolskeho-vzdelani)
 [^ubyt]: Ubytování studentů na kolejích UK, PřF UK — [natur.cuni.cz](https://www.natur.cuni.cz/uchazeci/bakalarske-studium/ubytovani-studentu-na-kolejich-uk)
 [^kam]: Koleje a menzy UK — [kam.cuni.cz](https://www.kam.cuni.cz/)
+[^visa]: All about visa, FSV UK — [study.fsv.cuni.cz](https://study.fsv.cuni.cz/how-to-apply/all-about-visa)
