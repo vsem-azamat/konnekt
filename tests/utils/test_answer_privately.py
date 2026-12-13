@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from aiogram import types
-from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
+from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
 from aiogram.methods import SendMessage
 from app.presentation.telegram.utils import other
 
@@ -110,12 +110,46 @@ async def test_when_telegram_refuses_the_ephemeral_one_it_is_said_in_the_chat() 
     public.delete.assert_awaited_once()
 
 
-async def test_other_refusals_are_not_retried_in_public() -> None:
-    """Kicked or unable to write: a public answer would meet the same wall."""
+async def test_a_forbidden_ephemeral_one_is_said_in_the_chat() -> None:
+    """Not an administrator: Telegram refuses the unprompted ephemeral message, not the public one."""
     msg = _message()
-    msg.answer.side_effect = _refused(TelegramForbiddenError)
+    public = MagicMock(spec=types.Message)
+    public.delete = AsyncMock()
+    msg.answer.side_effect = [_refused(TelegramForbiddenError), public]
+
+    await other.answer_privately(msg, "text", 0)
+    await asyncio.sleep(0.01)
+
+    assert msg.answer.await_count == 2
+    public.delete.assert_awaited_once()
+
+
+async def test_a_bot_that_cannot_write_at_all_raises() -> None:
+    msg = _message()
+    msg.answer.side_effect = [_refused(TelegramForbiddenError), _refused(TelegramForbiddenError)]
 
     with pytest.raises(TelegramForbiddenError):
         await other.answer_privately(msg, "text", 0)
 
+
+async def test_flood_control_is_not_retried_in_public() -> None:
+    msg = _message()
+    msg.answer.side_effect = TelegramRetryAfter(
+        method=SendMessage(chat_id=CHAT, text="x"), message="wait", retry_after=5
+    )
+
+    with pytest.raises(TelegramRetryAfter):
+        await other.answer_privately(msg, "text", 0)
+
     msg.answer.assert_awaited_once()
+
+
+async def test_an_answer_that_came_back_without_an_ephemeral_id_is_deleted_as_public() -> None:
+    msg = _message()
+    msg.answer.return_value.ephemeral_message_id = None
+
+    await other.answer_privately(msg, "text", 0)
+    await asyncio.sleep(0.01)
+
+    msg.answer.return_value.delete.assert_awaited_once()
+    msg.bot.delete_ephemeral_message.assert_not_awaited()

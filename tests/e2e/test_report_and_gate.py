@@ -309,6 +309,8 @@ class TestReportCommand:
         assert chat_msg is not None
         assert "Жалоба отправлена" in chat_msg.params.get("text", "")
         assert "модер" not in chat_msg.params.get("text", "").lower()
+        # Shown to the reporter alone.
+        assert "ephemeral_message_parameters" in chat_msg.params
 
     async def test_both_prefixes_reach_the_same_handler(
         self, dispatcher: Dispatcher, bot: Bot, fake_tg: FakeTelegramServer
@@ -606,8 +608,9 @@ class TestSpamWarning:
 
         await dispatcher.feed_update(bot, update)
 
-        texts = [str(c.params.get("text", "")) for c in fake_tg.get_calls("sendMessage")]
-        assert any("Похоже на спам" in t for t in texts)
+        warning = next(c for c in fake_tg.get_calls("sendMessage") if "Похоже на спам" in str(c.params.get("text", "")))
+        # Addressed to the moderators in the room, so never ephemeral.
+        assert "ephemeral_message_parameters" not in warning.params
 
     async def test_a_regular_writing_the_same_text_is_not_flagged(
         self, dispatcher: Dispatcher, bot: Bot, fake_tg: FakeTelegramServer, db_session_maker

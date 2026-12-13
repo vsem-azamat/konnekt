@@ -7,7 +7,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from aiogram import types
-from aiogram.exceptions import TelegramBadRequest
+from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
 
 from app.core.config import settings
 from app.core.logging import get_logger
@@ -45,9 +45,10 @@ async def answer_privately(message: types.Message, text: str, seconds: int = 60,
     hint meant for one member (Azamat, 13693). Said in the chat instead, and
     deleted the same way, in a private chat (nobody else to hide it from), when
     there is no person to show it to — an anonymous admin or a channel writes
-    as a chat — or when Telegram will not send it.
-    A refusal other than a bad request is not retried: a bot that cannot write
-    here cannot write in public either.
+    as a chat — or when Telegram will not send it: an unprompted ephemeral
+    message needs the bot to be an administrator of the chat, and Telegram does
+    not say which error it gives when it is not. If the bot cannot write here
+    at all, the public answer raises what Telegram said.
     """
     user = message.from_user
     bot = message.bot
@@ -59,14 +60,17 @@ async def answer_privately(message: types.Message, text: str, seconds: int = 60,
                 ephemeral_message_parameters=types.EphemeralMessageParameters(receiver_user_id=user.id),
                 **kwargs,
             )
-        except TelegramBadRequest as err:
+        except (TelegramBadRequest, TelegramForbiddenError) as err:
             logger.info(
                 "ephemeral_answer_refused", chat_id=message.chat.id, error=str(err), error_type=type(err).__name__
             )
         else:
             # Counted against the refusals above: Azamat chose to try this in production (13693).
             logger.info("ephemeral_answer_sent", chat_id=message.chat.id)
-            if (ephemeral_id := sent.ephemeral_message_id) is not None:
+            if (ephemeral_id := sent.ephemeral_message_id) is None:
+                # Not ephemeral after all, whatever Telegram made of it: delete it as a public one.
+                sleep_and_delete(sent, seconds)
+            else:
                 chat_id, user_id = message.chat.id, user.id
                 _schedule(
                     seconds,
