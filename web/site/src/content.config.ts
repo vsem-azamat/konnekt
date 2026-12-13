@@ -132,14 +132,15 @@ const articles = defineCollection({
 });
 
 /**
- * Who writes and who checks: `authors/<id>.yaml`, a real person or the
- * editorial team itself, never an invented one. `name` is the default; `names`
+ * Who writes and who checks: `authors/<id>.yaml`, a real person, the
+ * editorial team itself, or one of the agents that check the directory's
+ * texts (named as an agent, never as a person), never an invented one. `name` is the default; `names`
  * gives it in a language that writes it otherwise.
  */
 const authors = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/authors' }),
   schema: z.object({
-    kind: z.enum(['person', 'organization']),
+    kind: z.enum(['person', 'organization', 'agent']),
     name: z.string().min(1),
     names: z.partialRecord(z.enum(LANGS), z.string().min(1)).default({}),
     // A line or two on who they are, in each language their page is in.
@@ -202,7 +203,9 @@ const universities = defineCollection({
         // Moved only by a change of substance, as an article's.
         updated: z.coerce.date(),
         author: reference('authors'),
-        reviewedBy: reference('authors').optional(),
+        // Who checked it: an agent first, and Azamat added once he has read it
+        // (agora 17401). Not shown on the page yet; a published text needs one.
+        reviewedBy: z.array(reference('authors')).min(1).optional(),
         sources,
         // A faculty's chats, by their public links: the catalogue's chats name
         // their university and not their faculty.

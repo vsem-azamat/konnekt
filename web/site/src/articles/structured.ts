@@ -14,6 +14,19 @@ export interface Party {
   url?: string;
 }
 
+/**
+ * The kind an article names its author or reviewer as. An agent that checks
+ * the directory's texts is never one: an article names a person or the
+ * editorial team.
+ */
+export function partyKind(
+  kind: 'person' | 'organization' | 'agent',
+  id: string,
+): Party['kind'] {
+  if (kind === 'agent') throw new Error(`${id} is an agent, and an article names people`);
+  return kind;
+}
+
 export interface Crumb {
   name: string;
   url: string;

@@ -15,6 +15,7 @@ description: "ФИТ ЧВУТ в Праге: информатика от жел�
 website: https://fit.cvut.cz
 updated: 2026-11-09
 author: konnekt
+reviewedBy: [konnekt-uiux]
 sources:
   - { url: "https://www.cvut.cz/historie", title: "Historie ČVUT (ČVUT)", checked_at: 2026-11-09 }
   - { url: "https://www.cvut.cz/fakulta-informacnich-technologii", title: "Fakulta informačních technologií (ČVUT)", checked_at: 2026-11-09 }
@@ -33,7 +34,6 @@ sources:
   - { url: "https://fit.cvut.cz/cs/zivot-na-fit/aktualne/pravidelne-akce", title: "Pravidelné akce (FIT ČVUT)", checked_at: 2026-11-09 }
   - { url: "https://www.cvut.cz/sprava-ucelovych-zarizeni", title: "Správa účelových zařízení (ČVUT)", checked_at: 2026-11-09 }
 chats: [https://t.me/cvut_fit]
-draft: true
 ---
 
 ФИТ ЧВУТ — факультет информационных технологий Чешского технического университета в Праге и самый молодой из его восьми факультетов: он открылся в 2009 году.[^hist] Здесь учат информатике целиком, от процессоров и сетей до искусственного интеллекта, безопасности и компьютерной графики, и почти ничему, кроме неё. Сам факультет называет это «чистой информатикой без лишней набивки».[^about]
