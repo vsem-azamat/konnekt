@@ -6,6 +6,8 @@ cover: ../../../../assets/places/vse/fmv-cover.jpg
 coverAlt: "Вход в Новое здание VŠE на Жижкове: красно-кирпичный корпус с рядами белых окон, над входом надпись «Vysoká škola ekonomická», перед ним площадка, справа ёлка"
 coverFocus: 0.5
 coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_3.jpg" }
+photos:
+  - { src: "../../../../assets/places/vse/fmv-rajska-atrium.jpg", author: "Baker4", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:VSE_Prague_-_Rajska_building.jpg", cropped: false }
 title: "FMV VŠE: международный бизнес, учёба, поступление"
 description: "FMV VŠE в Праге: международная торговля, дипломатия и туризм, 2–3 иностранных языка, программы на чешском и английском, общежития и поступление."
 website: https://fmv.vse.cz
@@ -71,6 +73,8 @@ FMV VŠE (Fakulta mezinárodních vztahů, FMV) — факультет межд�
 ## Кампус на Жижкове
 
 Факультет работает в жижковском кампусе VŠE: адрес nám. W. Churchilla 4, деканат и большинство кафедр на втором этаже нового здания, кафедры английского и немецкого языков и учебный отдел на третьем.[^kont] Здания кампуса открыты по будням с 6:00 до 22:00, в субботу с 7:00 до 16:00. Кроме Жижкова, у университета есть кампус в Южном Городе (Jižní Město) и Факультет менеджмента в Йиндржихув-Градеце.[^bld]
+
+![Атриум Rajská budova VŠE: просторный холл с тёмным каменным полом, светящимися плитами в полу, оранжевой стеклянной стеной и лестницей в глубине](../../../../assets/places/vse/fmv-rajska-atrium.jpg "Атриум Rajská budova в жижковском кампусе VŠE.")
 
 ## Люди и атмосфера
 

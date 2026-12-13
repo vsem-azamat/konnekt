@@ -6,6 +6,8 @@ cover: ../../../../assets/places/vse/nf-cover.jpg
 coverAlt: "Вид сверху на двор Нового здания VŠE: стеклянный павильон, зелёная площадка со столиками, красные кирпичные корпуса и панорама города"
 coverFocus: 0.5
 coverCredit: { author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_nov%C3%A1_budova_dv%C5%AFr.jpg", cropped: true }
+photos:
+  - { src: "../../../../assets/places/vse/nf-stara-budova.jpg", author: "VitVit", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:V%C5%A0E_star%C3%A1_budova_1.jpg" }
 title: "NF VŠE: экономика, программы, поступление"
 description: "NF VŠE в Праге: экономика широким профилем, бакалавриат на чешском и Economics на английском, стажировки за границей, лаборатория и поступление по SCIO."
 website: https://nf.vse.cz
@@ -56,6 +58,8 @@ NF VŠE (Národohospodářská fakulta, «Народнохозяйственны
 ## Корпус на Жижкове
 
 Деканат и учебный отдел факультета указаны на сайте в кабинетах с индексом NB, в кампусе VŠE на площади Черчилля в Праге 3.[^kont] Главный кампус на Жижкове школа называет сердцем университета: здесь учебные аудитории, библиотеки, зоны для учёбы и места для неформального общения.[^campus]
+
+![Старое здание VŠE на Жижкове: пятиэтажный фасад из жёлтого кирпича с тёмными пилонами, козырёк над входом с эмблемой VŠE, лестница и площадка перед ним](../../../../assets/places/vse/nf-stara-budova.jpg "Старое здание в жижковском кампусе VŠE.")
 
 ## Наука и лаборатория
 
