@@ -24,7 +24,15 @@ says whom). A request line names its route template, never the path (a
 path carries the ids of the people it is about); the bot's context leaves the
 chat id out of private chats, where it is the person's; Caddy's own lines, its
 error log included, carry no uri, headers or client address, only the backend
-(`handler`) and the id, and the backend's line has the route. Database errors
+(`handler`) and the id, and the backend's line has the route.
+
+The public site (konnekt.cz, `service="site"`) is the one exception, for
+counting its visits: each access line also carries the visitor's address as
+Cloudflare saw it (`client_ip`), `user_agent`, and the referrer's origin
+alone (`referer`); on the site's own pages, the path without its query
+(`path`); and on `/api/v1/open`, which button it was (`start`, `from`), cut
+to our own words, a helper's id dropped. The redirect to the app logs no
+path. `tests/unit/test_site_caddyfile.py` holds the list of these fields. Database errors
 do not quote their parameters. `tests/unit/test_no_silent_errors.py` holds the
 rule that a failure names its class.
 

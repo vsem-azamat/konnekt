@@ -62,32 +62,46 @@ def test_a_permanent_redirect_is_kept_a_while_not_for_good() -> None:
             assert 'header Cache-Control "public, max-age=3600"' in handle, (name, handle)
 
 
-def test_a_visit_is_counted_from_the_sites_own_log() -> None:
-    """Who came, from where, to which page: the visitor's own address, not Cloudflare's.
+# Every field the site's log adds, with the block that adds it. Anything else
+# fails until it is added here on purpose: a uri, a query, a header or an app
+# path in a line is exactly what the filter above keeps out.
+SITE_PAGES = ("handle /api/v1/open {", "handle @bare {", "handle @catalog {", "handle @guides {", "handle @site {")
+LOGGED = {
+    ("(access_log) {", "request_id", "{http.request.uuid}"),
+    # The visitor as Cloudflare saw them; only Cloudflare reaches the edge for this host.
+    ("(access_log) {", "client_ip", "{http.request.header.CF-Connecting-IP}"),
+    # Its origin only: a page's address can carry a query.
+    ("(access_log) {", "referer", "{referer_origin}"),
+    ("(access_log) {", "user_agent", "{http.request.header.User-Agent}"),
+    ("handle /api/v1/open {", "handler", "catalog"),
+    ("handle @catalog {", "handler", "render"),
+    # Which button sent somebody to the bot, as our own words (the maps below).
+    ("handle /api/v1/open {", "start", "{open_start}"),
+    ("handle /api/v1/open {", "from", "{open_from}"),
+    # The path, never the query; the site's own pages only, never the app's.
+    *((opening, "path", "{http.request.orig_uri.path}") for opening in SITE_PAGES),
+}
 
-    The site sits behind Cloudflare and the edge proxy, so the client's address
-    is the header Cloudflare sets. The fields are appended one by one, so the
-    request's headers, cookies included, stay out as in the web UI's log.
-    """
+
+def _owner(position: int) -> str:
+    """The innermost block of ours that holds `position`."""
+    owners = [o for o in (*SITE_PAGES, "(access_log) {", "\thandle {") if o in SITE]
+    inside = [o for o in owners if SITE.index(o) <= position < SITE.index(o) + len(_block(SITE, o))]
+    return max(inside, key=SITE.index) if inside else "elsewhere"
+
+
+def test_the_site_logs_these_fields_and_no_other() -> None:
+    found = {(_owner(m.start()), m.group(1), m.group(2)) for m in re.finditer(r"log_append (\S+) (.+)", SITE)}
+    assert found == LOGGED
+
+
+def test_the_referrer_and_the_buttons_are_cut_to_what_may_be_kept() -> None:
     access = _block(SITE, "(access_log) {")
-    assert "log_append client_ip {http.request.header.CF-Connecting-IP}" in access
-    assert "log_append referer {http.request.header.Referer}" in access
-    assert "log_append user_agent {http.request.header.User-Agent}" in access
-
-
-def test_a_path_is_logged_for_the_sites_own_pages_only() -> None:
-    """The path, never the query; and not on the way to the app, whose paths can name a person."""
-    for opening in (
-        "handle /api/v1/open {",
-        "handle @bare {",
-        "handle @catalog {",
-        "handle @guides {",
-        "handle @site {",
-    ):
-        assert "log_append path {http.request.orig_uri.path}" in _block(SITE, opening), opening
-    app = _block(SITE, "\thandle {")
-    assert "log_append path" not in app
-    # Which button sent somebody to the bot: our own words, which /open checks.
+    assert re.search(
+        r'map \{http\.request\.header\.Referer\} \{referer_origin\} \{\s*~\^\(https\?://\[\^/\?#\]\+\) "\$\{1\}"\s*default ""',
+        access,
+    )
     opens = _block(SITE, "handle /api/v1/open {")
-    assert "log_append start {query.start}" in opens
-    assert "log_append from {query.from}" in opens
+    # A helper's start carries their id: it is logged as the word alone.
+    assert '~^helper-[0-9]+$ "helper"' in opens
+    assert opens.count('default ""') == 2

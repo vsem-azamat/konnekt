@@ -33,7 +33,8 @@
 # Authorization header with initData. None of it belongs in a log. The line
 # keeps what happened to the request: its method, host, status, time, an id,
 # and which backend (`handler`) it went to; the backend's own line, found by the
-# id, has the route.
+# id, has the route. What the site adds to it, for counting visits, it appends
+# field by field in `access_log` below.
 (without_the_request) {
 	format filter {
 		wrap json
@@ -58,11 +59,17 @@
 	log_append request_id {http.request.uuid}
 	# Who came, for counting visits from our own log: appended one by one, so
 	# the headers above stay out. The client's address is the one Cloudflare
-	# saw: behind it and the edge proxy, the connection's is a proxy's. The
-	# page itself is appended per handle below, the site's own only, as it was
-	# asked for: `orig_uri`, because try_files rewrites `/articles/` to its file.
+	# saw: behind it and the edge proxy, the connection's is a proxy's, and
+	# only Cloudflare reaches the edge for this host (origin pulls). The
+	# referrer is its origin only: a page's address can carry a query, ours or
+	# another site's. The page is appended per handle below, the site's own
+	# only, from `orig_uri` (try_files rewrites `/articles/` to its file).
+	map {http.request.header.Referer} {referer_origin} {
+		~^(https?://[^/?#]+) "${1}"
+		default ""
+	}
 	log_append client_ip {http.request.header.CF-Connecting-IP}
-	log_append referer {http.request.header.Referer}
+	log_append referer {referer_origin}
 	log_append user_agent {http.request.header.User-Agent}
 	# Hashed files nobody reads a line about.
 	@quiet path /_astro/*
@@ -95,9 +102,19 @@
 	handle /api/v1/open {
 		log_append handler catalog
 		log_append path {http.request.orig_uri.path}
-		# Which button it was: our own words, which the catalog checks.
-		log_append start {query.start}
-		log_append from {query.from}
+		# Which button it was, in our own words only: the raw value is logged
+		# before the catalog checks it, and a helper's start carries their id.
+		map {query.start} {open_start} {
+			~^((?:site_)?uni-[a-z0-9][a-z0-9_-]{0,31})$ "${1}"
+			~^helper-[0-9]+$ "helper"
+			default ""
+		}
+		map {query.from} {open_from} {
+			~^(site_[a-z0-9][a-z0-9_-]{0,58})$ "${1}"
+			default ""
+		}
+		log_append start {open_start}
+		log_append from {open_from}
 		reverse_proxy catalog-api:8000 {
 			header_up X-Request-Id {http.request.uuid}
 			header_up -Cookie
@@ -169,8 +186,9 @@
 	}
 
 	# The app's paths (/chats, /join, /console…) and the API it calls are the
-	# app's host's now. No path in the log here: an app's path can name a person. Compose refuses to start the site without APP_URL; run
-	# by hand without it, the fallback is a name nobody resolves. Kept an hour,
+	# app's host's now, and no path of theirs is logged: one can name a person.
+	# Compose refuses to start the site without APP_URL; run by hand without
+	# it, the fallback is a name nobody resolves. Kept an hour,
 	# not for good as a bare 301 is: one this host once sent for its root
 	# (konnekt.cz/ → the app) sent browsers round in a loop when the app began
 	# sending them back here.
