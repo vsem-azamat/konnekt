@@ -74,7 +74,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Статьи Konnekt',
     photo: 'Фото',
     cropped: 'кадрировано',
-    blurred: 'размыты номера машин и лица',
+    blurred: 'размыты номера машин',
   },
   uk: {
     articles: 'Статті',
@@ -113,7 +113,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Статті Konnekt',
     photo: 'Фото',
     cropped: 'кадровано',
-    blurred: 'розмито номери авто й обличчя',
+    blurred: 'розмито номери авто',
   },
   cs: {
     articles: 'Články',
@@ -152,7 +152,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Články Konnekt',
     photo: 'Foto',
     cropped: 'oříznuto',
-    blurred: 'rozmazané SPZ a obličeje',
+    blurred: 'rozmazané SPZ',
   },
   en: {
     articles: 'Articles',
@@ -192,7 +192,7 @@ export const TEXTS: Record<Lang, Texts> = {
     cardTitle: 'Konnekt articles',
     photo: 'Photo',
     cropped: 'cropped',
-    blurred: 'licence plates and faces blurred',
+    blurred: 'licence plates blurred',
   },
 };
 

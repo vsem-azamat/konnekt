@@ -16,7 +16,7 @@ export interface Credit {
   source: string;
   /** Whether part of the photo was cut away, which CC BY asks a credit to say. */
   cropped: boolean;
-  /** Whether licence plates or faces were blurred out, a change it says too. */
+  /** Whether licence plates were blurred out, a change it says too. */
   blurred?: boolean | undefined;
 }
 
@@ -35,7 +35,7 @@ export function creditSite(source: string): string {
 }
 
 /**
- * «Фото: Utar, CC BY-SA 3.0, кадрировано, размыты номера машин и лица,
+ * «Фото: Utar, CC BY-SA 3.0, кадрировано, размыты номера машин,
  * Wikimedia Commons», the licence and the site linked.
  */
 export function creditLine(lang: Lang, credit: Credit): CreditPart[] {

@@ -32,8 +32,7 @@ const credit = z.object({
   // to say. A 3:2 photo only shrinks to the 3:2 cover; the image
   // skill sets false then.
   cropped: z.boolean().default(true),
-  // Whether licence plates or faces were blurred out, a change the credit
-  // says too.
+  // Whether licence plates were blurred out, a change the credit says too.
   blurred: z.boolean().default(false),
 });
 
