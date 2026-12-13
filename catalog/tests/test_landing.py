@@ -121,6 +121,17 @@ async def test_open_keeps_the_sites_university_start_as_its_own(app_with) -> Non
     )
 
 
+@pytest.mark.parametrize("source", ["site_uni-nowhere", "site_uni-cvut"])
+async def test_open_never_lets_from_name_a_screen(app_with, source: str) -> None:
+    """`from` is never checked against the catalog, so it may not open a university."""
+    app = await app_with(StubBot("student_cz_bot"))
+
+    async with await _client(app) as http:
+        response = await http.get("/api/v1/open", params={"app": "1", "from": source})
+
+    assert response.headers["location"] == "https://t.me/student_cz_bot?startapp"
+
+
 @pytest.mark.parametrize(
     "start",
     [

@@ -128,8 +128,8 @@ export function heatGrid(heat: UsageHour[]): HeatCell[][] {
 /**
  * What a start parameter is, for the label: a site button (`site_hero`), an
  * article on the site (`site_article_<slug>`), a university's chat link
- * (`uni-cvut`, which the bot's links send too), a university's page on the
- * site (`site_uni-cvut`), or one of the bot's own links as it is.
+ * (`uni-cvut`, which the bot's links send too), a university's or one of its
+ * faculties' page on the site (`site_uni-cvut`), or one of the bot's own links as it is.
  */
 export type SourceKind =
   | { kind: 'none' }

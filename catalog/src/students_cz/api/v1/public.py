@@ -45,8 +45,10 @@ _HELPER_ID = re.compile(r"[1-9][0-9]{0,17}")
 # Which of the site's buttons was pressed (`site_header`, `site_article_<slug>`):
 # passed on as the start parameter, which the Mini App opens nothing for and
 # the audience keeps as where somebody came from (app/audience/record.py).
-# Only the site's own shape, and no longer than Telegram's 64 characters.
-_SITE_SOURCE = re.compile(r"site_[a-z0-9][a-z0-9_-]{0,58}")
+# Only the site's own shape, and no longer than Telegram's 64 characters. Not
+# `site_uni-`, which the app opens a screen for: that comes only as `start`,
+# where the catalog checks the university.
+_SITE_SOURCE = re.compile(r"site_(?!uni-)[a-z0-9][a-z0-9_-]{0,58}")
 
 
 def _universities():
