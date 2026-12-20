@@ -112,15 +112,20 @@ async def member(bot: Bot, row: JoinCaptcha) -> User | None:
 
 
 async def invite(bot: Bot, db: AsyncSession, row: JoinCaptcha, now: datetime.datetime) -> bool:
-    """The newcomer's own invitation in the chat, seen by nobody else; False when Telegram refused it."""
+    """The newcomer's own invitation in the chat, seen by nobody else; False when Telegram refused it.
+
+    `row.invited_at` is already set: claimed before the newcomer was muted,
+    so that no card named them while this was on its way.
+    """
     try:
         await with_retry(lambda: _send_invite(bot, row, _minutes_left([row], now)))
     except TelegramAPIError as err:
+        # Unclaimed, so the card names them at once.
+        row.invited_at = None
+        await db.commit()
         CAPTCHA_EVENTS.labels(event="invite_refused").inc()
         logger.info("captcha_invite_refused", chat_id=row.chat_id, error=str(err), error_type=type(err).__name__)
         return False
-    row.invited_at = now
-    await db.commit()
     CAPTCHA_EVENTS.labels(event="invite").inc()
     logger.info("captcha_invite_sent", chat_id=row.chat_id, captcha_id=row.id)
     return True

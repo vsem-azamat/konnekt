@@ -343,6 +343,50 @@ async def test_a_card_for_somebody_else_leaves_out_who_is_still_within_their_gra
     assert tereza.card_message_id is None
 
 
+@pytest.mark.parametrize("invites_refused", [False])
+async def test_a_card_put_up_for_another_newcomer_leaves_out_who_opened_the_bot(session: AsyncSession, bot) -> None:
+    """The card a refused invitation puts up at once: not the sweep's path, which filters in SQL first."""
+    await _seed(session)
+    await _let_in(session, bot, 4242)
+    await _ask(session, bot, 4242)
+    later = utc_now() + GRACE + BATCH
+    tereza = await _let_in(session, bot, 4343)
+    tereza.invited_at = None  # as if Telegram had refused hers
+    await session.commit()
+
+    await in_chat.announce(bot, session, CHAT_ID, later)
+
+    [card] = _sent(bot, CHAT_ID)
+    assert "Tereza" in card["text"]
+    assert "Marek" not in card["text"]
+
+
+@pytest.mark.parametrize("invites_refused", [False])
+async def test_no_card_names_a_newcomer_while_their_invitation_is_on_its_way(
+    session: AsyncSession, bot, session_maker
+) -> None:
+    """The sweep, in its own session, may run while Telegram is still being asked."""
+    await _seed(session)
+
+    async def sweep_meanwhile(**_):
+        async with session_maker() as other:
+            await in_chat.announce_due(bot, other, utc_now())
+
+    bot.approve_chat_join_request.side_effect = sweep_meanwhile
+
+    await _let_in(session, bot)
+
+    assert len(_invites(bot)) == 1
+    assert _sent(bot, CHAT_ID) == []
+
+
+def test_the_grace_must_end_before_the_time_to_answer() -> None:
+    from app.core.config import CaptchaSettings
+
+    with pytest.raises(ValueError, match="INVITE_GRACE"):
+        CaptchaSettings(in_chat_answer_minutes=2, in_chat_remind_after_minutes=1, invite_grace_seconds=120)
+
+
 async def test_a_refused_invitation_puts_up_the_card_at_once(session: AsyncSession, bot) -> None:
     await _seed(session)
 

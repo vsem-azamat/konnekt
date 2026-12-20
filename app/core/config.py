@@ -456,6 +456,8 @@ class CaptchaSettings(Settings):
             raise ValueError("CAPTCHA_REMIND_AFTER_MINUTES must be shorter than CAPTCHA_ANSWER_MINUTES")
         if self.in_chat_remind_after_minutes >= self.in_chat_answer_minutes:
             raise ValueError("CAPTCHA_IN_CHAT_REMIND_AFTER_MINUTES must be shorter than CAPTCHA_IN_CHAT_ANSWER_MINUTES")
+        if self.invite_grace_seconds >= self.in_chat_answer_minutes * 60:
+            raise ValueError("CAPTCHA_INVITE_GRACE_SECONDS must be shorter than CAPTCHA_IN_CHAT_ANSWER_MINUTES")
         return self
 
     model_config = SettingsConfigDict(

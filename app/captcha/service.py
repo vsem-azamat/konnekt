@@ -175,6 +175,10 @@ async def _let_in_muted(bot: Bot, db: AsyncSession, row: JoinCaptcha, chat: Chat
     Muted first: approved first, they could write in the moment between.
     """
     title = _title(chat)
+    # Claimed before anything is asked of Telegram: until the invitation is
+    # sent or refused, no card may name them (in_chat.invite unclaims on refusal).
+    row.invited_at = now
+    await db.commit()
     try:
         await in_chat.mute(bot, row)
     except TelegramAPIError as err:
