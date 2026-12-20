@@ -1033,7 +1033,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.1" },
     { name = "pyjwt", extras = ["crypto"], specifier = ">=2.10.1" },
     { name = "python-dotenv" },
-    { name = "sentry-sdk", specifier = ">=2.40" },
+    { name = "sentry-sdk", specifier = ">=3.1" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0" },
     { name = "structlog", specifier = ">=23.2" },
     { name = "telegramify-markdown", specifier = ">=1.1,<2" },
@@ -1051,7 +1051,7 @@ dev = [
     { name = "ruff", specifier = ">=0.12.4" },
     { name = "telethon", specifier = ">=1.42.0" },
     { name = "testcontainers", extras = ["postgres"], specifier = ">=4.14.1" },
-    { name = "ty", specifier = ">=0.0.23" },
+    { name = "ty", specifier = ">=1.5" },
     { name = "watchfiles", specifier = ">=0.21" },
 ]
 

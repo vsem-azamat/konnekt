@@ -23,6 +23,12 @@ _TOKEN = "123456789:AAH" + "x" * 32
 # source lines around each frame, and a literal there would show in them.
 _GREETING = "Привет, мой номер +420 777 123 456"
 _PERSON = "Ivan Petrov"
+_QUERY = "Ivan+Petrov"
+_BODY = "body of Ivan"
+_AUTH = "query_id=AA"
+_AGENT = "Ivan's phone UA"
+_IP = "203.0.113.77"
+_COOKIE = "c00kie"
 
 
 class Captured(Transport):
@@ -30,10 +36,13 @@ class Captured(Transport):
         super().__init__()
         self.events: list[dict] = []
         self.kinds: list[str] = []
+        self.spans: list[str] = []
 
     def capture_envelope(self, envelope) -> None:
         for item in envelope.items:
             self.kinds.append(item.type)
+            if item.type == "span":
+                self.spans.append(item.get_bytes().decode())
             if item.type == "event":
                 self.events.append(item.payload.json)
 
@@ -317,3 +326,54 @@ def test_log_lines_do_not_leave_as_sentry_logs(sentry: Captured) -> None:
     sentry_sdk.flush()
 
     assert "log" not in sentry.kinds
+
+
+@pytest.fixture
+def traced(monkeypatch) -> None:
+    monkeypatch.setattr(settings.sentry, "traces_sample_rate", 1.0)
+
+
+def test_a_traced_request_leaves_nothing_about_who_sent_it(traced: None, sentry: Captured) -> None:
+    """With tracing on, every span gets the request's attributes: none may name the visitor."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    app = FastAPI()
+
+    @app.post("/u/{uid}")
+    async def handle(uid: int) -> dict:
+        return {"ok": True}
+
+    client = TestClient(app, client=(_IP, 1234))
+    client.post(
+        "/u/555777999?q=" + _QUERY,
+        json={"text": _BODY},
+        headers={"Authorization": "tma " + _AUTH, "User-Agent": _AGENT, "X-Real-IP": _IP},
+        cookies={"sid": _COOKIE},
+    )
+    sentry_sdk.flush()
+
+    sentry.spans or pytest.fail("no span left: the test proves nothing")
+    sent = "".join(sentry.spans)
+    for value in (_QUERY, _BODY, _AUTH, _AGENT, _IP, _COOKIE, "555777999"):
+        assert value not in sent
+
+
+def test_the_sdk_collects_nothing_about_the_person_by_itself(sentry: Captured) -> None:
+    """A category data_collection leaves out, or misspells, is collected."""
+    collected = sentry_sdk.get_client().options["data_collection"]
+
+    assert collected["user_info"] is False
+    assert collected["http_bodies"] == []
+    assert collected["stack_frame_variables"] is False
+    assert collected["database_query_data"] is False
+    assert collected["queues"] is False
+    for key_value in (
+        collected["cookies"],
+        collected["http_headers"]["request"],
+        collected["url_query_params"],
+    ):
+        assert key_value["mode"] == "off"
+    for pair in (collected["gen_ai"], collected["mcp"]):
+        assert pair == {"inputs": False, "outputs": False}
+    assert collected["graphql"] == {"document": False, "variables": False}

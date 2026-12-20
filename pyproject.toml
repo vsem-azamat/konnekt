@@ -30,7 +30,7 @@ dependencies = [
     "uvicorn[standard]>=0.44.0",
     "pyjwt[crypto]>=2.10.1",
     "prometheus-client>=0.25,<1",
-    "sentry-sdk>=2.40",
+    "sentry-sdk>=3.1",
 ]
 
 [build-system]
@@ -164,7 +164,7 @@ dev = [
     "pytest-mock>=3.12",
     "aiosqlite>=0.20",
     "ruff>=0.12.4",
-    "ty>=0.0.23",
+    "ty>=1.5",
     "watchfiles>=0.21",
     "psutil",
     "testcontainers[postgres]>=4.14.1",

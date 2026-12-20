@@ -30,10 +30,10 @@ from app.core.config import settings
 from app.core.logging import EXCEPTION_ATTR
 
 if TYPE_CHECKING:
-    from sentry_sdk.types import Breadcrumb, Event, Hint
+    from sentry_sdk.types import Breadcrumb, DataCollectionUserOptions, Event, Hint
 
 # Keys whose value is dropped wherever they appear in an event, in any case:
-# the list sentry-sdk 2 kept as its scrubber's default, and ours.
+# the lists sentry-sdk 2 kept as its scrubber's default, and ours.
 _DENYLIST = frozenset({
     "password", "passwd", "secret", "api_key", "apikey", "auth", "credentials",
     "mysql_pwd", "privatekey", "private_key", "token", "session", "csrftoken",
@@ -41,13 +41,14 @@ _DENYLIST = frozenset({
     "authorization", "proxy-authorization", "x_api_key", "aiohttp_session",
     "connect.sid", "csrf_token", "csrf", "_csrf", "_csrf_token", "phpsessid",
     "_session", "symfony", "user_session", "_xsrf", "xsrf-token",
+    "x_real_ip", "ip_address", "remote_addr",
     "init_data", "initdata", "tgwebappdata", "hash", "phone", "phone_number", "dsn",
 })  # fmt: skip
 
 # What the SDK may collect by itself: nothing about the person. Headers,
 # cookies, bodies and query strings name them; an exception's locals hold the
 # message being moderated, the initData being checked.
-_DATA_COLLECTION: Any = {
+_DATA_COLLECTION: DataCollectionUserOptions = {
     "user_info": False,
     "cookies": {"mode": "off"},
     "http_headers": {"request": {"mode": "off"}},
@@ -142,7 +143,23 @@ def _before_send(event: Event, _hint: Hint) -> Event | None:
     return _scrub(event)
 
 
+# What the SDK copies onto every span from the request, whatever data_collection
+# says: the visitor's agent and address, and the query and headers they sent.
+_SPAN_DROPPED = frozenset({
+    "user_agent.original", "client.address", "user.ip_address",
+    "url.query", "url.fragment", "http.query", "http.fragment",
+})  # fmt: skip
+_SPAN_DROPPED_PREFIXES = ("http.request.header.", "http.response.header.")
+
+
 def _before_send_span(span: Any, _hint: Any) -> Any:
+    attributes = span.get("attributes")
+    if isinstance(attributes, dict):
+        span["attributes"] = {
+            key: value
+            for key, value in attributes.items()
+            if key not in _SPAN_DROPPED and not key.startswith(_SPAN_DROPPED_PREFIXES)
+        }
     return _scrub(span)
 
 
