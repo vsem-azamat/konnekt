@@ -26,10 +26,10 @@
     en: Work
 - id: bydleni
   names:
-    ru: Жильё
-    uk: Житло
-    cs: Bydlení
-    en: Housing
+    ru: Общежития и жильё
+    uk: Гуртожитки й житло
+    cs: Koleje a bydlení
+    en: Dorms and housing
 - id: urady
   names:
     ru: Ведомства и документы
@@ -38,7 +38,7 @@
     en: Offices and documents
 - id: studium
   names:
-    ru: Учёба
-    uk: Навчання
-    cs: Studium
-    en: Studying
+    ru: Учебный процесс
+    uk: Навчальний процес
+    cs: Průběh studia
+    en: Course of study
