@@ -59,7 +59,7 @@ def _where(file: str, handler: ast.ExceptHandler) -> str:
 
 
 def _keeps_the_traceback(call: ast.Call) -> bool:
-    return call.func.attr == "exception" or any(k.arg == "exc_info" for k in call.keywords)  # ty: ignore[unresolved-attribute]
+    return call.func.attr == "exception" or any(k.arg == "exc_info" for k in call.keywords)  # ty: ignore[missing-attribute]
 
 
 def test_a_broad_except_reports_its_traceback_or_raises() -> None:
@@ -78,7 +78,7 @@ def test_a_broad_except_reports_its_traceback_or_raises() -> None:
         # blocked the bot) is a warning that names its class; anything worse
         # keeps the stack.
         refusal = bool(calls) and all(
-            c.func.attr in {"debug", "info", "warning"} and any(k.arg == "error_type" for k in c.keywords)  # ty: ignore[unresolved-attribute]
+            c.func.attr in {"debug", "info", "warning"} and any(k.arg == "error_type" for k in c.keywords)  # ty: ignore[missing-attribute]
             for c in calls
         )
         if not (refusal or any(_keeps_the_traceback(c) for c in calls)):
@@ -97,7 +97,7 @@ def test_a_logged_error_names_its_class() -> None:
             names = {k.arg for k in call.keywords}
             error = next((k.value for k in call.keywords if k.arg == "error"), None)
             says_str = isinstance(error, ast.Call) and getattr(error.func, "id", "") == "str"
-            if says_str and not names & {"error_type", "exc_info"} and call.func.attr != "exception":  # ty: ignore[unresolved-attribute]
+            if says_str and not names & {"error_type", "exc_info"} and call.func.attr != "exception":  # ty: ignore[missing-attribute]
                 bare.append(f"app/{path.relative_to(APP).as_posix()}:{call.lineno}")
     assert bare == [], "error= without error_type or exc_info"
 

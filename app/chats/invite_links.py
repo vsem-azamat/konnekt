@@ -235,7 +235,7 @@ async def sync_chat(session: AsyncSession, bot: Bot, chat: Chat) -> str:
             .values(values)
         )
         await session.commit()
-        if stored.rowcount == 0:  # ty: ignore[unresolved-attribute]
+        if stored.rowcount == 0:  # ty: ignore[missing-attribute]
             if new is not None and is_invite_link(new):
                 await _retire_by_id(bot, chat_id, new)
             logger.info("invite_link_dropped_chat_changed", chat_id=chat_id)

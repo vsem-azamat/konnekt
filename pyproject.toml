@@ -30,7 +30,7 @@ dependencies = [
     "uvicorn[standard]>=0.44.0",
     "pyjwt[crypto]>=2.10.1",
     "prometheus-client>=0.25,<1",
-    "sentry-sdk>=2.40",
+    "sentry-sdk>=3.1",
 ]
 
 [build-system]
@@ -115,7 +115,7 @@ error-on-warning = false
 
 [tool.ty.rules]
 # Third-party stubs often missing or incomplete
-unresolved-import = "warn"
+import-not-found = "warn"
 
 [tool.ty.analysis]
 # Telethon, burr, feedparser, pydantic-ai lack complete stubs
@@ -129,14 +129,14 @@ replace-imports-with-any = [
 include = ["app/presentation/**"]
 
 [tool.ty.overrides.rules]
-unresolved-attribute = "warn"        # callback.message.edit_text on union type
+missing-attribute = "warn"        # callback.message.edit_text on union type
 
 # Core — DI container generic patterns, Pydantic config
 [[tool.ty.overrides]]
 include = ["app/core/**"]
 
 [tool.ty.overrides.rules]
-invalid-return-type = "warn"         # generic container return patterns
+invalid-explicit-return = "warn"         # generic container return patterns
 invalid-argument-type = "warn"       # Pydantic Field patterns
 
 # Tests — relaxed checking for mocks, fixtures, test data
@@ -146,10 +146,10 @@ include = ["tests/**"]
 [tool.ty.overrides.rules]
 invalid-argument-type = "warn"       # mock/fixture type mismatches
 invalid-assignment = "warn"          # AsyncMock replacing concrete async methods
-unresolved-attribute = "warn"        # mock object dynamic attributes
-invalid-return-type = "warn"         # test helpers
+missing-attribute = "warn"        # mock object dynamic attributes
+invalid-explicit-return = "warn"         # test helpers
 no-matching-overload = "warn"        # mock constructor patterns
-call-non-callable = "warn"           # mocked object callable patterns
+not-callable = "warn"           # mocked object callable patterns
 
 [dependency-groups]
 dev = [
@@ -164,7 +164,7 @@ dev = [
     "pytest-mock>=3.12",
     "aiosqlite>=0.20",
     "ruff>=0.12.4",
-    "ty>=0.0.23",
+    "ty>=1.5",
     "watchfiles>=0.21",
     "psutil",
     "testcontainers[postgres]>=4.14.1",

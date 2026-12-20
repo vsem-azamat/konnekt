@@ -19,15 +19,30 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
 _TOKEN = "123456789:AAH" + "x" * 32
+# Personal text, kept away from the calls below: an event carries a few
+# source lines around each frame, and a literal there would show in them.
+_GREETING = "Привет, мой номер +420 777 123 456"
+_PERSON = "Ivan Petrov"
+_QUERY = "Ivan+Petrov"
+_BODY = "body of Ivan"
+_AUTH = "query_id=AA"
+_AGENT = "Ivan's phone UA"
+_IP = "203.0.113.77"
+_COOKIE = "c00kie"
 
 
 class Captured(Transport):
     def __init__(self) -> None:
         super().__init__()
         self.events: list[dict] = []
+        self.kinds: list[str] = []
+        self.spans: list[str] = []
 
     def capture_envelope(self, envelope) -> None:
         for item in envelope.items:
+            self.kinds.append(item.type)
+            if item.type == "span":
+                self.spans.append(item.get_bytes().decode())
             if item.type == "event":
                 self.events.append(item.payload.json)
 
@@ -63,7 +78,7 @@ def test_off_without_a_dsn(monkeypatch) -> None:
 
 def test_an_error_is_sent_by_its_event_name_not_its_line(sentry: Captured) -> None:
     with structlog.contextvars.bound_contextvars(update_id=7, chat_id=-100):
-        structlog.get_logger("captcha").error("intro_failed", text="Привет, мой номер +420 777 123 456")
+        structlog.get_logger("captcha").error("intro_failed", text=_GREETING)
 
     assert len(sentry.events) == 1
     event = sentry.events[0]
@@ -197,13 +212,41 @@ async def test_a_deliberate_503_is_not_an_issue(sentry: Captured) -> None:
     assert sentry.events == []
 
 
-def test_a_transaction_is_scrubbed_like_an_error(sentry: Captured) -> None:
-    """Traced requests skip before_send; a span names every URL called, the bot's token in it."""
-    event: Any = {"spans": [{"description": f"POST https://api.telegram.org/bot{_TOKEN}/sendMessage"}]}
+def test_a_span_is_scrubbed_like_an_error(sentry: Captured) -> None:
+    """Spans skip before_send; a span names every URL called, the bot's token in it."""
+    span: Any = {
+        "name": f"POST https://api.telegram.org/bot{_TOKEN}/sendMessage",
+        "attributes": {"url.full": f"https://api.telegram.org/bot{_TOKEN}/sendMessage?chat_id=555777999"},
+    }
 
-    hook = sentry_sdk.get_client().options["before_send_transaction"]
+    hook = sentry_sdk.get_client().options["before_send_span"]
 
-    assert _TOKEN not in repr(hook(event, {}))
+    assert _TOKEN not in repr(hook(span, {}))
+
+
+def test_values_under_a_secret_key_are_dropped_at_any_depth() -> None:
+    event: Any = {
+        "extra": {"phone": "777123456", "nested": {"init_data": "user=Ivan", "Authorization": "x1"}},
+        "contexts": {"bot": {"token": "t0ken", "password": "hunter2"}},
+    }
+
+    scrubbed = repr(error_tracking._before_send(event, {}))
+
+    for value in ("777123456", "user=Ivan", "x1", "t0ken", "hunter2"):
+        assert value not in scrubbed
+
+
+def test_an_exceptions_local_variables_stay_on_the_host(sentry: Captured) -> None:
+    def moderate(text: str) -> None:
+        raise ValueError("refused")
+
+    try:
+        moderate(_PERSON)
+    except ValueError:
+        logging.getLogger("app").exception("moderation_failed")
+
+    assert sentry.events
+    assert _PERSON not in _text(sentry.events)
 
 
 @pytest.mark.parametrize(
@@ -274,3 +317,63 @@ def test_an_address_after_a_digit_still_loses_its_query() -> None:
     event: Any = {"extra": {"line": "1https://konnekt.cz/x?q=Ivan"}}
 
     assert "Ivan" not in repr(error_tracking._before_send(event, {}))
+
+
+def test_log_lines_do_not_leave_as_sentry_logs(sentry: Captured) -> None:
+    """sentry-sdk 3 sends as logs what `level` admits, the line and its arguments."""
+    logging.getLogger("app").info("profile_saved %s", _PERSON)
+    logging.getLogger("app").warning("profile_slow %s", _PERSON)
+    sentry_sdk.flush()
+
+    assert "log" not in sentry.kinds
+
+
+@pytest.fixture
+def traced(monkeypatch) -> None:
+    monkeypatch.setattr(settings.sentry, "traces_sample_rate", 1.0)
+
+
+def test_a_traced_request_leaves_nothing_about_who_sent_it(traced: None, sentry: Captured) -> None:
+    """With tracing on, every span gets the request's attributes: none may name the visitor."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    app = FastAPI()
+
+    @app.post("/u/{uid}")
+    async def handle(uid: int) -> dict:
+        return {"ok": True}
+
+    client = TestClient(app, client=(_IP, 1234))
+    client.post(
+        "/u/555777999?q=" + _QUERY,
+        json={"text": _BODY},
+        headers={"Authorization": "tma " + _AUTH, "User-Agent": _AGENT, "X-Real-IP": _IP},
+        cookies={"sid": _COOKIE},
+    )
+    sentry_sdk.flush()
+
+    sentry.spans or pytest.fail("no span left: the test proves nothing")
+    sent = "".join(sentry.spans)
+    for value in (_QUERY, _BODY, _AUTH, _AGENT, _IP, _COOKIE, "555777999"):
+        assert value not in sent
+
+
+def test_the_sdk_collects_nothing_about_the_person_by_itself(sentry: Captured) -> None:
+    """A category data_collection leaves out, or misspells, is collected."""
+    collected = sentry_sdk.get_client().options["data_collection"]
+
+    assert collected["user_info"] is False
+    assert collected["http_bodies"] == []
+    assert collected["stack_frame_variables"] is False
+    assert collected["database_query_data"] is False
+    assert collected["queues"] is False
+    for key_value in (
+        collected["cookies"],
+        collected["http_headers"]["request"],
+        collected["url_query_params"],
+    ):
+        assert key_value["mode"] == "off"
+    for pair in (collected["gen_ai"], collected["mcp"]):
+        assert pair == {"inputs": False, "outputs": False}
+    assert collected["graphql"] == {"document": False, "variables": False}

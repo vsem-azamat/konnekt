@@ -24,26 +24,43 @@ import structlog
 from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.logging import LoggingIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
-from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
 
 from app.core.alerts import WATCHED_LOGGERS, event_of
 from app.core.config import settings
 from app.core.logging import EXCEPTION_ATTR
 
 if TYPE_CHECKING:
-    from sentry_sdk.types import Breadcrumb, Event, Hint
+    from sentry_sdk.types import Breadcrumb, DataCollectionUserOptions, Event, Hint
 
-# Keys whose value is dropped wherever they appear in an event.
-_DENYLIST = [
-    *DEFAULT_DENYLIST,
-    "init_data",
-    "initdata",
-    "tgwebappdata",
-    "hash",
-    "phone",
-    "phone_number",
-    "dsn",
-]
+# Keys whose value is dropped wherever they appear in an event, in any case:
+# the lists sentry-sdk 2 kept as its scrubber's default, and ours.
+_DENYLIST = frozenset({
+    "password", "passwd", "secret", "api_key", "apikey", "auth", "credentials",
+    "mysql_pwd", "privatekey", "private_key", "token", "session", "csrftoken",
+    "sessionid", "x_csrftoken", "x_forwarded_for", "set_cookie", "cookie",
+    "authorization", "proxy-authorization", "x_api_key", "aiohttp_session",
+    "connect.sid", "csrf_token", "csrf", "_csrf", "_csrf_token", "phpsessid",
+    "_session", "symfony", "user_session", "_xsrf", "xsrf-token",
+    "x_real_ip", "ip_address", "remote_addr",
+    "init_data", "initdata", "tgwebappdata", "hash", "phone", "phone_number", "dsn",
+})  # fmt: skip
+
+# What the SDK may collect by itself: nothing about the person. Headers,
+# cookies, bodies and query strings name them; an exception's locals hold the
+# message being moderated, the initData being checked.
+_DATA_COLLECTION: DataCollectionUserOptions = {
+    "user_info": False,
+    "cookies": {"mode": "off"},
+    "http_headers": {"request": {"mode": "off"}},
+    "http_bodies": [],
+    "url_query_params": {"mode": "off"},
+    "stack_frame_variables": False,
+    "database_query_data": False,
+    "queues": False,
+    "graphql": {"document": False, "variables": False},
+    "gen_ai": {"inputs": False, "outputs": False},
+    "mcp": {"inputs": False, "outputs": False},
+}
 
 _FILTERED = "[Filtered]"
 
@@ -90,7 +107,9 @@ def _signed_init_data(token: re.Match[str]) -> str:
 
 
 def _scrub(value: Any, key: str | None = None) -> Any:
-    """The same structure, with every string pattern-filtered."""
+    """The same structure, a denied key's value dropped and every string pattern-filtered."""
+    if isinstance(key, str) and key.lower() in _DENYLIST:
+        return _FILTERED
     if isinstance(value, str):
         if key in _OWN_KEYS:
             return value
@@ -122,6 +141,26 @@ def _before_send(event: Event, _hint: Hint) -> Event | None:
         request = _named_by_route(request, event)
         event["request"] = {key: request[key] for key in _REQUEST_KEYS if key in request}
     return _scrub(event)
+
+
+# What the SDK copies onto every span from the request, whatever data_collection
+# says: the visitor's agent and address, and the query and headers they sent.
+_SPAN_DROPPED = frozenset({
+    "user_agent.original", "client.address", "user.ip_address",
+    "url.query", "url.fragment", "http.query", "http.fragment",
+})  # fmt: skip
+_SPAN_DROPPED_PREFIXES = ("http.request.header.", "http.response.header.")
+
+
+def _before_send_span(span: Any, _hint: Any) -> Any:
+    attributes = span.get("attributes")
+    if isinstance(attributes, dict):
+        span["attributes"] = {
+            key: value
+            for key, value in attributes.items()
+            if key not in _SPAN_DROPPED and not key.startswith(_SPAN_DROPPED_PREFIXES)
+        }
+    return _scrub(span)
 
 
 def _before_breadcrumb(crumb: Breadcrumb, _hint: Hint) -> Breadcrumb | None:
@@ -163,7 +202,7 @@ class SentryLogHandler(logging.Handler):
                 exc_info = getattr(record, EXCEPTION_ATTR, None) or record.exc_info
                 if exc_info and exc_info[1] is not None:
                     scope.set_extra("log_event", name)
-                    scope.level = level
+                    scope.set_level(level)
                     sentry_sdk.capture_exception(exc_info)
                 else:
                     sentry_sdk.capture_message(name, level=level)
@@ -182,17 +221,16 @@ def setup_error_tracking(process: str) -> bool:
         release=settings.sentry.release or None,
         sample_rate=settings.sentry.sample_rate,
         traces_sample_rate=settings.sentry.traces_sample_rate,
-        # No send_default_pii: unset is off, and setting it at all is deprecated.
-        # Locals hold the message being moderated, the initData being checked.
-        include_local_variables=False,
+        data_collection=_DATA_COLLECTION,
         max_request_body_size="never",
-        event_scrubber=EventScrubber(denylist=_DENYLIST, recursive=True),
+        # A logged error goes as its name: no stack of the thread that logged it.
+        attach_stacktrace=False,
         before_send=_before_send,
-        before_send_transaction=_before_send,
+        before_send_span=_before_send_span,
         before_breadcrumb=_before_breadcrumb,
         integrations=[
             # The SDK's own log capture would send the rendered line; ours sends the name.
-            LoggingIntegration(level=None, event_level=None),
+            LoggingIntegration(level=None, event_level=None, breadcrumb_level=None),
             # A 503 is an answer, the catalog being down or a retry asked for;
             # what nobody caught is still reported.
             StarletteIntegration(failed_request_status_codes=set()),
