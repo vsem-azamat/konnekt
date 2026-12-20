@@ -24,3 +24,21 @@
     uk: Робота
     cs: Práce
     en: Work
+- id: bydleni
+  names:
+    ru: Общежития и жильё
+    uk: Гуртожитки й житло
+    cs: Koleje a bydlení
+    en: Dorms and housing
+- id: urady
+  names:
+    ru: Ведомства и документы
+    uk: Установи та документи
+    cs: Úřady a dokumenty
+    en: Offices and documents
+- id: studium
+  names:
+    ru: Учебный процесс
+    uk: Навчальний процес
+    cs: Průběh studia
+    en: Course of study
