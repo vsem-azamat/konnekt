@@ -15,12 +15,7 @@
  */
 
 export type ClientEventKind =
-  | 'error'
-  | 'unhandled_rejection'
-  | 'render'
-  | 'api'
-  | 'empty'
-  | 'layout';
+  'error' | 'unhandled_rejection' | 'render' | 'api' | 'empty' | 'layout';
 
 export interface ClientEvent {
   kind: ClientEventKind;
