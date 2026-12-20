@@ -14,15 +14,20 @@ from students_cz.core import error_tracking
 from students_cz.core.config import Settings
 
 _TOKEN = "123456789:AAH" + "x" * 32
+# Personal text, kept away from the calls below: an event carries a few
+# source lines around each frame, and a literal there would show in them.
+_PERSON = "Ivan Petrov"
 
 
 class Captured(Transport):
     def __init__(self) -> None:
         super().__init__()
         self.events: list[dict] = []
+        self.kinds: list[str] = []
 
     def capture_envelope(self, envelope: Any) -> None:
         for item in envelope.items:
+            self.kinds.append(item.type)
             if item.type == "event":
                 self.events.append(item.payload.json)
 
@@ -152,3 +157,56 @@ def test_a_long_value_is_scrubbed_in_good_time() -> None:
     error_tracking._before_send(event, {})
 
     assert time.perf_counter() - started < 1
+
+
+def test_log_lines_do_not_leave_as_sentry_logs(sentry: Captured) -> None:
+    """sentry-sdk 3 sends as logs what `level` admits, the line and its arguments."""
+    logging.getLogger("students_cz.x").info("profile_saved %s", _PERSON)
+    logging.getLogger("students_cz.x").warning("profile_slow %s", _PERSON)
+    sentry_sdk.flush()
+
+    assert "log" not in sentry.kinds
+
+
+def test_a_span_is_scrubbed_like_an_error(sentry: Captured) -> None:
+    """Spans skip before_send; a span names every URL called, the bot's token in it."""
+    span: Any = {
+        "name": f"POST https://api.telegram.org/bot{_TOKEN}/sendMessage",
+        "attributes": {
+            "url.full": f"https://api.telegram.org/bot{_TOKEN}/x?id=555777999"
+        },
+    }
+
+    hook = sentry_sdk.get_client().options["before_send_span"]
+
+    assert _TOKEN not in repr(hook(span, {}))
+
+
+def test_values_under_a_secret_key_are_dropped_at_any_depth() -> None:
+    event: Any = {
+        "extra": {
+            "phone": "777123456",
+            "nested": {"init_data": "user=Ivan", "Authorization": "x1"},
+        },
+        "contexts": {
+            "db": {"token": "t0ken", "password": "hunter2", "fields": {"bio": "b10"}}
+        },
+    }
+
+    scrubbed = repr(error_tracking._before_send(event, {}))
+
+    for value in ("777123456", "user=Ivan", "x1", "t0ken", "hunter2", "b10"):
+        assert value not in scrubbed
+
+
+def test_an_exceptions_local_variables_stay_on_the_host(sentry: Captured) -> None:
+    def save(bio: str) -> None:
+        raise ValueError("refused")
+
+    try:
+        save(_PERSON)
+    except ValueError:
+        logging.getLogger("students_cz.x").exception("profile_save_failed")
+
+    assert sentry.events
+    assert _PERSON not in repr(sentry.events)
