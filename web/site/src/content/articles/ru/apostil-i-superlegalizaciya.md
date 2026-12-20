@@ -6,6 +6,7 @@ rubric: admission
 tags: [nostrifikace, urady]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: apostil-i-superlegalizaciya
 sources:
   - { url: "https://mzv.gov.cz/jnp/cz/cestujeme/overovani_listin/postup_pri_overovani_cizozemskych_listin.html", title: "Postup při ověřování cizozemských listin (Ministerstvo zahraničních věcí ČR)", checked_at: 2026-12-20 }
@@ -16,7 +17,6 @@ sources:
   - { url: "https://www.hcch.net/en/instruments/conventions/authorities1/?cid=41", title: "Authorities: Apostille Convention (HCCH)", checked_at: 2026-12-20 }
   - { url: "https://praha.eu/uznavani-rovnocennosti-a-nostrifikace-vysvedceni-vydanych-zahranicnimi-skolami", title: "Uznávání rovnocennosti a nostrifikace vysvědčení vydaných zahraničními školami (Magistrát hl. m. Prahy)", checked_at: 2026-12-20 }
   - { url: "https://www.zakonyprolidi.cz/cs/1998-111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 90 (Zákony pro lidi, znění od 1. 1. 2026)", checked_at: 2026-12-20 }
-draft: true
 ---
 Чешский орган может попросить, чтобы подпись и печать на вашем аттестате или дипломе кто-то подтвердил. Способ подтверждения зависит от страны, где документ выдан.
 

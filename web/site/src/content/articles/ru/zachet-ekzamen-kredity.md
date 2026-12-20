@@ -6,6 +6,7 @@ rubric: study
 tags: [studium, vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: zachet-ekzamen-kredity
 sources:
   - { url: "https://www.cvut.cz/sites/default/files/content/74c76d2e-7f4d-4cb1-ac28-b0765c7f88f2/cs/20260113-studijni-a-zkusebni-rad-pro-studenty-cvut-xii-uplne-zneni-ucinnost-od-1-12-2025.pdf", title: "Studijní a zkušební řád pro studenty ČVUT, XII. úplné znění (účinnost od 1. 12. 2025)", checked_at: 2026-12-20 }
@@ -13,7 +14,6 @@ sources:
   - { url: "https://www.muni.cz/o-univerzite/uredni-deska/studijni-a-zkusebni-rad-mu", title: "Studijní a zkušební řád Masarykovy univerzity (znění účinné od 1. 3. 2026)", checked_at: 2026-12-20 }
   - { url: "https://www.vut.cz/uredni-deska/vnitrni-predpisy-a-dokumenty/-d312132/o2-studijni-a-zkusebni-rad-vut-na-web-p322547", title: "Studijní a zkušební řád VUT (schválen Akademickým senátem VUT 14. 10. 2025)", checked_at: 2026-12-20 }
   - { url: "https://www.vse.cz/predpisy/studijni-a-zkusebni-rad-vysoke-skoly-ekonomicke-v-praze-6/", title: "Studijní a zkušební řád Vysoké školy ekonomické v Praze, verze 6", checked_at: 2026-12-20 }
-draft: true
 ---
 
 Предмет в чешском вузе закрывают зачётом, экзаменом или другой проверкой, и за закрытый предмет получают кредиты (ECTS, единая европейская система).[^uk] Правила записаны в студийном и экзаменационном порядке вуза (studijní a zkušební řád); дальше они названы «правилами вуза». Примеры взяты из пяти вузов: ČVUT (Чешский технический университет в Праге), UK (Карлов университет), MUNI (Масарикова университет), VUT (Технический университет в Брно) и VŠE (Высшая школа экономики в Праге). Статья описывает 2026/27 учебный год.

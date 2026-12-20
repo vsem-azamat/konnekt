@@ -6,13 +6,13 @@ rubric: admission
 tags: [nostrifikace, vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: nostrifikace-vs-ocenka-vuzom
 sources:
   - { url: "https://www.zakonyprolidi.cz/cs/2004-561", title: "Zákon č. 561/2004 Sb., školský zákon, § 108 a § 108a (Zákony pro lidi, znění od 1. 11. 2026)", checked_at: 2026-12-20 }
   - { url: "https://www.zakonyprolidi.cz/cs/1998-111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 48, § 89 až 90a (Zákony pro lidi, znění od 1. 1. 2026)", checked_at: 2026-12-20 }
   - { url: "https://portal.gov.cz/informace/INF-97", title: "Uznávání základního, středního nebo vyššího odborného vzdělání dosaženého v zahraničních školách (Portál veřejné správy)", checked_at: 2026-12-20 }
   - { url: "https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101", title: "Nostrifikace zahraničního vysvědčení (Portál veřejné správy)", checked_at: 2026-12-20 }
-draft: true
 ---
 В чатах «нострификацией» называют две разные процедуры. Закон их разделяет, и от выбора зависит, где вам потом принимают документ.
 

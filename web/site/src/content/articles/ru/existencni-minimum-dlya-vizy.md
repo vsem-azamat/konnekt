@@ -6,6 +6,7 @@ rubric: visa
 tags: [viza]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: existencni-minimum
 sources:
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/1999/326/2026-06-12", title: "Zákon č. 326/1999 Sb., o pobytu cizinců (§ 13, § 42d)", checked_at: 2026-12-20 }
@@ -14,7 +15,6 @@ sources:
   - { url: "https://mpsv.gov.cz/zivotni-a-existencni-minimum", title: "MPSV: Životní a existenční minimum (aktualizováno 1. 10. 2026)", checked_at: 2026-12-20 }
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/2006/110/2026-10-01", title: "Zákon č. 110/2006 Sb., o životním a existenčním minimu (§ 5, znění od 1. 10. 2026)", checked_at: 2026-12-20 }
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/2025/361/2026-04-29", title: "Nařízení vlády č. 361/2025 Sb. (účinné od 1. 10. 2025, zrušeno 1. 10. 2026)", checked_at: 2026-12-20 }
-draft: true
 ---
 
 Для визы или разрешения на учёбу нужно показать, что у вас хватит денег на жизнь. Сумма считается от existenčního minima, минимума на жизнь, который задаёт закон. Это не životní minimum (прожиточный минимум), у него другие суммы.

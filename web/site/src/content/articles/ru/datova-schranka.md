@@ -6,12 +6,12 @@ rubric: admission
 tags: [urady]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: datova-schranka
 sources:
   - { url: "https://www.zakonyprolidi.cz/cs/2008-300", title: "Zákon č. 300/2008 Sb., o elektronických úkonech a autorizované konverzi dokumentů (Zákony pro lidi, znění od 1. 1. 2026)", checked_at: 2026-12-20 }
   - { url: "https://portal.gov.cz/sluzby-vs/S5692", title: "Zřízení datové schránky (Portál veřejné správy)", checked_at: 2026-12-20 }
   - { url: "https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101", title: "Nostrifikace zahraničního vysvědčení (Portál veřejné správy)", checked_at: 2026-12-20 }
-draft: true
 ---
 Datová schránka это государственный электронный почтовый ящик. Через него чешские органы присылают решения, а вы можете подавать им заявления.
 

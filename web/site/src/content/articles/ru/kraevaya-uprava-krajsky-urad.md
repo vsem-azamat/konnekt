@@ -6,6 +6,7 @@ rubric: admission
 tags: [nostrifikace, urady]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: kraevaya-uprava-krajsky-urad
 sources:
   - { url: "https://www.zakonyprolidi.cz/cs/2004-561", title: "Zákon č. 561/2004 Sb., školský zákon, § 108 (Zákony pro lidi, znění od 1. 11. 2026)", checked_at: 2026-12-20 }
@@ -13,7 +14,6 @@ sources:
   - { url: "https://www.zakonyprolidi.cz/cs/2000-129", title: "Zákon č. 129/2000 Sb., o krajích, § 1 a § 67 (Zákony pro lidi, znění od 1. 11. 2026)", checked_at: 2026-12-20 }
   - { url: "https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101", title: "Nostrifikace zahraničního vysvědčení (Portál veřejné správy)", checked_at: 2026-12-20 }
   - { url: "https://praha.eu/uznavani-rovnocennosti-a-nostrifikace-vysvedceni-vydanych-zahranicnimi-skolami", title: "Uznávání rovnocennosti a nostrifikace vysvědčení vydaných zahraničními školami (Magistrát hl. m. Prahy)", checked_at: 2026-12-20 }
-draft: true
 ---
 В статьях о нострификации аттестата написано «подайте заявление в краевую управу». Здесь объяснено, что это за орган и как найти свой.
 

@@ -6,6 +6,7 @@ rubric: work
 tags: [rabota]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: dpp-dpc
 sources:
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/2006/262/2026-11-01", title: "Zákon č. 262/2006 Sb., zákoník práce (§ 74–77, § 79), znění od 1. 11. 2026", checked_at: 2026-12-20 }
@@ -15,7 +16,6 @@ sources:
   - { url: "https://mpsv.gov.cz/nemocenske-pojisteni", title: "MPSV: Nemocenské pojištění v roce 2026", checked_at: 2026-12-20 }
   - { url: "https://www.vzp.cz/platci/informace/zamestnavatel/dohody-o-provedeni-prace", title: "VZP: Dohody o provedení práce", checked_at: 2026-12-20 }
   - { url: "https://www.vzp.cz/o-nas/tiskove-centrum/otazky-tydne/zmeny-u-odvodu-na-zdravotnim-pojisteni-pro-dpp-a-dpc-2026", title: "VZP: Změny u odvodů na zdravotním pojištění pro DPP a DPČ 2026", checked_at: 2026-12-20 }
-draft: true
 ---
 
 ДПП и ДПЧ это письменные договоры о работе без трудового договора. Студентам их часто предлагают на подработку. Лимиты часов у них разные, а взносы зависят от месячного дохода.

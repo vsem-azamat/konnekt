@@ -6,6 +6,7 @@ rubric: visa
 tags: [viza]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: oamp-mv
 sources:
   - { url: "https://ipc.gov.cz/kontakty/", title: "ipc.gov.cz: kontakty", checked_at: 2026-12-20 }
@@ -14,7 +15,6 @@ sources:
   - { url: "https://ipc.gov.cz/spravni-rizeni/biometrie/", title: "ipc.gov.cz: biometrie", checked_at: 2026-12-20 }
   - { url: "https://ipc.gov.cz/typy-viz-a-pobytu/obcane-tretich-zemi/dlouhodobe-pobyty/povoleni-k-dlouhodobemu-pobytu-za-ucelem-studia/", title: "ipc.gov.cz: povolení k dlouhodobému pobytu za účelem studia", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/studium_dlouhodobe.html", title: "MZV: Studium (povolení k dlouhodobému pobytu za účelem studia)", checked_at: 2026-12-20 }
-draft: true
 ---
 
 Миграционный отдел МВД (Odbor azylové a migrační politiky, OAMP) принимает иностранцев на своих отделениях (pracoviště) Министерства внутренних дел (MV, Ministerstvo vnitra).[^1] Заявления на долгосрочное пребывание рассматривает и решает МВД.[^7] Студент ходит в отделение за регистрацией, картой, продлением и сменой данных.

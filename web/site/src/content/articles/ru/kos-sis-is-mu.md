@@ -6,6 +6,7 @@ rubric: study
 tags: [studium, vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: kos-sis-is-mu
 sources:
   - { url: "https://fel.cvut.cz/cs/uchazeci/zivot-na-fel/pruvodce-prvakem", title: "Průvodce prvákem (FEL ČVUT)", checked_at: 2026-12-20 }
@@ -19,7 +20,6 @@ sources:
   - { url: "https://www.fss.muni.cz/student/prvaci", title: "Průvodce začátkem studia (FSS MU)", checked_at: 2026-12-20 }
   - { url: "https://www.vut.cz/uredni-deska/vnitrni-predpisy-a-dokumenty/-d312132/o2-studijni-a-zkusebni-rad-vut-na-web-p322547", title: "Studijní a zkušební řád VUT (schválen Akademickým senátem VUT 14. 10. 2025)", checked_at: 2026-12-20 }
   - { url: "https://www.vse.cz/predpisy/studijni-a-zkusebni-rad-vysoke-skoly-ekonomicke-v-praze-6/", title: "Studijní a zkušební řád Vysoké školy ekonomické v Praze, verze 6", checked_at: 2026-12-20 }
-draft: true
 ---
 
 KOS это система Чешского технического университета в Праге (ČVUT), SIS система Карлова университета (UK), IS MU система Масарикова университета (MUNI). В такой системе студент записывает предметы, записывается на экзамены и смотрит оценки. Полные названия: KOS (KOmponenta Studium),[^fel] SIS (studijní informační systém),[^it] IS MU (informační systém MU).[^muni] У Технического университета в Брно (VUT) это VUTIS,[^vut] у Высшей школы экономики в Праге (VŠE) InSIS.[^vse] Статья описывает 2026/27 учебный год.

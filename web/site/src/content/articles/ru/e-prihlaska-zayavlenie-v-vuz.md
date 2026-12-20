@@ -6,6 +6,7 @@ rubric: admission
 tags: [vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: e-prihlaska-zayavlenie-v-vuz
 sources:
   - { url: "https://fit.cvut.cz/cs/uchazeci/prijimaci-rizeni-2/bakalarsky-studijni-program", title: "Přijímací řízení 2027, bakalářský studijní program (FIT ČVUT)", checked_at: 2026-12-20 }
@@ -18,7 +19,6 @@ sources:
   - { url: "https://fis.vse.cz/bakalarske-studium/prijimaci-rizeni/", title: "Přijímací řízení, bakalářské studium (FIS VŠE)", checked_at: 2026-12-20 }
   - { url: "https://www.zakonyprolidi.cz/cs/1998-111", title: "Zákon č. 111/1998 Sb., o vysokých školách, § 58 (Zákony pro lidi, text platný od 1. 1. do 31. 12. 2026)", checked_at: 2026-12-20 }
   - { url: "https://portal.gov.cz/sluzby-vs/prijeti-ke-studiu-na-vysoke-skole-S8413", title: "Přijetí ke studiu na vysoké škole (Portál veřejné správy)", checked_at: 2026-12-20 }
-draft: true
 ---
 
 Электронная заявка (e-přihláška) это анкета на сайте вуза: в ней вы выбираете программу, прикладываете документы и узнаёте, как заплатить сбор за приём (poplatek za úkony spojené s přijímacím řízením). У многих факультетов, например FIT ČVUT и MUNI, в неё же приходят дата экзамена и решение о приёме.[^fit][^muni] Статья описывает приём на 2027/28 учебный год.

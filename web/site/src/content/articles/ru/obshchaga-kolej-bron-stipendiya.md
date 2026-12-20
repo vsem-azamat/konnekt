@@ -6,6 +6,7 @@ rubric: housing
 tags: [bydleni, vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: kolej-ubytovani
 universities: [cvut, cuni]
 sources:
@@ -24,7 +25,6 @@ sources:
   - { url: "https://cuni.cz/uk-4315.html", title: "UK: Stipendium na podporu ubytování, informace pro AR 2026/27", checked_at: 2026-12-20 }
   - { url: "https://cuni.cz/UK-15904-version1-or___24_2026___priznavani_stipendii_na_podporu_ubytovani_na_uk_v_akademickem_roc.pdf", title: "UK: Opatření rektora č. 24/2026", checked_at: 2026-12-20 }
   - { url: "https://www.muni.cz/portal-pro-studujici/kazdodenni-studium/stipendia/stipendium-na-podporu-ubytovani", title: "MUNI: Kdy vzniká nárok na ubytovací stipendium?", checked_at: 2026-12-20 }
-draft: true
 ---
 
 Общага (kolej, мн. ч. koleje) это общежитие вуза. Место дают по заявке или брони в системе вуза: читатели называют это «резервачкой» (rezervace). Отдельно вуз может платить стипендию на жильё (ubytovací stipendium).

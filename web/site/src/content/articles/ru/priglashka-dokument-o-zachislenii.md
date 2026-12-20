@@ -6,6 +6,7 @@ rubric: visa
 tags: [viza, vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: priglashka
 sources:
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/studium_dlouhodobe.html", title: "MZV: Studium (povolení k dlouhodobému pobytu za účelem studia)", checked_at: 2026-12-20 }
@@ -15,7 +16,6 @@ sources:
   - { url: "https://ipc.gov.cz/kontakty/", title: "ipc.gov.cz: kontakty", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/aktuality/vizove_sluzby_pro_obcany_ruska_a.html", title: "MZV: Vízové služby pro občany Ruska a Běloruska (aktualizováno 10. 11. 2026)", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/rezim_student/index.html", title: "MZV: Režim student", checked_at: 2026-12-20 }
-draft: true
 ---
 
 «Приглашкой» в чатах часто зовут письмо вуза о том, что вас приняли. Для визы нужен документ, который по-чешски называется potvrzení o přijetí ke studiu: подтверждение школы о приёме к учёбе. Официального определения у слова «приглашка» нет.

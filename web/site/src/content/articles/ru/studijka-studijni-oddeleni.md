@@ -6,6 +6,7 @@ rubric: study
 tags: [studium, vuzy]
 published: 2026-12-20
 author: konnekt
+reviewedBy: azamat
 translationKey: studijka-studijni-oddeleni
 sources:
   - { url: "https://fit.cvut.cz/cs/studium/informacni-servis/studijni-oddeleni", title: "Studijní oddělení (FIT ČVUT)", checked_at: 2026-12-20 }
@@ -13,7 +14,6 @@ sources:
   - { url: "https://www.fss.muni.cz/student/prvaci", title: "Průvodce začátkem studia (FSS MU)", checked_at: 2026-12-20 }
   - { url: "https://fhs.cuni.cz/FHS-1747.html", title: "Potvrzení o studiu (FHS UK)", checked_at: 2026-12-20 }
   - { url: "https://www.mff.cuni.cz/cs/uchazeci/prijimaci-rizeni/prijimaci-rizeni-ke-studiu-bakalarskych-programu/2027-2028", title: "Přijímací řízení ke studiu bakalářských programů 2027/2028 (MFF UK)", checked_at: 2026-12-20 }
-draft: true
 ---
 
 Студийка это учебный отдел факультета (studijní oddělení): он ведёт документы, заявления и запись студентов в семестр. Устроены отделы по-разному. Здесь три факультета, у которых нашлись официальные страницы со списком дел и порядком обращения: Факультет информационных технологий Чешского технического университета, ČVUT (FIT), Факультет социальных исследований Масарикова университета, MUNI (FSS) и Факультет гуманитарных исследований Карлова университета, UK (FHS). У других факультетов порядок может отличаться, здесь он не проверялся.
