@@ -105,6 +105,16 @@ class FakeTelegramServer:
                     "can_join_groups": True,
                     "can_read_all_group_messages": True,
                     "supports_inline_queries": False,
+                    # Required by aiogram 3.34's BotFullInfo; live getMe sends them all (checked 2026-12-20).
+                    "supports_guest_queries": False,
+                    "needs_inline_query_location": False,
+                    "can_connect_to_business": False,
+                    "has_main_web_app": True,
+                    "has_topics_enabled": False,
+                    "allows_users_to_create_topics": False,
+                    "has_topic_sidebar": False,
+                    "can_manage_bots": False,
+                    "supports_join_request_queries": False,
                 },
             }
         )

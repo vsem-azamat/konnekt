@@ -170,11 +170,15 @@ async def admit(
 
 
 async def _let_in_muted(bot: Bot, db: AsyncSession, row: JoinCaptcha, chat: Chat, now: datetime.datetime) -> None:
-    """Mute the applicant, approve the request, name them in the chat.
+    """Mute the applicant, approve the request, invite them in the chat where only they see it.
 
     Muted first: approved first, they could write in the moment between.
     """
     title = _title(chat)
+    # Claimed before anything is asked of Telegram: until the invitation is
+    # sent or refused, no card may name them (in_chat.invite unclaims on refusal).
+    row.invited_at = now
+    await db.commit()
     try:
         await in_chat.mute(bot, row)
     except TelegramAPIError as err:
@@ -213,6 +217,7 @@ async def _let_in_muted(bot: Bot, db: AsyncSession, row: JoinCaptcha, chat: Chat
             return
     CAPTCHA_EVENTS.labels(event="muted").inc()
     logger.info("captcha_muted", chat_id=row.chat_id, user_id=row.user_id, captcha_id=row.id)
+    await in_chat.invite(bot, db, row, now)
     await in_chat.announce(bot, db, row.chat_id, now)
 
 

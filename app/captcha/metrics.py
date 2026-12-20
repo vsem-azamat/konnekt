@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from prometheus_client import Counter
 
-# sent, reminded, held, undelivered, retry, muted and card (asked in the chat), and every status a captcha settles in
+# sent, reminded, held, undelivered, retry, muted, invite, invite_refused and card (asked in the chat), and every status a captcha settles in
 # (passed, trusted, catalog, failed, expired, declined, gone). After a pass, Konnekt's video in the private chat:
 # intro_sent, intro_refused by Telegram, or intro_skipped where Telegram would refuse it. Never a chat or a person.
 CAPTCHA_EVENTS = Counter("captcha_events_total", "Join captcha outcomes", ["event"])
@@ -15,6 +15,8 @@ for _event in (
     "sent",
     "reminded",
     "muted",
+    "invite",
+    "invite_refused",
     "card",
     "retry",
     "held",
