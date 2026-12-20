@@ -109,4 +109,4 @@ async def purge_expired(session: AsyncSession) -> int:
     now = utc_now()
     result = await session.execute(delete(AdminSession).where(AdminSession.expires_at <= now))
     await session.commit()
-    return result.rowcount or 0  # ty: ignore[unresolved-attribute]
+    return result.rowcount or 0  # ty: ignore[missing-attribute]

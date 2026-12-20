@@ -83,7 +83,7 @@ async def pass_join_check(
         .values(passed_at=utc_now())
     )
     await session.commit()
-    if claimed.rowcount != 1:  # ty: ignore[unresolved-attribute]
+    if claimed.rowcount != 1:  # ty: ignore[missing-attribute]
         raise _REFUSED
 
     try:

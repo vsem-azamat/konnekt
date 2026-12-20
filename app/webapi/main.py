@@ -147,7 +147,7 @@ def create_app() -> FastAPI:
     # Outside the server-error middleware that FastAPI puts around everything,
     # which `add_middleware` cannot reach: a 500 then gets its id and one line.
     build = app.build_middleware_stack
-    app.build_middleware_stack = lambda: RequestLog(build())  # ty: ignore[invalid-assignment]
+    app.build_middleware_stack = lambda: RequestLog(build())
 
     app.include_router(auth.router, prefix="/api")
     app.include_router(auth_telegram.router, prefix="/api")

@@ -273,7 +273,7 @@ async def _spend_catalog_pass(db: AsyncSession, chat_id: int, user_id: int, now:
             CatalogPass.user_id == user_id, CatalogPass.chat_id == chat_id, CatalogPass.expires_at > now
         )
     )
-    return spent.rowcount == 1  # ty: ignore[unresolved-attribute]
+    return spent.rowcount == 1  # ty: ignore[missing-attribute]
 
 
 async def _let_in_on_trust(bot: Bot, db: AsyncSession, row: JoinCaptcha, chat: Chat) -> None:

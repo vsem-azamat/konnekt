@@ -15,7 +15,9 @@ class ChatTypeFilter(BaseFilter):
     def __init__(self, chat_type: str | list[str]):
         self.chat_type = chat_type
 
-    async def __call__(self, message: types.Message) -> bool:
+    # aiogram declares `__call__` an attribute for type checkers, to be overridden
+    # by a method as here; ty 1 counts that a mutable attribute replaced.
+    async def __call__(self, message: types.Message) -> bool:  # ty: ignore[incompatible-mutable-override]
         if isinstance(self.chat_type, str):
             return message.chat.type == self.chat_type
         return message.chat.type in self.chat_type
