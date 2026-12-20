@@ -13,7 +13,7 @@ description: "NF VŠE в Праге: экономика широким проф�
 website: https://nf.vse.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/bakalarske-programy/", title: "Bakalářské programy (NF VŠE)", checked_at: 2026-12-13 }
   - { url: "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/prijimaci-rizeni-podrobne-informace-pro-uchazece/", title: "Přijímací řízení, podrobné informace pro uchazeče (NF VŠE)", checked_at: 2026-12-13 }

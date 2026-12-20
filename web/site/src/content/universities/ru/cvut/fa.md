@@ -14,7 +14,7 @@ description: "Факультет архитектуры ЧВУТ в Праге: 
 website: https://www.fa.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.fa.cvut.cz/cs/fakulta/o-fakulte", title: "O fakultě (FA ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fa.cvut.cz/cs/uchazeci/proc-jit-na-fa/poznejte-fakultu", title: "Poznejte fakultu (FA ČVUT)", checked_at: 2026-12-13 }

@@ -14,7 +14,7 @@ description: "Философский факультет Карлова унив�
 website: https://www.ff.cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.ff.cuni.cz/fakulta/struktura-historie/historie-fakulty/", title: "Historie fakulty (FF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.ff.cuni.cz/kontakt/", title: "Kontakty a budovy fakulty (FF UK)", checked_at: 2026-12-13 }

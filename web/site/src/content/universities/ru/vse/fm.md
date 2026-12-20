@@ -14,7 +14,7 @@ description: "FM VŠE в Йиндржихув-Градеце: бакалаври
 website: https://fm.vse.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://vse.cz/english/?p=6802", title: "History of Prague University of Economics and Business (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://fm.vse.cz/english/international-relations/the-faculty-of-management/", title: "The Faculty of Management (FM VŠE)", checked_at: 2026-12-13 }

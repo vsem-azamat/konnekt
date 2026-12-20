@@ -13,7 +13,7 @@ description: "FMV VŠE в Праге: международная торговл�
 website: https://fmv.vse.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://fmv.vse.cz/charakteristika-fakulty/profil-fakulty/", title: "Profil fakulty (FMV VŠE)", checked_at: 2026-12-13 }
   - { url: "https://fmv.vse.cz/bakalarske-studium/nabizene-programy-bakalarskeho-studia/", title: "Programy bakalářského studia (FMV VŠE)", checked_at: 2026-12-13 }

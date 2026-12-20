@@ -15,7 +15,7 @@ description: "ФИТ ЧВУТ в Праге: информатика от жел�
 website: https://fit.cvut.cz
 updated: 2026-11-09
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/historie", title: "Historie ČVUT (ČVUT)", checked_at: 2026-11-09 }
   - { url: "https://www.cvut.cz/fakulta-informacnich-technologii", title: "Fakulta informačních technologií (ČVUT)", checked_at: 2026-11-09 }

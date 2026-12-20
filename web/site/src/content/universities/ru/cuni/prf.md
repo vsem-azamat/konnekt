@@ -15,7 +15,7 @@ description: "Естественнонаучный факультет Карло
 website: https://www.natur.cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://study.fsv.cuni.cz/how-to-apply/all-about-visa", title: "All about visa (FSV UK)", checked_at: 2026-12-13 }
   - { url: "https://www.natur.cuni.cz/fakulta/o-fakulte", title: "O fakultě (PřF UK)", checked_at: 2026-12-13 }

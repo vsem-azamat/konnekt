@@ -15,7 +15,7 @@ description: "VŠE — Экономический университет в Пр
 website: https://www.vse.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.vse.cz/informace-o-vse/profil-skoly/vysoka-skola-ekonomicka-v-praze/", title: "O VŠE: Vysoká škola ekonomická v Praze (VŠE)", checked_at: 2026-12-13 }
   - { url: "https://www.vse.cz/historie-vysoke-skoly-ekonomicke-v-praze/", title: "Historie Vysoké školy ekonomické v Praze (VŠE)", checked_at: 2026-12-13 }

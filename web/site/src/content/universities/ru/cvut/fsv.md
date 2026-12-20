@@ -16,7 +16,7 @@ description: "FSv ЧВУТ в Праге: строительство, архит
 website: https://www.fsv.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://portal.fsv.cvut.cz/legislat/fsv_pd_2026_08_v01.pdf", title: "Podmínky pro přijetí ke studiu 2027/2028, FSv_PD_2026_08 (FSv ČVUT, PDF)", checked_at: 2026-12-13 }
   - { url: "https://portal.fsv.cvut.cz/legislat/fsv_sd_2026_13_v01.pdf", title: "Vyhlášení přijímacího řízení 2027/2028, FSv_SD_2026_13 (FSv ČVUT, PDF)", checked_at: 2026-12-13 }

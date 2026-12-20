@@ -15,7 +15,7 @@ description: "Юридический факультет Карлова унив�
 website: https://www.prf.cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.prf.cuni.cz/fakulta", title: "Fakulta (PF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.prf.cuni.cz/fakulta/historie-v-datech", title: "Historie v datech (PF UK)", checked_at: 2026-12-13 }

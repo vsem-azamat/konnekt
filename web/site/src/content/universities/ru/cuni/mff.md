@@ -15,7 +15,7 @@ description: "МФФ УК в Праге: математика, физика и �
 website: https://www.mff.cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.mff.cuni.cz/cs/fakulta/historie/historie-matematiky-a-fyziky-na-univerzite-karlove", title: "Historie matematiky a fyziky na Univerzitě Karlově (MFF UK)", checked_at: 2026-12-13 }
   - { url: "https://www.mff.cuni.cz/en/admissions", title: "Admissions (MFF UK)", checked_at: 2026-12-13 }

@@ -14,7 +14,7 @@ description: "FFÚ VŠE в Праге: финансы, бухгалтерски�
 website: https://ffu.vse.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://ffu.vse.cz/informace-o-fakulte/charakteristika-fakulty/", title: "Charakteristika fakulty (FFÚ VŠE)", checked_at: 2026-12-13 }
   - { url: "https://ffu.vse.cz/", title: "Fakulta financí a účetnictví (FFÚ VŠE)", checked_at: 2026-12-13 }
