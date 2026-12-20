@@ -13,7 +13,7 @@ description: "ФБМИ ЧВУТ в Кладно: техника и медици�
 website: https://www.fbmi.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/fakulta-biomedicinskeho-inzenyrstvi", title: "Fakulta biomedicínského inženýrství (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/historie", title: "Historie ČVUT (ČVUT)", checked_at: 2026-12-13 }

@@ -15,7 +15,7 @@ description: "Карлов университет в Праге: с 1348 год�
 website: https://cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://cuni.cz/UKEN-106.html", title: "History (Charles University)", checked_at: 2026-12-13 }
   - { url: "https://cuni.cz/UKEN-109.html", title: "Facts and Figures (Charles University)", checked_at: 2026-12-13 }

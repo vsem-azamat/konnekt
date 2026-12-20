@@ -15,7 +15,7 @@ description: "ФСВ УК в Праге: экономика, политолог�
 website: https://fsv.cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://fsv.cuni.cz/fakulta/historie-fsv-uk", title: "Historie FSV UK (FSV UK)", checked_at: 2026-12-13 }
   - { url: "https://fsv.cuni.cz/en/about/fsv-uk-glance", title: "FSV UK at a Glance (FSV UK)", checked_at: 2026-12-13 }

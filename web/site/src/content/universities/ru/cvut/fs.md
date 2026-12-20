@@ -14,7 +14,7 @@ description: "FS ЧВУТ в Праге: факультет с 1864 года, л
 website: https://www.fs.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/fakulta-strojni", title: "Fakulta strojní (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fs.cvut.cz/fakulta/o-fakulte/historie/", title: "Historie (FS ČVUT)", checked_at: 2026-12-13 }

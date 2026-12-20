@@ -14,7 +14,7 @@ description: "ЧВУТ в Праге: инженерная школа с 1707 г
 website: https://www.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/historie", title: "Historie ČVUT (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.cvut.cz/proc-studovat-na-cvut", title: "Proč studovat na ČVUT (ČVUT)", checked_at: 2026-12-13 }

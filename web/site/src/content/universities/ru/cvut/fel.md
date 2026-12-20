@@ -15,7 +15,7 @@ description: "Электротехнический факультет ЧВУТ �
 website: https://fel.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/fakulta-elektrotechnicka", title: "Fakulta elektrotechnická (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://fel.cvut.cz/cs/fakulta", title: "Fakulta elektrotechnická (FEL ČVUT)", checked_at: 2026-12-13 }

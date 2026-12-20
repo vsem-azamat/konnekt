@@ -15,7 +15,7 @@ description: "1. медицинский факультет Карлова уни
 website: https://www.lf1.cuni.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.lf1.cuni.cz/o-fakulte", title: "O fakultě (1. LF UK)", checked_at: 2026-12-13 }
   - { url: "https://en.lf1.cuni.cz/first-faculty-of-charles-university-is-the-oldest-in-central-europe", title: "First Faculty of Charles University is the oldest in Central Europe (1. LF UK)", checked_at: 2026-12-13 }

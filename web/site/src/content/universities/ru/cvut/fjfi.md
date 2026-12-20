@@ -14,7 +14,7 @@ description: "FJFI ЧВУТ в Праге: ядерные науки и физи
 website: https://www.fjfi.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/fakulta-jaderna-a-fyzikalne-inzenyrska", title: "Fakulta jaderná a fyzikálně inženýrská (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fjfi.cvut.cz/cz/fakulta/o-fakulte-0", title: "O fakultě (FJFI ČVUT)", checked_at: 2026-12-13 }

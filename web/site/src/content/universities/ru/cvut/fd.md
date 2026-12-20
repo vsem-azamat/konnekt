@@ -14,7 +14,7 @@ description: "Транспортный факультет ЧВУТ в Праге
 website: https://www.fd.cvut.cz
 updated: 2026-12-13
 author: konnekt
-reviewedBy: [konnekt-uiux]
+reviewedBy: [azamat]
 sources:
   - { url: "https://www.cvut.cz/fakulta-dopravni", title: "Fakulta dopravní (ČVUT)", checked_at: 2026-12-13 }
   - { url: "https://www.fd.cvut.cz/fakulta/historie-fakulty-dopravni", title: "Historie Fakulty dopravní (FD ČVUT)", checked_at: 2026-12-13 }

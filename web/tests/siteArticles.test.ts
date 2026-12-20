@@ -81,7 +81,7 @@ test('the author is named as the kind it is, the reviewer on the page', () => {
 test('an article names a person or the editorial team, never an agent', () => {
   assert.equal(partyKind('person', 'azamat'), 'person');
   assert.equal(partyKind('organization', 'konnekt'), 'organization');
-  assert.throws(() => partyKind('agent', 'konnekt-uiux'), /konnekt-uiux is an agent/);
+  assert.throws(() => partyKind('agent', 'some-agent'), /some-agent is an agent/);
 });
 
 test('the publisher is Konnekt, with its logo', () => {
