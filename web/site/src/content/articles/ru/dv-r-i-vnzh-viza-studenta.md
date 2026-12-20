@@ -11,13 +11,13 @@ sources:
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/vizum_vs_pobyt/index.html", title: "MZV: Vízum vs. pobyt", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/studium_dlouhodobe.html", title: "MZV: Studium (povolení k dlouhodobému pobytu za účelem studia)", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/prehled_vizovych_poplatku/index.html", title: "MZV: Vízové poplatky", checked_at: 2026-12-20 }
-  - { url: "https://ipc.gov.cz/typy-viz-a-pobytu/obcane-tretich-zemi/dlouhodobe-pobyty/povoleni-k-dlouhodobemu-pobytu-za-ucelem-studia/", title: "ipc.gov.cz: povolení k dlouhodobému pobytu za účelem studia (читалась по архивной копии от 5. 12. 2026)", checked_at: 2026-12-20 }
+  - { url: "https://ipc.gov.cz/typy-viz-a-pobytu/obcane-tretich-zemi/dlouhodobe-pobyty/povoleni-k-dlouhodobemu-pobytu-za-ucelem-studia/", title: "ipc.gov.cz: povolení k dlouhodobému pobytu za účelem studia", checked_at: 2026-12-20 }
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/1999/326/2026-06-12", title: "Zákon č. 326/1999 Sb., o pobytu cizinců (§ 30, § 42d, § 44, § 44a, § 47)", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/aktuality/vizove_sluzby_pro_obcany_ruska_a.html", title: "MZV: Vízové služby pro občany Ruska a Běloruska (aktualizováno 10. 11. 2026)", checked_at: 2026-12-20 }
 draft: true
 ---
 
-Если вы подаёте в первый раз из-за границы и идёте в университет, MZV (Министерство иностранных дел Чехии, Ministerstvo zahraničních věcí) описывает такой путь: заявление на разрешение на долгосрочное пребывание (povolení k dlouhodobému pobytu, в чатах «ВНЖ») в консульстве.[^2] Виза D/VR нужна, чтобы въехать и забрать карту. Долгосрочная виза (dlouhodobé vízum) подходит для более коротких пребываний.[^1]
+Для студентов из стран вне ЕС MZV (Министерство иностранных дел Чехии, Ministerstvo zahraničních věcí) описывает подачу в консульстве: заявление на разрешение на долгосрочное пребывание (povolení k dlouhodobému pobytu, в чатах «ВНЖ») в консульстве.[^2] Виза D/VR нужна, чтобы въехать и получить разрешение.[^4] Долгосрочная виза (dlouhodobé vízum) подходит для более коротких пребываний.[^1]
 
 ## Коротко
 

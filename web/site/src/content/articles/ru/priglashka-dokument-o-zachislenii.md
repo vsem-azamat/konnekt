@@ -9,10 +9,10 @@ author: konnekt
 translationKey: priglashka
 sources:
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/studium_dlouhodobe.html", title: "MZV: Studium (povolení k dlouhodobému pobytu za účelem studia)", checked_at: 2026-12-20 }
-  - { url: "https://ipc.gov.cz/typy-viz-a-pobytu/obcane-tretich-zemi/dlouhodobe-pobyty/povoleni-k-dlouhodobemu-pobytu-za-ucelem-studia/", title: "ipc.gov.cz: povolení k dlouhodobému pobytu za účelem studia (читалась по архивной копии от 5. 12. 2026)", checked_at: 2026-12-20 }
+  - { url: "https://ipc.gov.cz/typy-viz-a-pobytu/obcane-tretich-zemi/dlouhodobe-pobyty/povoleni-k-dlouhodobemu-pobytu-za-ucelem-studia/", title: "ipc.gov.cz: povolení k dlouhodobému pobytu za účelem studia", checked_at: 2026-12-20 }
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/1998/111/2026-01-01", title: "Zákon č. 111/1998 Sb., o vysokých školách (§ 50)", checked_at: 2026-12-20 }
   - { url: "https://e-sbirka.gov.cz/eli/cz/sb/1999/326/2026-06-12", title: "Zákon č. 326/1999 Sb., o pobytu cizinců (§ 15, § 31)", checked_at: 2026-12-20 }
-  - { url: "https://ipc.gov.cz/kontakty/", title: "ipc.gov.cz: kontakty (читалась по архивной копии от 14. 10. 2026)", checked_at: 2026-12-20 }
+  - { url: "https://ipc.gov.cz/kontakty/", title: "ipc.gov.cz: kontakty", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/aktuality/vizove_sluzby_pro_obcany_ruska_a.html", title: "MZV: Vízové služby pro občany Ruska a Běloruska (aktualizováno 10. 11. 2026)", checked_at: 2026-12-20 }
   - { url: "https://mzv.gov.cz/jnp/cz/informace_pro_cizince/pobytova_opravneni_k_pobytu_nad_90_dnu/rezim_student/index.html", title: "MZV: Režim student", checked_at: 2026-12-20 }
 draft: true
@@ -45,11 +45,11 @@ draft: true
 4. Запишитесь в консульство своего округа. Запись организует само консульство, чаще всего по электронной почте или телефону.[^1]
 5. Принесите оригинал и комплект копий. Оригинал вернут, если попросите, а неполный пакет приведёт к остановке дела и удлинит срок.[^1]
 
-Для отдельных иностранцев, принятых в вузы из списка, есть упрощённая подача «Режим студент» (Režim student). В него студентов включает сама школа; список стран и вузов лежит на странице MZV.[^7]
+Для отдельных иностранцев, принятых в вузы из списка, есть упрощённая подача «Режим студент» (Režim student). В него студентов включает сама школа; список стран и вузов лежит на странице MZV (страница обновлена в январе 2024 года, уточняйте в вузе).[^7]
 
 ## Граждане России и Беларуси
 
-Гражданин России: консульства Чехии не примут ваше заявление на учёбу, если вам не подходит исключение из списка MZV. В списке нет учёбы в вузе. Там названы люди, пребывание которых в интересах Чехии, а интерес подтверждает министр иностранных дел (кому грозит опасность из-за репрессий; обладатели подтверждения о принадлежности к сообществу соотечественников), участники программы «Гражданское общество» и ряд семейных случаев.[^5] Следующий шаг: прочитайте список на странице MZV и сверьте со своим случаем; общий путь от заявления до карты описан в статье про [виза D/VR и ВНЖ](/articles/dv-r-i-vnzh-viza-studenta/).
+Гражданин России: консульства Чехии не примут ваше заявление на учёбу, если вам не подходит исключение из списка MZV. В списке нет учёбы в вузе. Там названы люди, пребывание которых в интересах Чехии, а интерес подтверждает министр иностранных дел (кому грозит опасность из-за репрессий; обладатели подтверждения о принадлежности к сообществу соотечественников), участники программы «Гражданское общество» и ряд семейных случаев. Здесь названы основные пункты, полный список длиннее.[^5] Следующий шаг: прочитайте список на странице MZV и сверьте со своим случаем; общий путь от заявления до карты описан в статье про [виза D/VR и ВНЖ](/articles/dv-r-i-vnzh-viza-studenta/).
 
 Гражданин Беларуси: в списке есть учёба со стипендией по международным договорам министерства образования (MŠMT), по программе MŠMT, по программе ЕС или по решению правительства Чехии; MZV относит этот случай и к тем, где интерес Чехии подтверждает министр.[^5]
 

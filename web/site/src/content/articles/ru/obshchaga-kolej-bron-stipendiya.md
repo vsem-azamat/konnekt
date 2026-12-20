@@ -54,7 +54,7 @@ draft: true
 
 Закон разрешает вузам назначать стипендии, а случаи задаёт стипендиальный порядок вуза.[^zakon] Отдельно «ubytovací stipendium» в законе нет: ČVUT относит его к случаям, которые определяет сам вуз.[^cvutsr]
 
-- **ČVUT.** Назначается по данным реестра студентов министерства. Условия: очная форма, программа на чешском языке, не превышен стандартный срок, нет постоянного адреса в районе учёбы. Приезжающие в ČVUT по обмену права не имеют, студенты ČVUT на Erasmus за границей сохраняют его. Гражданство не упомянуто. Сумма не опубликована.[^cvutpr14]
+- **ČVUT.** Назначается по данным реестра студентов министерства.[^cvutsr] Условия: очная форма, программа на чешском языке, не превышен стандартный срок, нет постоянного адреса в районе учёбы. Приезжающие в ČVUT по обмену права не имеют, студенты ČVUT на Erasmus за границей сохраняют его. Гражданство не упомянуто. Сумма не опубликована.[^cvutpr14]
 - **UK.** Заявка в студенческой системе UK [SIS](/articles/kos-sis-is-mu/) каждый год, на 2026/27 до 21. 11. 2026, затем до 21. 1. и 21. 4. 2027.[^uk24] Не получают те, кто учится на иностранном языке за свой счёт (samoplátci); формулировка двусмысленна, уточните в отделе.[^uk4315] Студент без гражданства Чехии и без постоянного пребывания подтверждает для повышенной ставки социальную ситуацию документом, который оценивают индивидуально.[^uk24] Сумма зависит от числа заявок; в прошлые годы базовая ставка была около 750 Kč в месяц, на 2026/27 сумма не опубликована.[^uk4315]
 - **MUNI.** Подтверждение в информационной системе MU (IS MU) каждый семестр: 1–30 ноября и 15 марта–15 апреля. Условия: очная форма, первое обучение, не превышен срок, нет постоянного адреса в Брно-город. Гражданство и язык программы не указаны. Сумма не опубликована.[^mustip]
 
@@ -75,7 +75,7 @@ draft: true
 [^mupr]: MU: Pravidla pro ubytování ve VŠ kolejích MU, AR 2026/2027, čl. 2 a 3 — [skm.muni.cz](https://www.skm.muni.cz/media/4107206/pravidla_pro_ubytovani_2026-2027.pdf)
 [^zakon]: Zákon č. 111/1998 Sb., o vysokých školách, § 91 odst. 1, 2 a 6 — [e-Sbírka](https://e-sbirka.gov.cz/eli/cz/sb/1998/111/2026-01-01)
 [^cvutsr]: Stipendijní řád ČVUT, IX. úplné znění, čl. 2 písm. e) (§ 91 odst. 2 písm. g) zákona) a čl. 7 — [ČVUT](https://intranet.fel.cvut.cz/cz/rozvoj/stipendijni-rad.pdf)
-[^cvutpr14]: ČVUT: Příkaz rektora č. 14/2024, Ubytovací stipendium, účinný od 1. 10. 2024; novější příkaz jsme nenašli — [ČVUT](https://www.fbmi.cvut.cz/sites/default/files/2024-07/%C4%8CVUT_PR_2024_14_V01.pdf)
+[^cvutpr14]: ČVUT: Příkaz rektora č. 14/2024, Ubytovací stipendium, účinný od 1. 10. 2024 — [ČVUT](https://www.fbmi.cvut.cz/sites/default/files/2024-07/%C4%8CVUT_PR_2024_14_V01.pdf)
 [^uk24]: UK: Opatření rektora č. 24/2026, čl. 1 odst. 2, 7, 13 — [cuni.cz](https://cuni.cz/UK-15904-version1-or___24_2026___priznavani_stipendii_na_podporu_ubytovani_na_uk_v_akademickem_roc.pdf)
 [^uk4315]: UK: Stipendium na podporu ubytování, informace pro AR 2026/27 — [cuni.cz](https://cuni.cz/uk-4315.html)
 [^mustip]: MUNI: Kdy vzniká nárok na ubytovací stipendium? (základ: opatření MU č. 7/2025; stránka neuvádí, pro který akademický rok termíny platí) — [muni.cz](https://www.muni.cz/portal-pro-studujici/kazdodenni-studium/stipendia/stipendium-na-podporu-ubytovani)
