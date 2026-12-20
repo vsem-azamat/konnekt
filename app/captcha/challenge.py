@@ -180,6 +180,14 @@ def card_text(names: list[str], minutes: int) -> str:
     )
 
 
+def invite_text(minutes: int) -> str:
+    """The invitation in the chat that only the newcomer sees."""
+    return (
+        f"👋 Чтобы писать в чат, нажми «{CARD_BUTTON}»: бот задаст один вопрос в личке.\n\n"
+        f"⏱ На это {duration(minutes)}, потом бот уберёт из чата."
+    )
+
+
 def ask_in_chat_text(chat_title: str, answer: str, minutes_left: int) -> str:
     return (
         f"🔐 Проверка для чата <b>{html.escape(chat_title)}</b>\n\n"

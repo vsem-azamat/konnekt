@@ -9,6 +9,12 @@ the bot; after /start it may write to them at any time, so the question and
 its reminder go there. Passed, they may write and the chat greets them; out
 of time or out of tries, they are removed together with anything they posted.
 
+First the newcomer gets an invitation in the chat that only they see (a Bot
+API ephemeral message, Azamat 2026-12-13): the same button, without telling
+the room. Telegram does not promise one to somebody offline, so whoever has
+not opened the bot `invite_grace_seconds` after it, or was never invited
+because Telegram refused, is named on the card as before.
+
 At most one card goes up per `card_batch_seconds`, naming everyone let in
 since the last: a burst is one message. Who still waits from an earlier card
 is carried into the new one by name without a link, which notifies nobody a
@@ -26,8 +32,8 @@ from collections.abc import Sequence
 
 from aiogram import Bot
 from aiogram.exceptions import TelegramAPIError, TelegramRetryAfter
-from aiogram.types import ChatPermissions, InlineKeyboardButton, InlineKeyboardMarkup, User
-from sqlalchemy import Select, func, select, update
+from aiogram.types import ChatPermissions, EphemeralMessageParameters, InlineKeyboardButton, InlineKeyboardMarkup, User
+from sqlalchemy import Select, and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.captcha import challenge
@@ -105,6 +111,30 @@ async def member(bot: Bot, row: JoinCaptcha) -> User | None:
         return None
 
 
+async def invite(bot: Bot, db: AsyncSession, row: JoinCaptcha, now: datetime.datetime) -> bool:
+    """The newcomer's own invitation in the chat, seen by nobody else; False when Telegram refused it."""
+    try:
+        await with_retry(lambda: _send_invite(bot, row, _minutes_left([row], now)))
+    except TelegramAPIError as err:
+        CAPTCHA_EVENTS.labels(event="invite_refused").inc()
+        logger.info("captcha_invite_refused", chat_id=row.chat_id, error=str(err), error_type=type(err).__name__)
+        return False
+    row.invited_at = now
+    await db.commit()
+    CAPTCHA_EVENTS.labels(event="invite").inc()
+    logger.info("captcha_invite_sent", chat_id=row.chat_id, captcha_id=row.id)
+    return True
+
+
+async def _send_invite(bot: Bot, row: JoinCaptcha, minutes: int) -> object:
+    return await bot.send_message(
+        chat_id=row.chat_id,
+        text=challenge.invite_text(minutes),
+        reply_markup=await _markup(bot),
+        ephemeral_message_parameters=EphemeralMessageParameters(receiver_user_id=row.user_id),
+    )
+
+
 async def announce(bot: Bot, db: AsyncSession, chat_id: int, now: datetime.datetime) -> None:
     """Put up a card naming whoever was let in since the last one, unless the last went up too recently.
 
@@ -115,7 +145,9 @@ async def announce(bot: Bot, db: AsyncSession, chat_id: int, now: datetime.datet
     if now < _not_before.get(chat_id, now):
         return
     await lock_chat(db, chat_id)
-    waiting = (await db.scalars(_waiting(chat_id).order_by(JoinCaptcha.created_at).with_for_update())).all()
+    pending = (await db.scalars(_waiting(chat_id).order_by(JoinCaptcha.created_at).with_for_update())).all()
+    # Those still within their own invitation's grace, or who opened the bot from it, stay off the card.
+    waiting = [row for row in pending if row.announced_at is not None or _card_due(row, now)]
     new = [row for row in waiting if row.announced_at is None]
     if not new:
         await db.rollback()
@@ -181,6 +213,10 @@ async def announce_due(bot: Bot, db: AsyncSession, now: datetime.datetime) -> No
                 JoinCaptcha.in_chat,
                 JoinCaptcha.status == JoinCaptcha.STATUS_PENDING,
                 JoinCaptcha.announced_at.is_(None),
+                or_(
+                    JoinCaptcha.invited_at.is_(None),
+                    and_(JoinCaptcha.asked_at.is_(None), JoinCaptcha.invited_at <= now - _grace()),
+                ),
             )
             .distinct()
         )
@@ -268,6 +304,15 @@ async def ask(bot: Bot, db: AsyncSession, user_id: int, now: datetime.datetime) 
         CAPTCHA_EVENTS.labels(event="sent").inc()
     await db.commit()
     return asked
+
+
+def _grace() -> datetime.timedelta:
+    return datetime.timedelta(seconds=settings.captcha.invite_grace_seconds)
+
+
+def _card_due(row: JoinCaptcha, now: datetime.datetime) -> bool:
+    """Not invited, or invited and still not in the bot once the grace is over."""
+    return row.invited_at is None or (row.asked_at is None and now - row.invited_at >= _grace())
 
 
 def _waiting(chat_id: int) -> Select[tuple[JoinCaptcha]]:

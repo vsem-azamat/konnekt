@@ -573,6 +573,10 @@ class JoinCaptcha(Base):
     announced_at: Mapped[datetime.datetime | None] = mapped_column(DateTime, nullable=True)
     # When the private message went out, for the reminder.
     asked_at: Mapped[datetime.datetime | None] = mapped_column(DateTime, nullable=True)
+    # When the invitation only they see went out in the chat (Bot API ephemeral
+    # message). The card names them only if they have not opened the bot a
+    # while after it, or it was never sent.
+    invited_at: Mapped[datetime.datetime | None] = mapped_column(DateTime, nullable=True)
 
     def __init__(
         self,

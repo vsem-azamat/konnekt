@@ -55,7 +55,10 @@ sees it (Azamat, 2026-12-13); the spam warning is addressed to moderators; a ban
 announcement is the deterrent. Telegram does not promise an ephemeral message
 reaches someone who is offline, and sends one unprompted only where the bot is
 an administrator, so nothing whose delivery matters may rely on being
-ephemeral alone.
+ephemeral alone. The captcha's invitation is the example: ephemeral first, and
+the public card for whoever has not opened the bot a while after it. The
+question itself stays in the private chat, so the bot gains people it may write
+to (Azamat, 2026-12-13).
 
 **Never point a development instance at production tokens, the userbot session,
 or the production database.** Two pollers on one token make Telegram split

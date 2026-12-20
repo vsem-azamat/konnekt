@@ -115,7 +115,13 @@ def calls() -> list[str]:
 
 
 @pytest.fixture
-def bot(calls: list[str]) -> MagicMock:
+def invites_refused() -> bool:
+    """Where Telegram refuses the newcomer's own invitation, the card names them at once: the card's tests run there."""
+    return True
+
+
+@pytest.fixture
+def bot(calls: list[str], invites_refused: bool) -> MagicMock:
     tg_bot = MagicMock()
     tg_bot.id = BOT_ID
     tg_bot.me = AsyncMock(return_value=User(id=BOT_ID, is_bot=True, first_name="Konnekt", username=BOT_USERNAME))
@@ -131,7 +137,17 @@ def bot(calls: list[str]) -> MagicMock:
     tg_bot.restrict_chat_member = record("restrict")
     tg_bot.approve_chat_join_request = record("approve")
     tg_bot.decline_chat_join_request = record("decline")
-    tg_bot.send_message = record("send", lambda: MagicMock(message_id=next(ids)))
+    send = record("send", lambda: MagicMock(message_id=next(ids)))
+
+    async def send_message(*args, **kwargs):
+        if kwargs.get("ephemeral_message_parameters") is not None:
+            calls.append("invite")
+            if invites_refused:
+                raise TelegramBadRequest(method=MagicMock(), message="Bad Request: ephemeral messages are unavailable")
+            return MagicMock(message_id=0, ephemeral_message_id=next(ids))
+        return await send(*args, **kwargs)
+
+    tg_bot.send_message = AsyncMock(side_effect=send_message)
     tg_bot.send_video = record("send_video", lambda: MagicMock(message_id=next(ids)))
     tg_bot.edit_message_text = record("edit")
     tg_bot.delete_message = record("delete")
@@ -146,7 +162,16 @@ def bot(calls: list[str]) -> MagicMock:
 
 
 def _sent(bot, chat_id: int) -> list[dict]:
-    return [c.kwargs for c in bot.send_message.await_args_list if c.kwargs["chat_id"] == chat_id]
+    """What everyone in `chat_id` sees: not the invitations only the newcomer does."""
+    return [
+        c.kwargs
+        for c in bot.send_message.await_args_list
+        if c.kwargs["chat_id"] == chat_id and c.kwargs.get("ephemeral_message_parameters") is None
+    ]
+
+
+def _invites(bot) -> list[dict]:
+    return [c.kwargs for c in bot.send_message.await_args_list if c.kwargs.get("ephemeral_message_parameters")]
 
 
 async def _rows(session: AsyncSession) -> list[JoinCaptcha]:
@@ -181,7 +206,7 @@ async def test_the_applicant_is_muted_before_the_request_is_approved(session: As
 
     row = await _let_in(session, bot)
 
-    assert calls[:2] == ["restrict", "approve"]
+    assert calls[:3] == ["restrict", "approve", "invite"]
     permissions = bot.restrict_chat_member.await_args.kwargs["permissions"]
     assert not any(permissions.model_dump(exclude_none=True).values())
     assert row.in_chat
@@ -244,6 +269,88 @@ async def test_the_dm_captcha_stays_for_chats_without_the_switch(session: AsyncS
     bot.approve_chat_join_request.assert_not_awaited()
     assert len(_sent(bot, 4242)) == 1
     assert row.expires_at - row.created_at == datetime.timedelta(minutes=settings.captcha.answer_minutes)
+
+
+# --- the invitation only the newcomer sees -----------------------------------
+
+GRACE = datetime.timedelta(seconds=settings.captcha.invite_grace_seconds)
+
+
+@pytest.mark.parametrize("invites_refused", [False])
+async def test_the_newcomer_is_invited_where_only_they_see_it_and_the_room_sees_nothing(
+    session: AsyncSession, bot
+) -> None:
+    await _seed(session)
+
+    row = await _let_in(session, bot)
+
+    [invite] = _invites(bot)
+    assert invite["chat_id"] == CHAT_ID
+    assert invite["ephemeral_message_parameters"].receiver_user_id == 4242
+    assert invite["text"] == (
+        "👋 Чтобы писать в чат, нажми «Пройти капчу»: бот задаст один вопрос в личке.\n\n"
+        "⏱ На это 2 часа, потом бот уберёт из чата."
+    )
+    [[button]] = invite["reply_markup"].inline_keyboard
+    assert (button.text, button.url) == ("Пройти капчу", CARD_URL)
+    # The question still comes in a private message, which is what lets the bot write to them later.
+    assert _sent(bot, CHAT_ID) == []
+    assert _sent(bot, 4242) == []
+    assert row.invited_at is not None
+    assert row.announced_at is None
+
+
+@pytest.mark.parametrize("invites_refused", [False])
+async def test_who_opened_the_bot_from_the_invitation_is_never_named_on_a_card(session: AsyncSession, bot) -> None:
+    await _seed(session)
+    await _let_in(session, bot)
+
+    await _ask(session, bot)
+    await in_chat.announce_due(bot, session, utc_now() + GRACE + BATCH)
+
+    assert _sent(bot, CHAT_ID) == []
+
+
+@pytest.mark.parametrize("invites_refused", [False])
+async def test_who_has_not_opened_the_bot_after_the_grace_is_named_on_the_card(session: AsyncSession, bot) -> None:
+    """Telegram does not promise an ephemeral message to somebody offline."""
+    await _seed(session)
+    await _let_in(session, bot)
+
+    await in_chat.announce_due(bot, session, utc_now() + GRACE / 2)
+    assert _sent(bot, CHAT_ID) == []
+
+    await in_chat.announce_due(bot, session, utc_now() + GRACE + datetime.timedelta(seconds=1))
+
+    [card] = _sent(bot, CHAT_ID)
+    assert card["text"].startswith('👋 <a href="tg://user?id=4242">Marek</a>, чтобы писать в чат')
+
+
+@pytest.mark.parametrize("invites_refused", [False])
+async def test_a_card_for_somebody_else_leaves_out_who_is_still_within_their_grace(session: AsyncSession, bot) -> None:
+    await _seed(session)
+    marek = await _let_in(session, bot, 4242)
+    marek.invited_at = None  # as if Telegram had refused his
+    await session.commit()
+    await _let_in(session, bot, 4343)
+
+    await in_chat.announce(bot, session, CHAT_ID, utc_now())
+
+    [card] = _sent(bot, CHAT_ID)
+    assert "Marek" in card["text"]
+    assert "Tereza" not in card["text"]
+    tereza = next(r for r in await _rows(session) if r.user_id == 4343)
+    assert tereza.card_message_id is None
+
+
+async def test_a_refused_invitation_puts_up_the_card_at_once(session: AsyncSession, bot) -> None:
+    await _seed(session)
+
+    row = await _let_in(session, bot)
+
+    assert len(_invites(bot)) == 1
+    assert row.invited_at is None
+    assert len(_sent(bot, CHAT_ID)) == 1
 
 
 # --- the card: one per window ------------------------------------------------

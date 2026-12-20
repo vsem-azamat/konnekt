@@ -427,6 +427,14 @@ class CaptchaSettings(Settings):
         ge=1,
         description="With the captcha in the chat, the least time between two cards naming newcomers",
     )
+    # The invitation only the newcomer sees goes out at once; the card names
+    # them only if they have not opened the bot by then. Telegram does not
+    # promise an ephemeral message to somebody offline, so the card stays.
+    invite_grace_seconds: int = Field(
+        default=120,
+        ge=0,
+        description="With the captcha in the chat, how long after their own invitation a newcomer who has not opened the bot is named on the card",
+    )
     # Passes are kept 180 days (RETENTION_DAYS in app/captcha/service.py), so
     # a longer window would quietly be 180.
     trust_days: int = Field(
