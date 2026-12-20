@@ -179,12 +179,7 @@ export interface HelperDetail {
 // ── search ──────────────────────────────────────────────────────────────
 
 export type ChipKind =
-  | 'subject'
-  | 'institution'
-  | 'service_type'
-  | 'deadline'
-  | 'budget'
-  | 'lang';
+  'subject' | 'institution' | 'service_type' | 'deadline' | 'budget' | 'lang';
 
 /** One piece of what the parser understood, shown back for correction. */
 export interface Chip {

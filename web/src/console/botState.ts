@@ -32,13 +32,7 @@ export function missingRights(bot: BotRights): UsedRight[] {
 }
 
 export type Standing =
-  | 'unknown'
-  | 'ok'
-  | 'lacking'
-  | 'not_admin'
-  | 'removed'
-  | 'left'
-  | 'absent';
+  'unknown' | 'ok' | 'lacking' | 'not_admin' | 'removed' | 'left' | 'absent';
 
 /**
  * The one thing to say about the bot in the chat, the worst first.

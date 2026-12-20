@@ -11,14 +11,7 @@ import { type Lang, localePath } from '../paths.ts';
 
 export type WorkFormat = 'online' | 'offline' | 'both';
 export type PriceUnit =
-  | 'hour'
-  | 'lesson'
-  | 'work'
-  | 'day'
-  | 'week'
-  | 'month'
-  | 'semester'
-  | 'item';
+  'hour' | 'lesson' | 'work' | 'day' | 'week' | 'month' | 'semester' | 'item';
 
 export interface Price {
   amount: number;
